@@ -29,7 +29,7 @@
   <text x="420" y="220" font-size="12.5" fill="#334155" text-anchor="middle">template number</text>
   <text x="420" y="238" font-size="12.5" fill="#334155" text-anchor="middle">plus feature value,</text>
   <text x="420" y="256" font-size="12.5" fill="#334155" text-anchor="middle">reduced to a bucket</text>
-  <text x="420" y="274" font-size="12.5" fill="#334155" text-anchor="middle">below 2^hashBits</text>
+  <text x="420" y="274" font-size="12.5" fill="#334155" text-anchor="middle">below 2<tspan dy="-5" font-size="9.5">hashBits</tspan></text>
 
   <!-- Arrows chip to hash box -->
   <line x1="290" y1="112" x2="328" y2="112" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
