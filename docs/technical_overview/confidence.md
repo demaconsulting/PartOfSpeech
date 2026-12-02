@@ -37,6 +37,15 @@ integer units at the scale of 1/8. With a temperature of 1 the same gap of 3 wou
 therefore the exchange rate between the units of the perceptron and the probabilities of the output, and the value that
 is stored in the weights file is what makes the confidences comparable to the observed accuracy.
 
+The figure below draws the two-candidate formula for the temperature of the embedded model and for a temperature of 1.
+Look at how far apart the curves are: the same gap that makes the model nearly certain at a temperature of 1 is only a
+mild preference at the stored temperature, and the two marked points are the worked example and the 90% gap from the
+text.
+
+![Confidence of the best of two candidates against the score gap: with the stored temperature of 9.514 (solid line) the
+confidence rises slowly, from 58% at a gap of 3 to 90% at a gap of 20.9; with a temperature of 1 (dashed line) it is
+above 95% from a gap of 3](figures/softmax-temperature.svg)
+
 ## Choosing the Temperature
 
 The perceptron is trained to get the best tag right, not to give calibrated probabilities, and its scores come in
@@ -63,6 +72,16 @@ $$\text{ECE} = \sum_{b=1}^{15} \frac{n_b}{N}\,\left|\text{acc}_b - \text{conf}_b
 where the bin $b$ holds the $n_b$ tokens whose confidence is at least $(b - 1)/15$ and below $b/15$ (a confidence of 1
 falls in the last bin), $\text{acc}_b$ is the share of them whose chosen tag is right and $\text{conf}_b$ is their
 mean confidence. The trainer reports it in percent. The error is a diagnostic and not the quantity that is minimized.
+
+The evaluation record also reports a reliability table for the pooled development noun-verb decisions, in eight groups
+of confidence that are not the 15 bins of the formula. The figure below draws that table. A point on the diagonal is a
+group whose share of correct decisions equals its mean confidence; the size of a point shows how many decisions the
+group holds. These are development decisions, so the figure shows the calibration on data like those the settings were
+chosen on, not an independent check.
+
+![Reliability of the pooled development noun-verb decisions: the share of correct decisions against the mean confidence
+for eight confidence groups lies close to the diagonal, slightly below it under a confidence of 0.6 and slightly above
+it from 0.6 up, and most decisions fall in the group from 0.99 to 1](figures/reliability.svg)
 
 Temperature scaling has the following limits, which are worth knowing:
 
@@ -114,6 +133,15 @@ both the limit and the floor on the pooled development decisions. The **strict**
 in 1,000 and a coverage floor of 60%; the **balanced** point has the limit 10 in 1,000 and a floor of 85%. For the
 current embedded model the selected thresholds are 0.90 for strict and 0.75 for balanced. Scanning in ascending order
 picks the lowest threshold, and so the highest coverage, that still meets the target.
+
+The figure below shows the selection on the pooled development decisions. Read the upper panel for the harmful rate and
+the lower panel for the coverage: each selected threshold is the first point from the left that is at or below its
+harmful limit and at or above its coverage floor.
+
+![Operating thresholds on the pooled development decisions: as the threshold rises from 0.45 to 0.99 the harmful errors
+per 1,000 answered fall from about 20 to below 2 and the coverage falls from nearly 100% to 67%; the balanced point
+0.75 (diamond) is the first threshold below the limit of 10 and the strict point 0.90 (square) the first below the
+limit of 5, both above their coverage floors](figures/operating-thresholds.svg)
 
 How to read a threshold:
 

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="372" viewBox="0 0 900 372" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Rounded white card keeps the figure readable on any page background -->
+  <rect x="10" y="10" width="880" height="352" rx="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="450" y="44" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle">Held-out results with their 95% intervals</text>
+  <text x="450" y="66" font-size="13" fill="#475569" text-anchor="middle">Read from the committed evaluation record; marker = measured value, bar = bootstrap interval over documents; tokens in parentheses</text>
+  <image href="held-out-results.vl.json" x="43" y="86" width="815" height="257"/>
+</svg>

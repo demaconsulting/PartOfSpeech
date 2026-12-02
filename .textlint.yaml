@@ -74,6 +74,7 @@ words:
   - ficlets
   - guillemets
   - hashlib
+  - hconcat
   - HYPH
   - Intj
   - INTJ
@@ -147,6 +148,7 @@ words:
   - Varint
   - varints
   - Varints
+  - vconcat
   - venv
   - Vithkuqi
   - Warang

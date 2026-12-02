@@ -1,0 +1,10 @@
+[
+  {"bin": "0.00 to below 0.50", "decisions": 23, "meanConfidence": 0.441, "correctPercent": 39.1},
+  {"bin": "0.50 to below 0.60", "decisions": 96, "meanConfidence": 0.551, "correctPercent": 52.1},
+  {"bin": "0.60 to below 0.70", "decisions": 98, "meanConfidence": 0.651, "correctPercent": 66.3},
+  {"bin": "0.70 to below 0.80", "decisions": 163, "meanConfidence": 0.752, "correctPercent": 76.7},
+  {"bin": "0.80 to below 0.90", "decisions": 235, "meanConfidence": 0.853, "correctPercent": 85.5},
+  {"bin": "0.90 to below 0.95", "decisions": 262, "meanConfidence": 0.929, "correctPercent": 94.3},
+  {"bin": "0.95 to below 0.99", "decisions": 805, "meanConfidence": 0.976, "correctPercent": 98.4},
+  {"bin": "0.99 to 1.00", "decisions": 3380, "meanConfidence": 0.998, "correctPercent": 99.8}
+]

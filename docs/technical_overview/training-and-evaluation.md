@@ -3,7 +3,8 @@
 A model can only be trusted as far as its evaluation can be trusted. This section describes, at a high level, what the
 model is trained on, how its settings are chosen without looking at the data that is used to judge it, how the final
 judgment is made, and how the central metric, the harmful error, is defined. The figures themselves are in the
-evaluation record of the repository and are not repeated here.
+evaluation record of the repository and are not repeated here; the one chart of held-out results in this section is
+drawn directly from that record.
 
 ## Training Data
 
@@ -113,6 +114,15 @@ the reading of the sentence. The harmful error is defined for this purpose:
 The metric is deliberately narrow, and the evaluation record reports the usual measures as well: accuracy, the
 log-likelihood, the expected calibration error and the precision and recall of every tag, with 95% intervals. Because
 the intervals are bootstrap intervals by document, they describe the noise of the sample and not a change of genre.
+
+The figure below shows two of these measures for the five held-out sets, as the evaluation record holds them. Look at
+the width of the bars as much as at the markers: the small sets have wide intervals, and a figure from them says less
+than its marker suggests.
+
+![Held-out results of the embedded model: accuracy and harmful errors per 1,000 noun-verb decisions on the open corpus
+test, gold v2 test, UD English-EWT test, shape probe and challenge set, each as a measured value with a horizontal bar
+for its 95% bootstrap interval over documents; the small shape probe and challenge set have the widest accuracy
+intervals](figures/held-out-results.svg)
 
 ## Reproducibility
 

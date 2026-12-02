@@ -1,0 +1,108 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Confidence of the best of two candidates against the gap between their real scores, p = 1 / (1 + exp(-gap / T)), for T = 1 and for the temperature of the embedded model (9.514, from tools/DemaConsulting.PartOfSpeech.Trainer/training.json and docs/evaluation/operating-points.json). Computed from the formula; no measured data.",
+  "params": [{"name": "temperature", "value": 9.514}],
+  "width": 680,
+  "height": 300,
+  "padding": 8,
+  "background": "transparent",
+  "layer": [
+    {
+      "data": {"sequence": {"start": 0, "stop": 30.01, "step": 0.25, "as": "gap"}},
+      "transform": [
+        {"calculate": "1 / (1 + exp(-datum.gap))", "as": "one"},
+        {"calculate": "1 / (1 + exp(-datum.gap / temperature))", "as": "model"},
+        {"fold": ["model", "one"], "as": ["series", "probability"]}
+      ],
+      "mark": {"type": "line", "strokeWidth": 3, "opacity": 1},
+      "encoding": {
+        "x": {
+          "field": "gap",
+          "type": "quantitative",
+          "title": "Score gap between the best and the second candidate (real score units)",
+          "scale": {"domain": [0, 30], "nice": false}
+        },
+        "y": {
+          "field": "probability",
+          "type": "quantitative",
+          "title": "Confidence of the best candidate",
+          "scale": {"domain": [0.5, 1]},
+          "axis": {"format": ".0%", "values": [0.5, 0.6, 0.7, 0.8, 0.9, 1]}
+        },
+        "color": {
+          "field": "series",
+          "type": "nominal",
+          "sort": ["model", "one"],
+          "legend": null,
+          "scale": {"range": ["#2563eb", "#64748b"]}
+        },
+        "strokeDash": {
+          "field": "series",
+          "type": "nominal",
+          "sort": ["model", "one"],
+          "legend": null,
+          "scale": {"range": [[1, 0], [8, 5]]}
+        }
+      }
+    },
+    {
+      "data": {"values": [{"gap": 12.5, "probability": 0.735, "label": "T = 9.514 (embedded model)"}]},
+      "mark": {"type": "text", "align": "left", "fontSize": 16, "fontWeight": "bold", "color": "#2563eb"},
+      "encoding": {
+        "x": {"field": "gap", "type": "quantitative"},
+        "y": {"field": "probability", "type": "quantitative"},
+        "text": {"field": "label", "type": "nominal"}
+      }
+    },
+    {
+      "data": {"values": [{"gap": 3.3, "probability": 0.93, "label": "T = 1"}]},
+      "mark": {"type": "text", "align": "left", "fontSize": 16, "fontWeight": "bold", "color": "#475569"},
+      "encoding": {
+        "x": {"field": "gap", "type": "quantitative"},
+        "y": {"field": "probability", "type": "quantitative"},
+        "text": {"field": "label", "type": "nominal"}
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {"gap": 3, "label": "gap 3: 58% (the worked example)"},
+          {"gap": 20.905, "label": "gap T ln 9 = 20.9: 90%"}
+        ]
+      },
+      "transform": [{"calculate": "1 / (1 + exp(-datum.gap / temperature))", "as": "probability"}],
+      "encoding": {
+        "x": {"field": "gap", "type": "quantitative"},
+        "y": {"field": "probability", "type": "quantitative"}
+      },
+      "layer": [
+        {"mark": {"type": "point", "shape": "circle", "size": 90, "filled": true, "color": "#1e3a8a", "opacity": 1}},
+        {
+          "transform": [{"filter": "datum.gap < 10"}],
+          "mark": {"type": "text", "align": "left", "dx": 10, "dy": 4, "fontSize": 15, "color": "#1e3a8a"},
+          "encoding": {"text": {"field": "label", "type": "nominal"}}
+        },
+        {
+          "transform": [{"filter": "datum.gap > 10"}],
+          "mark": {"type": "text", "align": "left", "dx": 8, "dy": 18, "fontSize": 15, "color": "#1e3a8a"},
+          "encoding": {"text": {"field": "label", "type": "nominal"}}
+        }
+      ]
+    }
+  ],
+  "config": {
+    "axis": {
+      "labelFontSize": 15,
+      "titleFontSize": 15,
+      "titleFontWeight": "normal",
+      "labelColor": "#334155",
+      "titleColor": "#334155",
+      "domainColor": "#94a3b8",
+      "tickColor": "#94a3b8",
+      "gridColor": "#e2e8f0"
+    },
+    "axisY": {"titlePadding": 10},
+    "legend": {"orient": "top", "labelFontSize": 15, "labelColor": "#334155", "symbolStrokeWidth": 3, "symbolSize": 400},
+    "view": {"stroke": null}
+  }
+}
