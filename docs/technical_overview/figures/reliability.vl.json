@@ -5,8 +5,8 @@
   "transform": [
     {"calculate": "100 * datum.meanConfidence", "as": "confidencePercent"}
   ],
-  "width": 460,
-  "height": 400,
+  "width": 420,
+  "height": 420,
   "padding": 8,
   "background": "transparent",
   "encoding": {
@@ -14,8 +14,8 @@
       "field": "confidencePercent",
       "type": "quantitative",
       "title": "Mean confidence of the chosen tag (%)",
-      "scale": {"domain": [40, 100], "nice": false},
-      "axis": {"values": [40, 50, 60, 70, 80, 90, 100]}
+      "scale": {"domain": [30, 100], "nice": false},
+      "axis": {"values": [30, 40, 50, 60, 70, 80, 90, 100]}
     },
     "y": {
       "field": "correctPercent",
@@ -27,7 +27,7 @@
   },
   "layer": [
     {
-      "data": {"values": [{"x": 40, "y": 40}, {"x": 100, "y": 100}]},
+      "data": {"values": [{"x": 30, "y": 30}, {"x": 100, "y": 100}]},
       "mark": {"type": "line", "color": "#64748b", "strokeDash": [6, 4], "strokeWidth": 1.5, "opacity": 1},
       "encoding": {
         "x": {"field": "x", "type": "quantitative"},
@@ -35,8 +35,8 @@
       }
     },
     {
-      "data": {"values": [{"x": 66, "y": 61, "label": "perfect calibration"}]},
-      "mark": {"type": "text", "align": "left", "angle": -41, "fontSize": 14, "color": "#475569"},
+      "data": {"values": [{"x": 74, "y": 66, "label": "perfect calibration"}]},
+      "mark": {"type": "text", "align": "left", "angle": -45, "fontSize": 14, "color": "#475569"},
       "encoding": {
         "x": {"field": "x", "type": "quantitative"},
         "y": {"field": "y", "type": "quantitative"},

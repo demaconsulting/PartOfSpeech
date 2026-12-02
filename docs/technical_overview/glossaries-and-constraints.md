@@ -39,14 +39,15 @@ cost is that a wrong entry forces a wrong tag everywhere the term occurs, with a
 object.
 
 In soft mode the entry adds a preference to each tag of the entry. The size of the preference is the soft strength $k$
-times the temperature $T$ of the model, so the strength is measured in the unit of the log-odds, the quantity inside the
-softmax. Adding $k\,T$ to the score of a preferred tag $y$ and nothing to another candidate $z$ multiplies their odds by
-the same factor, whatever their scores:
+times the temperature $\tau$ of the model, so the strength is measured in the unit of the log-odds, the quantity inside
+the softmax. Adding $k\,\tau$ to the score of a preferred tag $y$ and nothing to another candidate $z$ multiplies their
+odds by the same factor, whatever their scores. With $p$ the probability without the entry and $p_{\text{soft}}$ the
+probability with it:
 
-$$\frac{\tilde{p}(y)}{\tilde{p}(z)} = \frac{\exp((s(y) + kT)/T)}{\exp(s(z)/T)} = e^{k}\,\frac{p(y)}{p(z)}$$
+$$\frac{p_{\text{soft}}(y)}{p_{\text{soft}}(z)} = \frac{\exp((s(y) + k\tau)/\tau)}{\exp(s(z)/\tau)} = e^{k}\,\frac{p(y)}{p(z)}$$
 
-where $p$ is the probability without the entry and $\tilde{p}$ the probability with it. The default strength of the
-library is currently $k = 2$, so the odds change by a factor of $e^{2}$, about 7.4. Consider two candidates, VERB with a
+The default strength of the
+library is currently 2, so the odds change by a factor of e², about 7.4. Consider two candidates, VERB with a
 probability of 80% and NOUN with 20%, and an entry that prefers NOUN. The odds of NOUN are 1 to 4; multiplied by 7.4
 they are about 1.85 to 1, so NOUN becomes the answer with a probability of about 65%. If the model had been 95% sure of
 VERB, the odds of NOUN would be about 1 to 19, and after the factor about 0.39 to 1: VERB stays the answer with a

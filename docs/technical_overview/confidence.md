@@ -7,12 +7,12 @@ thresholds are selected and should be read.
 ## From Scores to Probabilities
 
 The scores of the perceptron rank the tags but have no meaning as numbers. To turn them into probabilities the decoder
-applies a softmax with a temperature $T$ to the real scores $s(y)$ of the candidate tags $C$:
+applies a softmax with a temperature $\tau$ to the real scores $s(y)$ of the candidate tags $C$:
 
-$$p(y) = \frac{\exp(s(y)/T)}{\sum_{c \in C} \exp(s(c)/T)}$$
+$$p(y) = \frac{\exp(s(y)/\tau)}{\sum_{c \in C} \exp(s(c)/\tau)}$$
 
 The real score is the integer sum of the weights multiplied by the scale of the file, plus any adjustment from a soft
-constraint. The softmax is computed relative to the best score $s_{\max}$: every exponent is $(s(c) - s_{\max})/T$,
+constraint. The softmax is computed relative to the best score $s_{\max}$: every exponent is $(s(c) - s_{\max})/\tau$,
 which leaves the probabilities unchanged, so the best candidate always contributes the term 1 and the computation cannot
 overflow. The confidence of a token is the probability of the chosen tag, and the alternatives are the other candidates
 in descending order of probability.
@@ -26,13 +26,13 @@ Two properties follow directly from the formula:
   fast the probability grows with the gap between scores.
 
 A worked example with the temperature of the current embedded model, about 9.5, makes this concrete. Suppose that two
-candidates, NOUN and VERB, have the real scores 14 and 11. The terms are 1 for NOUN and $e^{-3/9.5} \approx 0.73$ for
-VERB, so the confidence of NOUN is $1/1.73$, about 58%, and VERB has 42% as the alternative. For two candidates whose
+candidates, NOUN and VERB, have the real scores 14 and 11. The terms are 1 for NOUN and exp(−3/9.5), about 0.73, for
+VERB, so the confidence of NOUN is 1/1.73, about 58%, and VERB has 42% as the alternative. For two candidates whose
 scores differ by the gap $\Delta$ the formula reduces to
 
-$$p_{\text{best}} = \frac{1}{1 + \exp(-\Delta/T)}$$
+$$p_{\text{best}} = \frac{1}{1 + \exp(-\Delta/\tau)}$$
 
-so a confidence of 90% between two candidates needs the gap $\Delta = T\ \ln\,9$, about 21 score units, which is 167
+so a confidence of 90% between two candidates needs the gap $\Delta = \tau\,\ln\,9$, about 21 score units, which is 167
 integer units at the scale of 1/8. With a temperature of 1 the same gap of 3 would give 95%. The temperature is
 therefore the exchange rate between the units of the perceptron and the probabilities of the output, and the value that
 is stored in the weights file is what makes the confidences comparable to the observed accuracy.
@@ -42,10 +42,10 @@ Look at how far apart the curves are: the same gap that makes the model nearly c
 mild preference at the stored temperature, and the two marked points are the worked example and the 90% gap from the
 text.
 
-![Confidence of the best of two candidates against the score gap: with the temperature stored in the weights file
-(solid line) the confidence rises slowly over the whole range of gaps, while with a temperature of 1 (dashed line) it
-is close to certainty after a few score units; dots mark the worked example and the gap that gives 90% at the stored
-temperature](figures/softmax-temperature.svg)
+![How the temperature turns a score gap into a confidence.](figures/softmax-temperature.svg){alt="Confidence of the
+best of two candidates against the score gap: with the temperature stored in the weights file (solid line) the
+confidence rises slowly over the whole range of gaps, while with a temperature of 1 (dashed line) it is close to
+certainty after a few score units; dots mark the worked example and the gap that gives 90% at the stored temperature."}
 
 ## Choosing the Temperature
 
@@ -55,12 +55,12 @@ one parameter that is known to work well for classifiers (see the third referenc
 the real decoder to score the open development split at each candidate temperature and chooses the temperature that
 minimizes the mean negative log-likelihood of the gold tags:
 
-$$\text{NLL}(T) = -\frac{1}{N} \sum_{i=1}^{N} \ln\,\max(p_T(g_i),\ 10^{-6})$$
+$$\text{NLL}(\tau) = -\frac{1}{N} \sum_{i=1}^{N} \ln\,\max(p_{\tau}(g_i),\ 10^{-6})$$
 
-where $N$ is the number of tokens of the split, $g_i$ is the gold tag of the token $i$ and $p_T(g_i)$ is the probability
-that the decoder gives it among its candidates at the temperature $T$. A gold tag that is not a candidate has the
-probability 0, which the floor of $10^{-6}$ keeps finite. A coarse grid $T = 0.125 \cdot 2^{k/4}$ for
-$k = 0, 1, \ldots, 28$, that is from 0.125 to 16 in steps of a quarter octave, finds the basin, and a fine grid in steps
+where $N$ is the number of tokens of the split, $g_i$ is the gold tag of the token $i$ and $p_{\tau}(g_i)$ is the
+probability that the decoder gives it among its candidates at the temperature $\tau$. A gold tag that is not a candidate
+has the probability 0, which the floor of $10^{-6}$ keeps finite. A coarse grid $\tau = 0.125 \cdot 2^{j/4}$ for
+$j = 0, 1, \ldots, 28$, that is from 0.125 to 16 in steps of a quarter octave, finds the basin, and a fine grid in steps
 of a thirty-second of an octave refines it. The result is rounded to three decimals and written to the header of the
 weights file.
 
@@ -80,9 +80,10 @@ group whose share of correct decisions equals its mean confidence; the size of a
 group holds. These are development decisions, so the figure shows the calibration on data like those the settings were
 chosen on, not an independent check.
 
-![Reliability of the pooled development noun-verb decisions: the share of correct decisions against the mean confidence
-of eight confidence groups lies close to the diagonal of perfect calibration, and the point sizes show that most
-decisions fall in the most confident group](figures/reliability.svg)
+![Reliability of the pooled development noun-verb decisions.](figures/reliability.svg){alt="The share of correct
+decisions against the mean confidence of eight confidence groups of the pooled development noun-verb decisions lies
+close to the diagonal of perfect calibration, and the point sizes show that most decisions fall in the most confident
+group."}
 
 Temperature scaling has the following limits, which are worth knowing:
 
@@ -137,10 +138,10 @@ The figure below shows the selection on the pooled development decisions. Read t
 the lower panel for the coverage: each selected threshold is the first point from the left that is at or below its
 harmful limit and at or above its coverage floor.
 
-![Operating thresholds on the pooled development decisions: as the threshold rises over the grid, the harmful errors
-per 1,000 answered fall steadily and the coverage falls slowly at first and then faster; the balanced point (diamond)
-and the strict point (square) are each the first threshold at or below its harmful limit, a dashed line, and both lie
-above their coverage floors, also dashed](figures/operating-thresholds.svg)
+![Selection of the operating thresholds on the pooled development decisions.](figures/operating-thresholds.svg){alt="As
+the threshold rises over the grid, the harmful errors per 1,000 answered fall steadily and the coverage falls slowly at
+first and then faster; the balanced point (diamond) and the strict point (square) are each the first threshold at or
+below its harmful limit, a dashed line, and both lie above their coverage floors, also dashed."}
 
 How to read a threshold:
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Confidence of the best of two candidates against the gap between their real scores, p = 1 / (1 + exp(-gap / T)), for T = 1 and for the temperature of the embedded model (9.514, from tools/DemaConsulting.PartOfSpeech.Trainer/training.json and docs/evaluation/operating-points.json). Computed from the formula; no measured data. Data source note: the record holds the temperature only as a top-level number, which a chart cannot read as data, so the param repeats it; update it with the temperature of training.json.",
+  "description": "Confidence of the best of two candidates against the gap between their real scores, p = 1 / (1 + exp(-gap / τ)), for τ = 1 and for the temperature of the embedded model (9.514, from tools/DemaConsulting.PartOfSpeech.Trainer/training.json and docs/evaluation/operating-points.json). Computed from the formula; no measured data. Data source note: the record holds the temperature only as a top-level number, which a chart cannot read as data, so the param repeats it; update it with the temperature of training.json.",
   "params": [{"name": "temperature", "value": 9.514}],
   "width": 680,
   "height": 300,
@@ -47,7 +47,7 @@
     },
     {
       "data": {"values": [{"gap": 12.5, "probability": 0.735}]},
-      "transform": [{"calculate": "'T = ' + format(temperature, '.3~f') + ' (embedded model)'", "as": "label"}],
+      "transform": [{"calculate": "'τ = ' + format(temperature, '.3~f') + ' (embedded model)'", "as": "label"}],
       "mark": {"type": "text", "align": "left", "fontSize": 16, "fontWeight": "bold", "color": "#2563eb"},
       "encoding": {
         "x": {"field": "gap", "type": "quantitative"},
@@ -56,7 +56,7 @@
       }
     },
     {
-      "data": {"values": [{"gap": 3.3, "probability": 0.93, "label": "T = 1"}]},
+      "data": {"values": [{"gap": 3.3, "probability": 0.93, "label": "τ = 1"}]},
       "mark": {"type": "text", "align": "left", "fontSize": 16, "fontWeight": "bold", "color": "#475569"},
       "encoding": {
         "x": {"field": "gap", "type": "quantitative"},
@@ -75,7 +75,7 @@
         {"calculate": "datum.example == 'worked' ? 3 : temperature * log(9)", "as": "gap"},
         {"calculate": "1 / (1 + exp(-datum.gap / temperature))", "as": "probability"},
         {
-          "calculate": "datum.example == 'worked' ? 'gap 3: ' + format(datum.probability, '.0%') + ' (the worked example)' : 'gap T ln 9 = ' + format(datum.gap, '.1f') + ': ' + format(datum.probability, '.0%')",
+          "calculate": "datum.example == 'worked' ? 'gap 3: ' + format(datum.probability, '.0%') + ' (the worked example)' : 'gap τ ln 9 = ' + format(datum.gap, '.1f') + ': ' + format(datum.probability, '.0%')",
           "as": "label"
         }
       ],

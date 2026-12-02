@@ -25,11 +25,7 @@ $$y_{\text{best}} = \underset{y \in C}{\arg\,\max}\ s(y)$$
 and a tie between candidates goes to the one with the lowest tag number.
 
 The first token starts from two fixed start markers in place of previous tags, so no information crosses a sentence
-boundary. The figure below shows the restriction and the decision for one token.
-
-![One decoding step: the 17 tags are shown as chips, only the lexicon tags NOUN and VERB of the example word are
-candidates, and the decision and the softmax use the candidates only; three boxes list the rules that decide which tags
-are candidates](technical-overview-decoding.svg)
+boundary.
 
 Because the decision for a token is final, the choice made for one token becomes evidence for the next. That is what
 makes the tag history useful: after a determiner, a noun is likely, and the model can use that. It is also the main risk
@@ -52,6 +48,13 @@ understand, because a known word has only the few tags that the lexicon lists fo
 not perfect: it contains some annotation noise, so a tag that is in the allowed set is not necessarily right, and a word
 that the lexicon misses a tag for cannot receive that tag. The trainer measures the share of gold tags that fall outside
 the candidates, and the evaluation record reports it.
+
+![One decoding step: the 17 tags are shown as chips, only the lexicon tags NOUN and VERB of the example word are
+candidates, and the decision and the softmax use the candidates only; three boxes list the rules that decide which tags
+are candidates](technical-overview-decoding.svg)
+
+The figure above shows the restriction and the decision for one token: the lexicon leaves two of the 17 tags as
+candidates, and both the decision and the softmax look at those two only.
 
 ## Shape Rules
 

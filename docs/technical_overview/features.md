@@ -14,7 +14,12 @@ has the value of the tag that the decoder has just chosen for `bleed`. Each pres
 of the 17 tags. The score of a tag is the sum of the weights that the present features hold for that tag (see the
 Averaged Perceptron section).
 
-There are 22 base templates, which fall into a few families:
+There are 22 base templates, which fall into the families of the following table. A prefix or a suffix of one to four
+characters exists only when the token has at least that many characters, and the initial feature exists only for one
+token of the sentence, so a token has between 15 and 22 base features. Before the first and after the last token the
+neighbors are fixed marker words, so the model can learn the behavior of the first and last word of a sentence. Features
+of the position of a token, its index in the sentence or the length of the sentence are not among the base templates;
+they belong to an optional group (see Feature Groups below).
 
 | Family | Templates | What it captures |
 | --- | --- | --- |
@@ -26,12 +31,6 @@ There are 22 base templates, which fall into a few families:
 | Initial | present only on the first token with a letter or a digit | Sentence-initial behavior |
 | Neighbors | the lower-cased words two before and two after, and the nearest pair | The local context |
 | Tag history | each of the two previous tags, the pair, and the previous tag with the word | What may follow what |
-
-A prefix or a suffix exists only when the token has at least that many characters, and the initial feature exists only
-for one token of the sentence, so a token has between 15 and 22 base features. Before the first and after the last token
-the neighbors are fixed marker words, so the model can learn the behavior of the first and last word of a sentence.
-Features of the position of a token, its index in the sentence or the length of the sentence are not among the base
-templates; they belong to an optional group (see Feature Groups below).
 
 Each family exists for a reason. Spelling features let the model memorize the tags of frequent words. Suffix and shape
 features let it guess the tag of a word that it has never seen, because most English words with the suffix `-ing` or
@@ -62,17 +61,17 @@ with all the strings in it. The library uses the hashing trick instead: it compu
 value and uses that number, reduced to a fixed range, as the address of the weight row.
 
 ![Hashing: five features of the token valves are hashed to buckets that address rows of weights with one cell per tag;
-two features can land in the same row and then share its weights](technical-overview-features.svg)
+two features can land in the same row and then share its weights](technical-overview-features.svg){width=85%}
 
 The figure shows the idea for one token. Each feature $f$ is mixed from its template and its value into a 32-bit number
-$h(f)$, and the bucket is the lowest $B$ bits of that number:
+$h(f)$, and the bucket is the lowest $B$ bits of that number, where $B$ is the `hashBits` setting of the trainer
+configuration:
 
 $$\text{bucket}(f) = h(f) \bmod 2^{B}$$
 
-where $B$ is the `hashBits` setting of the trainer configuration. The embedded model uses $B = 19$, a table of
-$2^{19} = 524{,}288$ buckets. Only buckets that hold a weight have a row, so the file stores a sparse table: for each
-occupied bucket, the weights of the tags that have one. The scoring step adds up the rows of the features of the token
-to get 17 sums.
+The embedded model uses 19 bits, a table of 524,288 buckets. Only buckets that hold a weight have a row, so the file
+stores a sparse table: for each occupied bucket, the weights of the tags that have one. The scoring step adds up the
+rows of the features of the token to get 17 sums.
 
 Hashing has clear advantages:
 
@@ -81,13 +80,13 @@ Hashing has clear advantages:
   handled: it lands on some bucket like any other.
 - **Speed.** Looking up a feature is a hash and a bit test, with no string comparison.
 
-It also has a cost. Two different features can land on the same bucket, a collision, and then they share their weights.
-The perceptron cannot tell them apart, so it learns one compromise weight for both. When the table is large compared
-with the number of features that matter, collisions are few, and the damage of a collision is limited to the weights of
-the two features that share a row. The size of the table is a measured trade-off: on the development data, 19 bits was
-statistically tied with the largest size that was tested (22 bits), while 18 bits was borderline, so the trainer
-configuration uses 19 bits. A second cost is that the weights cannot be read by name. For debugging, the library keeps a
-slow, readable reference implementation of the features, which the tests use as the oracle for the fast one.
+Hashing also has a cost. Two different features can land on the same bucket, a collision, and then they share their
+weights. The perceptron cannot tell them apart, so it learns one compromise weight for both. When the table is large
+compared with the number of features that matter, collisions are few, and the damage of a collision is limited to the
+weights of the two features that share a row. The size of the table is a measured trade-off: on the development data, 19
+bits was statistically tied with the largest size that was tested (22 bits), while 18 bits was borderline, so the
+trainer configuration uses 19 bits. A second cost is that the weights cannot be read by name. For debugging, the library
+keeps a slow, readable reference implementation of the features, which the tests use as the oracle for the fast one.
 
 The consequence of hashing for compatibility is strict. A weights file is valid only for the exact features and hash
 that it was trained with. The file header records the feature set and the feature groups, and the decoder follows them.

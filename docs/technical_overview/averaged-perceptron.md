@@ -12,16 +12,18 @@ features for that tag:
 
 $$s(y) = \sum_{f \in F} w_{f,y}$$
 
-where $w_{f,y}$ is the weight that the bucket of the feature $f$ holds for the tag $y$. The tag with the highest score
-is the best guess of the model. The scores are not probabilities and have no fixed scale; they only rank the tags. The
-conversion to a confidence is a separate step (see the Confidence Calibration and Alternatives section).
+where $w_{f,y}$ is the weight that the bucket of the feature $f$ holds for the tag $y$. During training these are the
+current weights, written $W$ in the next two sections; the model that ships uses the averaged weights $\bar{w}$ of the
+Averaging section, stored as integers. The tag with the highest score is the best guess of the model. The scores are not
+probabilities and have no fixed scale; they only rank the tags. The conversion to a confidence is a separate step (see
+the Confidence Calibration and Alternatives section).
 
 The weights are stored as 16-bit integers $q_{f,y}$ with a scale factor $\sigma$ in the file header. At run time the
 decoder adds the integer weights, which is exact, and multiplies the sum by the scale to get the real score:
 
 $$s(y) = \sigma \sum_{f \in F} q_{f,y}$$
 
-In the embedded model the scale is $\sigma = 1/8$, so an integer score of 24 is a real score of 3.
+In the embedded model the scale $\sigma$ is 1/8, so an integer score of 24 is a real score of 3.
 
 ## Training: the Perceptron Update
 
@@ -33,14 +35,7 @@ every present feature $f \in F$ are corrected:
 $$W_{f,\text{gold}} \leftarrow W_{f,\text{gold}} + 1, \qquad W_{f,\text{guess}} \leftarrow W_{f,\text{guess}} - 1$$
 
 where *gold* is the gold tag of the token and *guess* is the tag with the highest score. The weights of the other tags
-and of the features that are not present do not change.
-
-The training loop is shown in the figure below. Read the left part as the loop over tokens and the right part as the
-two things that happen on a mistake.
-
-![Training loop: features, scores and a guess for each token; a wrong guess raises the weights of the gold tag, lowers
-those of the guessed tag and records the update time; at the end the weights are averaged, quantized and
-pruned](technical-overview-training.svg)
+and of the features that are not present do not change. The figure in the Averaging section shows the whole loop.
 
 A small example shows why this works. Suppose that the token `book` has three present features, and that earlier
 training taught all three of them to favor the noun reading: each has the weight 1 for NOUN and 0 for VERB (the other
@@ -67,6 +62,13 @@ the intermediate models. Averaging is the standard refinement of the perceptron 
 this document), and it generalizes better than the plain perceptron because it is less sensitive to the order of the
 examples.
 
+![Training loop: features, scores and a guess for each token; a wrong guess raises the weights of the gold tag, lowers
+those of the guessed tag and records the update time; at the end the weights are averaged, quantized and
+pruned](technical-overview-training.svg){width=85%}
+
+The figure above shows the whole training: the loop over tokens on the left, the two things that happen on a mistake
+on the right, and the averaging, quantization and pruning after the last epoch in the bottom row.
+
 Computing the average naively would require adding the whole weight table at every step, which is far too slow. The
 trick is to keep two numbers per weight: the current weight $W$ and a running sum $U$ of the step numbers at which it
 was updated. Let $t$ be the number of the current step (every token of every epoch is one step, whether or not it
@@ -81,9 +83,9 @@ $d\,(T - t)/T = d - t\,d/T$ to the average.
 
 Two examples show that this is the mean of the values that the weight held. Suppose a weight is raised by 1 at step 2 of
 a run of 10 steps. It is 0 for the first two steps (the update happens after the scores of step 2 are computed) and 1
-for the other eight. Here $W = 1$ and $U = 2$, so the average is $\bar{w} = 1 - 2/10 = 0.8$, which is 8 steps at 1 out
+for the other eight. Here $W$ is 1 and $U$ is 2, so the average $\bar{w}$ is 1 − 2/10 = 0.8, which is 8 steps at 1 out
 of 10. Suppose it is raised at step 2 and lowered again at step 9. It is 1 for steps 3 to 9, that is 7 steps. Here
-$W = 0$ and $U = 2 - 9 = -7$, so the average is $\bar{w} = 0 + 7/10 = 0.7$.
+$W$ is 0 and $U$ is 2 − 9 = −7, so the average $\bar{w}$ is 0 + 7/10 = 0.7.
 
 ## Integer and Deterministic Training
 
@@ -96,7 +98,7 @@ $$q = \text{round}\left(\frac{S\,(W\,T - U)}{T}\right) = \text{round}(S\,\bar{w}
 
 where $S$ is the quantization factor, a power of two (8 in the current configuration), rounding is half away from zero,
 a result outside the range is clamped to it, and the file records the scale $\sigma = 1/S$ so that the decoder can undo
-it. The same example weight of 0.8 becomes $q = \text{round}(8 \cdot 0.8) = \text{round}(6.4) = 6$,
+it. The same example weight of 0.8 becomes round(8 × 0.8) = round(6.4) = 6,
 which is a real weight of 0.75. The sums are checked for overflow, so a run that is too long for 64 bits fails with a
 message instead of silently writing wrong weights.
 

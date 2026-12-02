@@ -65,6 +65,11 @@ from them is never reported as a held-out result. The items of the harder tranch
 that use the output of another model family and never the output of this tagger, so that the set does not simply reflect
 the mistakes that this tagger already makes.
 
+The figure below summarizes how the three kinds of data are kept apart. Each column is one kind of data, read from top
+to bottom: what the data are, what they are used for and what results from them. The training data only train
+candidate weights, the development data only select and freeze the model, and the held-out data are opened once,
+through the gate described next. The bar at the bottom stands for the leakage checks between all three.
+
 ![Data flow: training data train the model, development data select and freeze it, and held-out data evaluate it once
 through a gate; leakage checks cover all three](technical-overview-evaluation.svg)
 
@@ -121,11 +126,11 @@ than its marker suggests. A set with no harmful error at all gets a degenerate i
 every resample of its documents has no harmful error either; its 0 is not a precise estimate, and the chart labels such
 a point as not informative.
 
-![Held-out results of the embedded model: accuracy and harmful errors per 1,000 noun-verb decisions on the open corpus
-test, gold v2 test, UD English-EWT test, shape probe and challenge set, each as a measured value with a horizontal bar
-for its 95% bootstrap interval over documents; smaller sets have wider accuracy
-intervals, and a set without harmful errors is labeled as having a zero-width interval that is not
-informative](figures/held-out-results.svg)
+![Held-out results with their 95% intervals.](figures/held-out-results.svg){alt="Accuracy and harmful errors per
+1,000 noun-verb decisions on the open corpus test, gold v2 test, UD English-EWT test, shape probe and challenge set,
+each as a measured value with a horizontal bar for its 95% bootstrap interval over documents; smaller sets have wider
+accuracy intervals, and a set without harmful errors is labeled as having a zero-width interval that is not
+informative."}
 
 ## Reproducibility
 
