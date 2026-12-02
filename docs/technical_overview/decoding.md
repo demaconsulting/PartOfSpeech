@@ -17,6 +17,13 @@ does the following:
    never depends on anything but the input.
 5. Passes the chosen tag on as the previous tag of the next token.
 
+In symbols, with $C$ the set of allowed tags of the token (its candidates) and $s(y)$ the real score of the tag $y$, the
+decision of step 4 is
+
+$$y_{\text{best}} = \underset{y \in C}{\arg\,\max}\ s(y)$$
+
+and a tie between candidates goes to the one with the lowest tag number.
+
 The first token starts from two fixed start markers in place of previous tags, so no information crosses a sentence
 boundary. The figure below shows the restriction and the decision for one token.
 

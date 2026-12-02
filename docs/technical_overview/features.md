@@ -64,10 +64,15 @@ value and uses that number, reduced to a fixed range, as the address of the weig
 ![Hashing: five features of the token valves are hashed to buckets that address rows of weights with one cell per tag;
 two features can land in the same row and then share its weights](technical-overview-features.svg)
 
-The figure shows the idea for one token. Each feature is mixed into a bucket number below 2^hashBits. The embedded
-model uses 19 bits, a table of 524,288 buckets (the number is the `hashBits` setting of the trainer configuration). Only
-buckets that hold a weight have a row, so the file stores a sparse table: for each occupied bucket, the weights of the
-tags that have one. The scoring step adds up the rows of the features of the token to get 17 sums.
+The figure shows the idea for one token. Each feature $f$ is mixed from its template and its value into a 32-bit number
+$h(f)$, and the bucket is the lowest $B$ bits of that number:
+
+$$\text{bucket}(f) = h(f) \bmod 2^{B}$$
+
+where $B$ is the `hashBits` setting of the trainer configuration. The embedded model uses $B = 19$, a table of
+$2^{19} = 524{,}288$ buckets. Only buckets that hold a weight have a row, so the file stores a sparse table: for each
+occupied bucket, the weights of the tags that have one. The scoring step adds up the rows of the features of the token
+to get 17 sums.
 
 Hashing has clear advantages:
 
