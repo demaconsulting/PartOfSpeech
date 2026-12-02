@@ -1,0 +1,17 @@
+[
+  {"threshold": 0.45, "answered": 5052, "harmful": 100, "decisions": 5062},
+  {"threshold": 0.5, "answered": 5039, "harmful": 99, "decisions": 5062},
+  {"threshold": 0.55, "answered": 4992, "harmful": 88, "decisions": 5062},
+  {"threshold": 0.6, "answered": 4943, "harmful": 71, "decisions": 5062},
+  {"threshold": 0.65, "answered": 4897, "harmful": 62, "decisions": 5062},
+  {"threshold": 0.7, "answered": 4845, "harmful": 52, "decisions": 5062},
+  {"threshold": 0.75, "answered": 4762, "harmful": 42, "decisions": 5062},
+  {"threshold": 0.8, "answered": 4682, "harmful": 33, "decisions": 5062},
+  {"threshold": 0.85, "answered": 4580, "harmful": 24, "decisions": 5062},
+  {"threshold": 0.9, "answered": 4447, "harmful": 19, "decisions": 5062},
+  {"threshold": 0.95, "answered": 4185, "harmful": 11, "decisions": 5062},
+  {"threshold": 0.96, "answered": 4089, "harmful": 11, "decisions": 5062},
+  {"threshold": 0.97, "answered": 3962, "harmful": 7, "decisions": 5062},
+  {"threshold": 0.98, "answered": 3751, "harmful": 7, "decisions": 5062},
+  {"threshold": 0.99, "answered": 3380, "harmful": 5, "decisions": 5062}
+]

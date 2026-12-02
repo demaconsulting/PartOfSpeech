@@ -1,0 +1,139 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Accuracy and harmful errors per 1,000 noun-verb decisions of the embedded model on the held-out sets, with their 95% bootstrap intervals over documents. Data source note: read directly from the committed evaluation record ../../evaluation/test-results.json (the array 'sets'), outside this folder on purpose so that the chart cannot drift from the record. A set with no harmful error has a zero-width bootstrap interval at 0 (every resample is 0 too); such a point is labeled as not informative from the data, not by its name.",
+  "data": {"url": "../../evaluation/test-results.json", "format": {"type": "json", "property": "sets"}},
+  "transform": [
+    {"filter": "indexof(['open-test', 'gold-v2-test', 'ud-test-mapped', 'shape-probe', 'challenge-set'], datum.name) >= 0"},
+    {
+      "calculate": "datum.name == 'open-test' ? 'Open corpus test' : datum.name == 'gold-v2-test' ? 'Gold v2 test' : datum.name == 'ud-test-mapped' ? 'UD English-EWT, mapped' : datum.name == 'shape-probe' ? 'Shape probe' : 'Challenge set'",
+      "as": "set"
+    },
+    {"calculate": "datum.set + ' (' + format(datum.tokens, ',') + ')'", "as": "setLabel"},
+    {"calculate": "indexof(['open-test', 'gold-v2-test', 'ud-test-mapped', 'shape-probe', 'challenge-set'], datum.name)", "as": "order"}
+  ],
+  "padding": 8,
+  "background": "transparent",
+  "spacing": 24,
+  "hconcat": [
+    {
+      "width": 285,
+      "height": 200,
+      "encoding": {
+        "y": {
+          "field": "setLabel",
+          "type": "nominal",
+          "title": null,
+          "sort": {"field": "order", "op": "min"},
+          "axis": {"labelLimit": 300}
+        }
+      },
+      "layer": [
+        {
+          "mark": {"type": "rule", "color": "#2563eb", "strokeWidth": 2.5, "opacity": 1},
+          "encoding": {
+            "x": {
+              "field": "accuracyLow",
+              "type": "quantitative",
+              "title": "Accuracy (%)",
+              "scale": {"domain": [86, 100], "nice": false},
+              "axis": {"values": [86, 88, 90, 92, 94, 96, 98, 100]}
+            },
+            "x2": {"field": "accuracyHigh"}
+          }
+        },
+        {
+          "mark": {"type": "tick", "color": "#2563eb", "thickness": 2.5, "size": 14, "opacity": 1},
+          "encoding": {"x": {"field": "accuracyLow", "type": "quantitative"}}
+        },
+        {
+          "mark": {"type": "tick", "color": "#2563eb", "thickness": 2.5, "size": 14, "opacity": 1},
+          "encoding": {"x": {"field": "accuracyHigh", "type": "quantitative"}}
+        },
+        {
+          "mark": {"type": "point", "shape": "circle", "filled": true, "size": 80, "color": "#1e3a8a", "opacity": 1},
+          "encoding": {"x": {"field": "accuracy", "type": "quantitative"}}
+        },
+        {
+          "mark": {"type": "text", "align": "right", "dx": -8, "dy": -10, "fontSize": 14, "color": "#1e3a8a"},
+          "encoding": {
+            "x": {"field": "accuracyLow", "type": "quantitative"},
+            "text": {"field": "accuracy", "type": "quantitative", "format": ".1f"}
+          }
+        }
+      ]
+    },
+    {
+      "width": 245,
+      "height": 200,
+      "encoding": {
+        "y": {
+          "field": "setLabel",
+          "type": "nominal",
+          "title": null,
+          "sort": {"field": "order", "op": "min"},
+          "axis": null
+        }
+      },
+      "layer": [
+        {
+          "mark": {"type": "rule", "color": "#d97706", "strokeWidth": 2.5, "opacity": 1},
+          "encoding": {
+            "x": {
+              "field": "harmfulPer1000Low",
+              "type": "quantitative",
+              "title": "Harmful errors per 1,000 decisions",
+              "scale": {"domain": [-4, 90], "nice": false},
+              "axis": {"values": [0, 20, 40, 60, 80]}
+            },
+            "x2": {"field": "harmfulPer1000High"}
+          }
+        },
+        {
+          "mark": {"type": "tick", "color": "#d97706", "thickness": 2.5, "size": 14, "opacity": 1},
+          "encoding": {"x": {"field": "harmfulPer1000Low", "type": "quantitative"}}
+        },
+        {
+          "mark": {"type": "tick", "color": "#d97706", "thickness": 2.5, "size": 14, "opacity": 1},
+          "encoding": {"x": {"field": "harmfulPer1000High", "type": "quantitative"}}
+        },
+        {
+          "mark": {"type": "point", "shape": "diamond", "filled": true, "size": 90, "color": "#92400e", "opacity": 1},
+          "encoding": {"x": {"field": "harmfulPer1000", "type": "quantitative"}}
+        },
+        {
+          "transform": [{"filter": "datum.harmful > 0 || datum.harmfulPer1000Low < datum.harmfulPer1000High"}],
+          "mark": {"type": "text", "align": "left", "dx": 8, "dy": -10, "fontSize": 14, "color": "#92400e"},
+          "encoding": {
+            "x": {"field": "harmfulPer1000High", "type": "quantitative"},
+            "text": {"field": "harmfulPer1000", "type": "quantitative", "format": ".1f"}
+          }
+        },
+        {
+          "transform": [
+            {"filter": "datum.harmful == 0 && datum.harmfulPer1000Low == datum.harmfulPer1000High"},
+            {"calculate": "['0 of ' + format(datum.decisions, ',') + ' decisions harmful;', 'zero-width interval, not informative']", "as": "note"}
+          ],
+          "mark": {"type": "text", "align": "left", "baseline": "middle", "dx": 10, "dy": -8, "fontSize": 13, "fontStyle": "italic", "color": "#92400e", "lineHeight": 16},
+          "encoding": {
+            "x": {"field": "harmfulPer1000High", "type": "quantitative"},
+            "text": {"field": "note", "type": "nominal"}
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "axis": {
+      "labelFontSize": 15,
+      "titleFontSize": 15,
+      "titleFontWeight": "normal",
+      "labelColor": "#334155",
+      "titleColor": "#334155",
+      "domainColor": "#94a3b8",
+      "tickColor": "#94a3b8",
+      "gridColor": "#e2e8f0"
+    },
+    "axisY": {"domain": false, "ticks": false, "grid": false, "labelPadding": 8},
+    "view": {"stroke": null}
+  }
+}

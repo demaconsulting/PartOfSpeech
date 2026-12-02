@@ -61,13 +61,13 @@
 
   <rect x="30" y="532" width="260" height="76" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
   <text x="160" y="558" font-size="14" font-weight="600" fill="#166534" text-anchor="middle">Average</text>
-  <text x="160" y="580" font-size="13" font-family="Consolas, monospace" fill="#14532d" text-anchor="middle">averaged = W - U / T</text>
+  <text x="160" y="580" font-size="13" font-family="Consolas, monospace" fill="#14532d" text-anchor="middle">averaged = W &#x2212; U / T</text>
   <text x="160" y="598" font-size="12" fill="#166534" text-anchor="middle">the mean of the weight over all T steps</text>
   <line x1="290" y1="570" x2="320" y2="570" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
 
   <rect x="322" y="532" width="260" height="76" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
   <text x="452" y="558" font-size="14" font-weight="600" fill="#166534" text-anchor="middle">Quantize and prune</text>
-  <text x="452" y="580" font-size="13" font-family="Consolas, monospace" fill="#14532d" text-anchor="middle">round(S * averaged)</text>
+  <text x="452" y="580" font-size="13" font-family="Consolas, monospace" fill="#14532d" text-anchor="middle">round(S &#xD7; averaged)</text>
   <text x="452" y="598" font-size="12" fill="#166534" text-anchor="middle">drop weights of small magnitude</text>
   <line x1="582" y1="570" x2="612" y2="570" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
 

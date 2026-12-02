@@ -38,17 +38,23 @@ tags of the entry. This is the right choice for a curated list: every correct en
 cost is that a wrong entry forces a wrong tag everywhere the term occurs, with a confidence of 1, and the model cannot
 object.
 
-In soft mode the entry adds a preference to each tag of the entry. The size of the preference is the soft strength times
-the temperature of the model, so the strength is measured in the unit of the log-odds, the quantity inside the softmax.
-A preference of strength `k` multiplies the odds of the preferred tag against each other tag by `exp(k)`. The default
-strength of the library is currently 2, so the odds change by a factor of about 7.4. Consider two candidates, VERB with
-a probability of 80% and NOUN with 20%, and an entry that prefers NOUN. The odds of NOUN are 1 to 4; multiplied by 7.4
+In soft mode the entry adds a preference to each tag of the entry. The size of the preference is the soft strength $k$
+times the temperature $\tau$ of the model, so the strength is measured in the unit of the log-odds, the quantity inside
+the softmax. Adding $k\,\tau$ to the score of a preferred tag $y$ and nothing to another candidate $z$ multiplies their
+odds by the same factor, whatever their scores. With $p$ the probability without the entry and $p_{\text{soft}}$ the
+probability with it:
+
+$$\frac{p_{\text{soft}}(y)}{p_{\text{soft}}(z)} = \frac{\exp((s(y) + k\tau)/\tau)}{\exp(s(z)/\tau)} = e^{k}\,\frac{p(y)}{p(z)}$$
+
+The default strength of the
+library is currently 2, so the odds change by a factor of e², about 7.4. Consider two candidates, VERB with a
+probability of 80% and NOUN with 20%, and an entry that prefers NOUN. The odds of NOUN are 1 to 4; multiplied by 7.4
 they are about 1.85 to 1, so NOUN becomes the answer with a probability of about 65%. If the model had been 95% sure of
 VERB, the odds of NOUN would be about 1 to 19, and after the factor about 0.39 to 1: VERB stays the answer with a
-probability of 72%. For two candidates the break-even point is a confidence of about 88%. A soft entry overrules a
-doubtful model and yields to a confident one, which is the point of soft mode for a list that is not curated or may
-contain mistakes. The default strength was chosen on development data with simulated glossaries, taking the cost of
-wrong entries into account.
+probability of 72%. For two candidates the break-even point is a confidence of $e^{k}/(1 + e^{k})$, about 88%. A soft
+entry overrules a doubtful model and yields to a confident one, which is the point of soft mode for a list that is not
+curated or may contain mistakes. The default strength was chosen on development data with simulated glossaries, taking
+the cost of wrong entries into account.
 
 ## Why Boosts and Not a Trained Feature
 

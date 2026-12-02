@@ -6,40 +6,36 @@ reproducible with integer arithmetic.
 
 ## Scoring
 
-For a token, the feature extractor produces a set of present features, each addressed by a bucket. The weight table
-holds one integer weight for each bucket and tag. The score of a tag is the sum of the weights of the present
+For a token, the feature extractor produces a set $F$ of present features, each addressed by a bucket. The weight table
+holds one integer weight for each bucket and tag. The score of a tag $y$ is the sum of the weights of the present
 features for that tag:
 
-```text
-score(tag) = sum over the present features f of  weight[f][tag]
-```
+$$s(y) = \sum_{f \in F} w_{f,y}$$
 
-The tag with the highest score is the best guess of the model. The scores are not probabilities and have no fixed
-scale; they only rank the tags. The conversion to a confidence is a separate step (see the Confidence Calibration and
-Alternatives section).
+where $w_{f,y}$ is the weight that the bucket of the feature $f$ holds for the tag $y$. During training these are the
+current weights, written $W$ in the next two sections; the model that ships uses the averaged weights $\bar{w}$ of the
+Averaging section, stored as integers. The tag with the highest score is the best guess of the model. The scores are not
+probabilities and have no fixed scale; they only rank the tags. The conversion to a confidence is a separate step (see
+the Confidence Calibration and Alternatives section).
 
-The weights are stored as 16-bit integers with a scale factor in the file header. At run time the decoder adds the
-integer weights, which is exact, and multiplies the sum by the scale to get the real score. In the embedded model the
-scale is 1/8, so an integer score of 24 is a real score of 3.
+The weights are stored as 16-bit integers $q_{f,y}$ with a scale factor $\sigma$ in the file header. At run time the
+decoder adds the integer weights, which is exact, and multiplies the sum by the scale to get the real score:
+
+$$s(y) = \sigma \sum_{f \in F} q_{f,y}$$
+
+In the embedded model the scale $\sigma$ is 1/8, so an integer score of 24 is a real score of 3.
 
 ## Training: the Perceptron Update
 
 The perceptron learns from mistakes. Training reads sentences in which the tokens carry gold tags, and it processes the
 tokens in order. For each token it computes the scores with the current weights, takes the best tag as its guess and
-compares it with the gold tag. If the guess is right, nothing changes. If the guess is wrong, the weights of the present
-features are corrected:
+compares it with the gold tag. If the guess is right, nothing changes. If the guess is wrong, the current weights $W$ of
+every present feature $f \in F$ are corrected:
 
-```text
-weight[f][gold]  = weight[f][gold]  + 1
-weight[f][guess] = weight[f][guess] - 1      for every present feature f
-```
+$$W_{f,\text{gold}} \leftarrow W_{f,\text{gold}} + 1, \qquad W_{f,\text{guess}} \leftarrow W_{f,\text{guess}} - 1$$
 
-The training loop is shown in the figure below. Read the left part as the loop over tokens and the right part as the
-two things that happen on a mistake.
-
-![Training loop: features, scores and a guess for each token; a wrong guess raises the weights of the gold tag, lowers
-those of the guessed tag and records the update time; at the end the weights are averaged, quantized and
-pruned](technical-overview-training.svg)
+where *gold* is the gold tag of the token and *guess* is the tag with the highest score. The weights of the other tags
+and of the features that are not present do not change. The figure in the Averaging section shows the whole loop.
 
 A small example shows why this works. Suppose that the token `book` has three present features, and that earlier
 training taught all three of them to favor the noun reading: each has the weight 1 for NOUN and 0 for VERB (the other
@@ -66,36 +62,45 @@ the intermediate models. Averaging is the standard refinement of the perceptron 
 this document), and it generalizes better than the plain perceptron because it is less sensitive to the order of the
 examples.
 
-Computing the average naively would require adding the whole weight table at every step, which is far too slow. The
-trick is to keep two numbers per weight: the current weight `W` and a running sum `U` of the step numbers at which it
-was updated. Let `t` be the number of the current step (every token of every epoch is one step, whether or not it
-causes an update) and `T` the total number of steps. When an update adds `d` to a weight at step `t`, the trainer
-also adds `t * d` to `U`. At the end, the average of the weight over all steps is:
+![Training loop: features, scores and a guess for each token; a wrong guess raises the weights of the gold tag, lowers
+those of the guessed tag and records the update time; at the end the weights are averaged, quantized and
+pruned](technical-overview-training.svg){width=85%}
 
-```text
-averaged weight = W - U / T
-```
+The figure above shows the whole training: the loop over tokens on the left, the two things that happen on a mistake
+on the right, and the averaging, quantization and pruning after the last epoch in the bottom row.
+
+Computing the average naively would require adding the whole weight table at every step, which is far too slow. The
+trick is to keep two numbers per weight: the current weight $W$ and a running sum $U$ of the step numbers at which it
+was updated. Let $t$ be the number of the current step (every token of every epoch is one step, whether or not it
+causes an update) and $T$ the total number of steps. When an update adds $d$ to a weight at step $t$, the trainer
+also adds $t \cdot d$ to $U$. At the end, the average of the weight over all steps is:
+
+$$\bar{w} = \frac{1}{T} \sum_{t=1}^{T} w_t = W - \frac{U}{T}$$
+
+where $w_t$ is the value of the weight when the scores of step $t$ are computed. The two sides agree because an update
+of $d$ at step $t$ takes effect from step $t + 1$, so it changes the weight for the remaining $T - t$ steps and adds
+$d\,(T - t)/T = d - t\,d/T$ to the average.
 
 Two examples show that this is the mean of the values that the weight held. Suppose a weight is raised by 1 at step 2 of
 a run of 10 steps. It is 0 for the first two steps (the update happens after the scores of step 2 are computed) and 1
-for the other eight. Here `W` is 1 and `U` is 2, so the average is 1 - 2/10 = 0.8, which is 8 steps at 1 out of 10.
-Suppose it is raised at step 2 and lowered again at step 9. It is 1 for steps 3 to 9, that is 7 steps. Here `W` is 0 and
-`U` is 2 - 9 = -7, so the average is 0 + 7/10 = 0.7.
+for the other eight. Here $W$ is 1 and $U$ is 2, so the average $\bar{w}$ is 1 − 2/10 = 0.8, which is 8 steps at 1 out
+of 10. Suppose it is raised at step 2 and lowered again at step 9. It is 1 for steps 3 to 9, that is 7 steps. Here
+$W$ is 0 and $U$ is 2 − 9 = −7, so the average $\bar{w}$ is 0 + 7/10 = 0.7.
 
 ## Integer and Deterministic Training
 
-The trainer uses integer arithmetic throughout. The current weights are integers, the sums `U` are 64-bit integers and
+The trainer uses integer arithmetic throughout. The current weights are integers, the sums $U$ are 64-bit integers and
 the step counter is an integer. A mistake adds or subtracts 1, so no floating-point value ever enters the weights. The
-final average is quantized to the 16-bit integers of the file with exact integer arithmetic:
+final average is quantized to the 16-bit integers $q$ of the file with exact integer arithmetic:
 
-```text
-stored weight = round( S * (W * T - U) / T )     clamped to the range -32767 to 32767
-```
+$$q = \text{round}\left(\frac{S\,(W\,T - U)}{T}\right) = \text{round}(S\,\bar{w}),
+\qquad {-32767} \le q \le 32767$$
 
-where `S` is the quantization factor, a power of two (8 in the current configuration), rounding is half away from zero,
-and the file records the scale `1/S` so that the decoder can undo it. The same example weight of 0.8 becomes
-round(8 * 0.8) = round(6.4) = 6, which is a real weight of 0.75. The sums are checked for overflow, so a run that is
-too long for 64 bits fails with a message instead of silently writing wrong weights.
+where $S$ is the quantization factor, a power of two (8 in the current configuration), rounding is half away from zero,
+a result outside the range is clamped to it, and the file records the scale $\sigma = 1/S$ so that the decoder can undo
+it. The same example weight of 0.8 becomes round(8 × 0.8) = round(6.4) = 6,
+which is a real weight of 0.75. The sums are checked for overflow, so a run that is too long for 64 bits fails with a
+message instead of silently writing wrong weights.
 
 After the quantization the trainer prunes the weights of small magnitude: a weight is dropped when its absolute value,
 whether the weight is positive or negative, is at most the pruning threshold, which in the current configuration is 8

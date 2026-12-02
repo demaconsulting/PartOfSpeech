@@ -3,7 +3,8 @@
 A model can only be trusted as far as its evaluation can be trusted. This section describes, at a high level, what the
 model is trained on, how its settings are chosen without looking at the data that is used to judge it, how the final
 judgment is made, and how the central metric, the harmful error, is defined. The figures themselves are in the
-evaluation record of the repository and are not repeated here.
+evaluation record of the repository and are not repeated here; the one chart of held-out results in this section is
+drawn directly from that record.
 
 ## Training Data
 
@@ -64,6 +65,11 @@ from them is never reported as a held-out result. The items of the harder tranch
 that use the output of another model family and never the output of this tagger, so that the set does not simply reflect
 the mistakes that this tagger already makes.
 
+The figure below summarizes how the three kinds of data are kept apart. Each column is one kind of data, read from top
+to bottom: what the data are, what they are used for and what results from them. The training data only train
+candidate weights, the development data only select and freeze the model, and the held-out data are opened once,
+through the gate described next. The bar at the bottom stands for the leakage checks between all three.
+
 ![Data flow: training data train the model, development data select and freeze it, and held-out data evaluate it once
 through a gate; leakage checks cover all three](technical-overview-evaluation.svg)
 
@@ -113,6 +119,18 @@ the reading of the sentence. The harmful error is defined for this purpose:
 The metric is deliberately narrow, and the evaluation record reports the usual measures as well: accuracy, the
 log-likelihood, the expected calibration error and the precision and recall of every tag, with 95% intervals. Because
 the intervals are bootstrap intervals by document, they describe the noise of the sample and not a change of genre.
+
+The figure below shows two of these measures for the five held-out sets, as the evaluation record holds them. Look at
+the width of the bars as much as at the markers: the small sets have wide intervals, and a figure from them says less
+than its marker suggests. A set with no harmful error at all gets a degenerate interval of zero width at 0, because
+every resample of its documents has no harmful error either; its 0 is not a precise estimate, and the chart labels such
+a point as not informative.
+
+![Held-out results with their 95% intervals.](figures/held-out-results.svg){alt="Accuracy and harmful errors per
+1,000 noun-verb decisions on the open corpus test, gold v2 test, UD English-EWT test, shape probe and challenge set,
+each as a measured value with a horizontal bar for its 95% bootstrap interval over documents; smaller sets have wider
+accuracy intervals, and a set without harmful errors is labeled as having a zero-width interval that is not
+informative."}
 
 ## Reproducibility
 

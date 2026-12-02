@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="594" viewBox="0 0 900 594" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Rounded white card keeps the figure readable on any page background -->
+  <rect x="10" y="10" width="880" height="574" rx="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="450" y="44" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle">Operating thresholds: fewer harmful errors, fewer answers</text>
+  <text x="450" y="66" font-size="13" fill="#475569" text-anchor="middle">Pooled development noun-verb decisions, from the evaluation record; the first threshold that meets both targets is chosen</text>
+  <image href="operating-thresholds.vl.json" x="40" y="86" width="820" height="480"/>
+</svg>

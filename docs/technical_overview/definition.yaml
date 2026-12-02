@@ -3,6 +3,9 @@ resource-path:
   - docs/technical_overview
   - docs/template
   - docs/images
+  # The CanvasNet filter links the equations and charts it draws (cached in docs/generated/canvasnet) relative to the
+  # output file in this folder; listing it lets Pandoc find them when it embeds the resources.
+  - docs/technical_overview/generated
 embed-resources: true
 input-files:
   - docs/technical_overview/title.txt

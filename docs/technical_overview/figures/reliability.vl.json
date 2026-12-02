@@ -1,0 +1,77 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Reliability of the pooled development noun-verb decisions (5,062): the share of correct decisions against the mean confidence of the chosen tag, for the eight confidence groups of the table 'Reliability of the pooled decisions' of docs/evaluation/confidence-thresholds.md. Data source note: the groups exist in no JSON file of the evaluation record, only in that generated Markdown table, so reliability.json copies its values exactly; update it when the trainer rewrites the table. A calibrated model lies on the diagonal.",
+  "data": {"url": "reliability.json"},
+  "transform": [
+    {"calculate": "100 * datum.meanConfidence", "as": "confidencePercent"}
+  ],
+  "width": 420,
+  "height": 420,
+  "padding": 8,
+  "background": "transparent",
+  "encoding": {
+    "x": {
+      "field": "confidencePercent",
+      "type": "quantitative",
+      "title": "Mean confidence of the chosen tag (%)",
+      "scale": {"domain": [30, 100], "nice": false},
+      "axis": {"values": [30, 40, 50, 60, 70, 80, 90, 100]}
+    },
+    "y": {
+      "field": "correctPercent",
+      "type": "quantitative",
+      "title": "Decisions whose chosen tag is correct (%)",
+      "scale": {"domain": [30, 100], "nice": false},
+      "axis": {"values": [30, 40, 50, 60, 70, 80, 90, 100]}
+    }
+  },
+  "layer": [
+    {
+      "data": {"values": [{"x": 30, "y": 30}, {"x": 100, "y": 100}]},
+      "mark": {"type": "line", "color": "#64748b", "strokeDash": [6, 4], "strokeWidth": 1.5, "opacity": 1},
+      "encoding": {
+        "x": {"field": "x", "type": "quantitative"},
+        "y": {"field": "y", "type": "quantitative"}
+      }
+    },
+    {
+      "data": {"values": [{"x": 74, "y": 66, "label": "perfect calibration"}]},
+      "mark": {"type": "text", "align": "left", "angle": -45, "fontSize": 14, "color": "#475569"},
+      "encoding": {
+        "x": {"field": "x", "type": "quantitative"},
+        "y": {"field": "y", "type": "quantitative"},
+        "text": {"field": "label", "type": "nominal"}
+      }
+    },
+    {
+      "mark": {"type": "line", "color": "#2563eb", "strokeWidth": 2.5, "opacity": 1}
+    },
+    {
+      "mark": {"type": "circle", "color": "#2563eb", "stroke": "#ffffff", "strokeWidth": 1.5, "opacity": 1},
+      "encoding": {
+        "size": {
+          "field": "decisions",
+          "type": "quantitative",
+          "title": "Decisions in the group",
+          "scale": {"type": "sqrt", "domain": [0, 3400], "range": [0, 600]},
+          "legend": {"values": [100, 1000, 3000], "orient": "bottom-right", "fillColor": "#ffffff", "padding": 8, "symbolFillColor": "#2563eb", "symbolStrokeColor": "#ffffff", "symbolOpacity": 1}
+        }
+      }
+    }
+  ],
+  "config": {
+    "axis": {
+      "labelFontSize": 15,
+      "titleFontSize": 15,
+      "titleFontWeight": "normal",
+      "labelColor": "#334155",
+      "titleColor": "#334155",
+      "domainColor": "#94a3b8",
+      "tickColor": "#94a3b8",
+      "gridColor": "#e2e8f0"
+    },
+    "axisY": {"titlePadding": 10},
+    "legend": {"labelFontSize": 14, "titleFontSize": 14, "titleFontWeight": "normal", "labelColor": "#334155", "titleColor": "#334155"},
+    "view": {"stroke": null}
+  }
+}
