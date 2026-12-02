@@ -2,6 +2,6 @@
   <!-- Rounded white card keeps the figure readable on any page background -->
   <rect x="10" y="10" width="880" height="488" rx="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
   <text x="450" y="44" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle">Temperature: how fast the confidence grows with the score gap</text>
-  <text x="450" y="66" font-size="13" fill="#475569" text-anchor="middle">Two candidates, p = 1 / (1 + exp(&#x2212;gap / T)); T = 9.514 is the temperature stored in the weights file</text>
+  <text x="450" y="66" font-size="13" fill="#475569" text-anchor="middle">Two candidates, p = 1 / (1 + exp(&#x2212;gap / T)), for T = 1 and for the temperature stored in the weights file</text>
   <image href="softmax-temperature.vl.json" x="40" y="86" width="820" height="389"/>
 </svg>

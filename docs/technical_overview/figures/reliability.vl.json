@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Reliability of the pooled development noun-verb decisions (5,062): the share of correct decisions against the mean confidence of the chosen tag, for the eight confidence groups of the table 'Reliability of the pooled decisions' of docs/evaluation/confidence-thresholds.md, whose values reliability.json copies exactly. A calibrated model lies on the diagonal.",
+  "description": "Reliability of the pooled development noun-verb decisions (5,062): the share of correct decisions against the mean confidence of the chosen tag, for the eight confidence groups of the table 'Reliability of the pooled decisions' of docs/evaluation/confidence-thresholds.md. Data source note: the groups exist in no JSON file of the evaluation record, only in that generated Markdown table, so reliability.json copies its values exactly; update it when the trainer rewrites the table. A calibrated model lies on the diagonal.",
   "data": {"url": "reliability.json"},
   "transform": [
     {"calculate": "100 * datum.meanConfidence", "as": "confidencePercent"}

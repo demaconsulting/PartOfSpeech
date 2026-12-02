@@ -2,6 +2,6 @@
   <!-- Rounded white card keeps the figure readable on any page background -->
   <rect x="10" y="10" width="880" height="564" rx="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
   <text x="450" y="44" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle">Reliability: confidence against the share of correct decisions</text>
-  <text x="450" y="66" font-size="13" fill="#475569" text-anchor="middle">Pooled development noun-verb decisions (5,062) in eight confidence groups, from the evaluation record</text>
+  <text x="450" y="66" font-size="13" fill="#475569" text-anchor="middle">Pooled development noun-verb decisions in eight confidence groups, from the evaluation record</text>
   <image href="reliability.vl.json" x="180" y="86" width="540" height="468"/>
 </svg>

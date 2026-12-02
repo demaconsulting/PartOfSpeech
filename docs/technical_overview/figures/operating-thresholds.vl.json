@@ -1,12 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Harmful errors per 1,000 answered decisions and coverage against the confidence threshold on the pooled development noun-verb decisions (5,062 decisions: 4,451 of the open development split and 611 of gold v2). The counts in operating-curve.json are copied from the table 'Curve: Pooled development decisions' of docs/evaluation/confidence-thresholds.md; the rates are computed from them as the trainer does (coverage = 100 * answered / 5062, harmful rate = 1000 * harmful / answered). The targets and the selected thresholds are those of docs/evaluation/operating-points.json.",
-  "data": {"url": "operating-curve.json"},
-  "transform": [
-    {"calculate": "100 * datum.answered / 5062", "as": "coverage"},
-    {"calculate": "1000 * datum.harmful / datum.answered", "as": "harmfulRate"},
-    {"calculate": "datum.threshold == 0.9 ? 'strict' : datum.threshold == 0.75 ? 'balanced' : 'other'", "as": "point"}
-  ],
+  "description": "Harmful errors per 1,000 answered decisions and coverage against the confidence threshold on the pooled development noun-verb decisions. Data source note: the selected points, their thresholds and their targets are read directly from the committed evaluation record ../../evaluation/operating-points.json (the array 'points'), outside this folder on purpose so that they cannot drift from the record. The curve itself exists in no JSON file of the record, only in the table 'Curve: Pooled development decisions' of docs/evaluation/confidence-thresholds.md (and its total 'Pooled: 5,062 noun-verb decisions'), so operating-curve.json copies those counts; the rates are computed from them as the trainer does (coverage = 100 * answered / decisions, harmful rate = 1000 * harmful / answered). If the copy is stale after retraining, the selected points no longer lie on the curve.",
   "padding": 8,
   "background": "transparent",
   "spacing": 26,
@@ -25,29 +19,37 @@
       },
       "layer": [
         {
-          "data": {"values": [{"threshold": 0.75, "label": "balanced 0.75"}, {"threshold": 0.9, "label": "strict 0.90"}]},
+          "data": {"url": "../../evaluation/operating-points.json", "format": {"type": "json", "property": "points"}},
           "mark": {"type": "rule", "color": "#d97706", "strokeWidth": 1.5, "opacity": 1}
         },
         {
-          "data": {"values": [{"threshold": 0.75, "label": "balanced 0.75"}, {"threshold": 0.9, "label": "strict 0.90"}]},
+          "data": {"url": "../../evaluation/operating-points.json", "format": {"type": "json", "property": "points"}},
+          "transform": [{"calculate": "datum.name + ' ' + format(datum.threshold, '.2f')", "as": "label"}],
           "mark": {"type": "text", "align": "left", "baseline": "top", "dx": 5, "dy": 2, "fontSize": 15, "fontWeight": "bold", "color": "#92400e"},
           "encoding": {"y": {"value": 0}, "text": {"field": "label", "type": "nominal"}}
         },
         {
-          "data": {"values": [{"limit": 10, "label": "balanced limit 10"}, {"limit": 5, "label": "strict limit 5"}]},
+          "data": {"url": "../../evaluation/operating-points.json", "format": {"type": "json", "property": "points"}},
           "mark": {"type": "rule", "color": "#64748b", "strokeDash": [6, 4], "strokeWidth": 1.5, "opacity": 1},
-          "encoding": {"x": {"datum": 0.45, "type": "quantitative"}, "x2": {"datum": 1}, "y": {"field": "limit", "type": "quantitative"}}
+          "encoding": {
+            "x": {"datum": 0.45, "type": "quantitative"},
+            "x2": {"datum": 1},
+            "y": {"field": "maxHarmfulPer1000Answered", "type": "quantitative"}
+          }
         },
         {
-          "data": {"values": [{"limit": 10, "label": "balanced limit 10"}, {"limit": 5, "label": "strict limit 5"}]},
+          "data": {"url": "../../evaluation/operating-points.json", "format": {"type": "json", "property": "points"}},
+          "transform": [{"calculate": "datum.name + ' limit ' + format(datum.maxHarmfulPer1000Answered, '~g')", "as": "label"}],
           "mark": {"type": "text", "align": "right", "baseline": "bottom", "dy": -3, "fontSize": 14, "color": "#475569"},
           "encoding": {
             "x": {"datum": 1, "type": "quantitative"},
-            "y": {"field": "limit", "type": "quantitative"},
+            "y": {"field": "maxHarmfulPer1000Answered", "type": "quantitative"},
             "text": {"field": "label", "type": "nominal"}
           }
         },
         {
+          "data": {"url": "operating-curve.json"},
+          "transform": [{"calculate": "1000 * datum.harmful / datum.answered", "as": "harmfulRate"}],
           "mark": {"type": "line", "color": "#2563eb", "strokeWidth": 2.5, "opacity": 1, "point": {"filled": true, "size": 40, "color": "#2563eb", "opacity": 1}},
           "encoding": {
             "y": {
@@ -60,19 +62,19 @@
           }
         },
         {
-          "transform": [{"filter": "datum.point != 'other'"}],
+          "data": {"url": "../../evaluation/operating-points.json", "format": {"type": "json", "property": "points"}},
           "mark": {"type": "point", "filled": true, "size": 150, "color": "#d97706", "stroke": "#92400e", "strokeWidth": 1.5, "opacity": 1},
           "encoding": {
-            "y": {"field": "harmfulRate", "type": "quantitative"},
-            "shape": {"field": "point", "type": "nominal", "scale": {"domain": ["balanced", "strict"], "range": ["diamond", "square"]}, "legend": null}
+            "y": {"field": "harmfulPer1000Answered", "type": "quantitative"},
+            "shape": {"field": "name", "type": "nominal", "scale": {"domain": ["balanced", "strict"], "range": ["diamond", "square"]}, "legend": null}
           }
         },
         {
-          "transform": [{"filter": "datum.point != 'other'"}],
+          "data": {"url": "../../evaluation/operating-points.json", "format": {"type": "json", "property": "points"}},
           "mark": {"type": "text", "align": "right", "dx": -10, "dy": 14, "fontSize": 15, "fontWeight": "bold", "color": "#92400e"},
           "encoding": {
-            "y": {"field": "harmfulRate", "type": "quantitative"},
-            "text": {"field": "harmfulRate", "type": "quantitative", "format": ".1f"}
+            "y": {"field": "harmfulPer1000Answered", "type": "quantitative"},
+            "text": {"field": "harmfulPer1000Answered", "type": "quantitative", "format": ".1f"}
           }
         }
       ]
@@ -91,24 +93,31 @@
       },
       "layer": [
         {
-          "data": {"values": [{"threshold": 0.75}, {"threshold": 0.9}]},
+          "data": {"url": "../../evaluation/operating-points.json", "format": {"type": "json", "property": "points"}},
           "mark": {"type": "rule", "color": "#d97706", "strokeWidth": 1.5, "opacity": 1}
         },
         {
-          "data": {"values": [{"floor": 85, "label": "balanced floor 85%"}, {"floor": 60, "label": "strict floor 60%"}]},
+          "data": {"url": "../../evaluation/operating-points.json", "format": {"type": "json", "property": "points"}},
           "mark": {"type": "rule", "color": "#64748b", "strokeDash": [6, 4], "strokeWidth": 1.5, "opacity": 1},
-          "encoding": {"x": {"datum": 0.45, "type": "quantitative"}, "x2": {"datum": 1}, "y": {"field": "floor", "type": "quantitative"}}
+          "encoding": {
+            "x": {"datum": 0.45, "type": "quantitative"},
+            "x2": {"datum": 1},
+            "y": {"field": "minCoveragePercent", "type": "quantitative"}
+          }
         },
         {
-          "data": {"values": [{"floor": 85, "label": "balanced floor 85%"}, {"floor": 60, "label": "strict floor 60%"}]},
+          "data": {"url": "../../evaluation/operating-points.json", "format": {"type": "json", "property": "points"}},
+          "transform": [{"calculate": "datum.name + ' floor ' + format(datum.minCoveragePercent, '~g') + '%'", "as": "label"}],
           "mark": {"type": "text", "align": "left", "baseline": "bottom", "dx": 4, "dy": -3, "fontSize": 14, "color": "#475569"},
           "encoding": {
             "x": {"datum": 0.45, "type": "quantitative"},
-            "y": {"field": "floor", "type": "quantitative"},
+            "y": {"field": "minCoveragePercent", "type": "quantitative"},
             "text": {"field": "label", "type": "nominal"}
           }
         },
         {
+          "data": {"url": "operating-curve.json"},
+          "transform": [{"calculate": "100 * datum.answered / datum.decisions", "as": "coverage"}],
           "mark": {"type": "line", "color": "#2563eb", "strokeWidth": 2.5, "opacity": 1, "point": {"filled": true, "size": 40, "color": "#2563eb", "opacity": 1}},
           "encoding": {
             "y": {
@@ -121,18 +130,19 @@
           }
         },
         {
-          "transform": [{"filter": "datum.point != 'other'"}],
+          "data": {"url": "../../evaluation/operating-points.json", "format": {"type": "json", "property": "points"}},
           "mark": {"type": "point", "filled": true, "size": 150, "color": "#d97706", "stroke": "#92400e", "strokeWidth": 1.5, "opacity": 1},
           "encoding": {
-            "y": {"field": "coverage", "type": "quantitative"},
-            "shape": {"field": "point", "type": "nominal", "scale": {"domain": ["balanced", "strict"], "range": ["diamond", "square"]}, "legend": null}
+            "y": {"field": "coveragePercent", "type": "quantitative"},
+            "shape": {"field": "name", "type": "nominal", "scale": {"domain": ["balanced", "strict"], "range": ["diamond", "square"]}, "legend": null}
           }
         },
         {
-          "transform": [{"filter": "datum.point != 'other'"}, {"calculate": "format(datum.coverage, '.1f') + '%'", "as": "coverageLabel"}],
+          "data": {"url": "../../evaluation/operating-points.json", "format": {"type": "json", "property": "points"}},
+          "transform": [{"calculate": "format(datum.coveragePercent, '.1f') + '%'", "as": "coverageLabel"}],
           "mark": {"type": "text", "align": "left", "dx": 9, "dy": -12, "fontSize": 15, "fontWeight": "bold", "color": "#92400e"},
           "encoding": {
-            "y": {"field": "coverage", "type": "quantitative"},
+            "y": {"field": "coveragePercent", "type": "quantitative"},
             "text": {"field": "coverageLabel", "type": "nominal"}
           }
         }

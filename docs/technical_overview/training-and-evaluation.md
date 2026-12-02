@@ -121,7 +121,7 @@ than its marker suggests.
 
 ![Held-out results of the embedded model: accuracy and harmful errors per 1,000 noun-verb decisions on the open corpus
 test, gold v2 test, UD English-EWT test, shape probe and challenge set, each as a measured value with a horizontal bar
-for its 95% bootstrap interval over documents; the small shape probe and challenge set have the widest accuracy
+for its 95% bootstrap interval over documents; smaller sets have wider accuracy
 intervals](figures/held-out-results.svg)
 
 ## Reproducibility

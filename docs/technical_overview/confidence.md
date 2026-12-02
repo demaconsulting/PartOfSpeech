@@ -42,9 +42,10 @@ Look at how far apart the curves are: the same gap that makes the model nearly c
 mild preference at the stored temperature, and the two marked points are the worked example and the 90% gap from the
 text.
 
-![Confidence of the best of two candidates against the score gap: with the stored temperature of 9.514 (solid line) the
-confidence rises slowly, from 58% at a gap of 3 to 90% at a gap of 20.9; with a temperature of 1 (dashed line) it is
-above 95% from a gap of 3](figures/softmax-temperature.svg)
+![Confidence of the best of two candidates against the score gap: with the temperature stored in the weights file
+(solid line) the confidence rises slowly over the whole range of gaps, while with a temperature of 1 (dashed line) it
+is close to certainty after a few score units; dots mark the worked example and the gap that gives 90% at the stored
+temperature](figures/softmax-temperature.svg)
 
 ## Choosing the Temperature
 
@@ -80,8 +81,8 @@ group holds. These are development decisions, so the figure shows the calibratio
 chosen on, not an independent check.
 
 ![Reliability of the pooled development noun-verb decisions: the share of correct decisions against the mean confidence
-for eight confidence groups lies close to the diagonal, slightly below it under a confidence of 0.6 and slightly above
-it from 0.6 up, and most decisions fall in the group from 0.99 to 1](figures/reliability.svg)
+of eight confidence groups lies close to the diagonal of perfect calibration, and the point sizes show that most
+decisions fall in the most confident group](figures/reliability.svg)
 
 Temperature scaling has the following limits, which are worth knowing:
 
@@ -113,20 +114,18 @@ computed.
 
 The mistake that the selection is about is the harmful error, a noun that is tagged as a verb or a verb that is tagged
 as a noun. These are the errors that change the meaning of a sentence for a consumer such as a rule checker. The
-decisions that are counted are the tokens whose correct tag is a noun or a verb and for which both were candidates.
-Three quantities are used:
-
-- The **coverage** at a threshold is the share of the decisions that are answered.
-- The **harmful rate** at a threshold is the number of harmful errors among the answered decisions, per 1,000 answered.
-- The **targets** are a limit on the harmful rate and a floor on the coverage.
-
-In symbols, for a threshold $\theta$:
+decisions that are counted are the tokens whose correct tag is a noun or a verb and for which both were candidates. For
+a threshold $\theta$ the selection uses two rates:
 
 $$\text{coverage}(\theta) = \frac{A(\theta)}{D}, \qquad \text{harmful rate}(\theta) = 1000 \cdot
 \frac{H(\theta)}{A(\theta)}$$
 
 where $D$ is the number of decisions, $A(\theta)$ is the number of them whose confidence is at least $\theta$ (the
-answered decisions) and $H(\theta)$ is the number of harmful errors among those.
+answered decisions) and $H(\theta)$ is the number of harmful errors among those. In words, three quantities are used:
+
+- The **coverage** at a threshold is the share of the decisions that are answered.
+- The **harmful rate** at a threshold is the number of harmful errors among the answered decisions, per 1,000 answered.
+- The **targets** are a limit on the harmful rate and a floor on the coverage.
 
 The rule scans a fixed grid of thresholds from 0.45 up to 0.99 in ascending order and takes the first one that meets
 both the limit and the floor on the pooled development decisions. The **strict** point has the harmful-rate limit of 5
@@ -138,10 +137,10 @@ The figure below shows the selection on the pooled development decisions. Read t
 the lower panel for the coverage: each selected threshold is the first point from the left that is at or below its
 harmful limit and at or above its coverage floor.
 
-![Operating thresholds on the pooled development decisions: as the threshold rises from 0.45 to 0.99 the harmful errors
-per 1,000 answered fall from about 20 to below 2 and the coverage falls from nearly 100% to 67%; the balanced point
-0.75 (diamond) is the first threshold below the limit of 10 and the strict point 0.90 (square) the first below the
-limit of 5, both above their coverage floors](figures/operating-thresholds.svg)
+![Operating thresholds on the pooled development decisions: as the threshold rises over the grid, the harmful errors
+per 1,000 answered fall steadily and the coverage falls slowly at first and then faster; the balanced point (diamond)
+and the strict point (square) are each the first threshold at or below its harmful limit, a dashed line, and both lie
+above their coverage floors, also dashed](figures/operating-thresholds.svg)
 
 How to read a threshold:
 

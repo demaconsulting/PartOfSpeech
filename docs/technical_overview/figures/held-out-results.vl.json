@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Accuracy and harmful errors per 1,000 noun-verb decisions of the embedded model on the held-out sets, with their 95% bootstrap intervals over documents. Read directly from the committed evaluation record docs/evaluation/test-results.json (the array 'sets'), so the chart always shows the recorded figures.",
+  "description": "Accuracy and harmful errors per 1,000 noun-verb decisions of the embedded model on the held-out sets, with their 95% bootstrap intervals over documents. Data source note: read directly from the committed evaluation record ../../evaluation/test-results.json (the array 'sets'), outside this folder on purpose so that the chart cannot drift from the record.",
   "data": {"url": "../../evaluation/test-results.json", "format": {"type": "json", "property": "sets"}},
   "transform": [
     {"filter": "indexof(['open-test', 'gold-v2-test', 'ud-test-mapped', 'shape-probe', 'challenge-set'], datum.name) >= 0"},
