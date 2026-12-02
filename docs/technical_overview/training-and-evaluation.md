@@ -117,12 +117,15 @@ the intervals are bootstrap intervals by document, they describe the noise of th
 
 The figure below shows two of these measures for the five held-out sets, as the evaluation record holds them. Look at
 the width of the bars as much as at the markers: the small sets have wide intervals, and a figure from them says less
-than its marker suggests.
+than its marker suggests. A set with no harmful error at all gets a degenerate interval of zero width at 0, because
+every resample of its documents has no harmful error either; its 0 is not a precise estimate, and the chart labels such
+a point as not informative.
 
 ![Held-out results of the embedded model: accuracy and harmful errors per 1,000 noun-verb decisions on the open corpus
 test, gold v2 test, UD English-EWT test, shape probe and challenge set, each as a measured value with a horizontal bar
 for its 95% bootstrap interval over documents; smaller sets have wider accuracy
-intervals](figures/held-out-results.svg)
+intervals, and a set without harmful errors is labeled as having a zero-width interval that is not
+informative](figures/held-out-results.svg)
 
 ## Reproducibility
 

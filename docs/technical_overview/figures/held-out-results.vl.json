@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Accuracy and harmful errors per 1,000 noun-verb decisions of the embedded model on the held-out sets, with their 95% bootstrap intervals over documents. Data source note: read directly from the committed evaluation record ../../evaluation/test-results.json (the array 'sets'), outside this folder on purpose so that the chart cannot drift from the record.",
+  "description": "Accuracy and harmful errors per 1,000 noun-verb decisions of the embedded model on the held-out sets, with their 95% bootstrap intervals over documents. Data source note: read directly from the committed evaluation record ../../evaluation/test-results.json (the array 'sets'), outside this folder on purpose so that the chart cannot drift from the record. A set with no harmful error has a zero-width bootstrap interval at 0 (every resample is 0 too); such a point is labeled as not informative from the data, not by its name.",
   "data": {"url": "../../evaluation/test-results.json", "format": {"type": "json", "property": "sets"}},
   "transform": [
     {"filter": "indexof(['open-test', 'gold-v2-test', 'ud-test-mapped', 'shape-probe', 'challenge-set'], datum.name) >= 0"},
@@ -101,10 +101,22 @@
           "encoding": {"x": {"field": "harmfulPer1000", "type": "quantitative"}}
         },
         {
+          "transform": [{"filter": "datum.harmful > 0 || datum.harmfulPer1000Low < datum.harmfulPer1000High"}],
           "mark": {"type": "text", "align": "left", "dx": 8, "dy": -10, "fontSize": 14, "color": "#92400e"},
           "encoding": {
             "x": {"field": "harmfulPer1000High", "type": "quantitative"},
             "text": {"field": "harmfulPer1000", "type": "quantitative", "format": ".1f"}
+          }
+        },
+        {
+          "transform": [
+            {"filter": "datum.harmful == 0 && datum.harmfulPer1000Low == datum.harmfulPer1000High"},
+            {"calculate": "['0 of ' + format(datum.decisions, ',') + ' decisions harmful;', 'zero-width interval, not informative']", "as": "note"}
+          ],
+          "mark": {"type": "text", "align": "left", "baseline": "middle", "dx": 10, "dy": -8, "fontSize": 13, "fontStyle": "italic", "color": "#92400e", "lineHeight": 16},
+          "encoding": {
+            "x": {"field": "harmfulPer1000High", "type": "quantitative"},
+            "text": {"field": "note", "type": "nominal"}
           }
         }
       ]
