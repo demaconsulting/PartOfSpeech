@@ -49,20 +49,27 @@ software items, specifically:
   notice and the package license, covered at system level together with the build-time tools that produce and compile
   the data and the lexicon
 
-The following OTS items are also covered:
+The following OTS items are also covered. All of them are OTS tools that build, test, and document the library and
+never ship with it (the library has no runtime OTS items); they are the parts of the `Toolchain` in
+`docs/sysml2/model/tools.sysml`, and their design is in `docs/design/ots.md` and `docs/design/ots/tools/`:
 
 - **ApiMark** — API reference generation tool
 - **BuildMark** — build-notes documentation tool
+- **CanvasNet** — diagram, chart, and equation rendering tool
 - **FileAssert** — document assertion tool
+- **LintMark** — Markdown lint and auto-fix tool
 - **Pandoc** — Markdown-to-HTML conversion tool
 - **ReqStream** — requirements traceability tool
 - **ReviewMark** — file review enforcement tool
 - **SarifMark** — SARIF report conversion tool
 - **SonarMark** — SonarCloud quality report tool
+- **SonarScanner** — SonarCloud static analysis scanner
 - **SysML2Tools** — architecture model lint and diagram rendering tool
+- **TextLint** — spell-checking tool
 - **VersionMark** — tool-version documentation tool
 - **WeasyPrint** — HTML-to-PDF conversion tool
 - **xUnit** — unit-testing framework
+- **YamlLint** — YAML lint and auto-fix tool
 
 Version applicability: This design applies to all versions of the Part Of Speech.
 
@@ -227,6 +234,10 @@ Each software item has corresponding artifacts in parallel directory trees:
 - Tests: `test/{System}.Tests/.../{Item}Tests.cs` (PascalCase for C#)
 - SysML2 model: `docs/sysml2/model/{system}/.../{item}.sysml` (kebab-case)
 - Review-sets: defined in `.reviewmark.yaml`
+
+OTS tools have their requirements in `docs/reqstream/ots/tools/{tool-name}.yaml`, their design in
+`docs/design/ots/tools/{tool-name}.md`, their verification in `docs/verification/ots/tools/{tool-name}.md`, and their
+model element in the `Toolchain` of `docs/sysml2/model/tools.sysml`; each has an `OTS-{ToolName}` review-set.
 
 The data assets are not software items and have no parallel design or verification files. Their system-level
 requirements are in the *Data and Licensing* section of `docs/reqstream/{system}.yaml` (and the package license and the

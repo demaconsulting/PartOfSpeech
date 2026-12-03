@@ -26,4 +26,9 @@ package PartOfSpeechDesignViews {
     view TaggingView {
         expose Tagging;
     }
+
+    view ToolchainView : InterconnectionView {
+        expose OtsTools::Toolchain;
+        filter not (@SysML::Documentation);
+    }
 }

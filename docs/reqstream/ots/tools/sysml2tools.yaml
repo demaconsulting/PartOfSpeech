@@ -27,3 +27,7 @@ sections:
               - SysML2Tools_RenderSvgSelfTest
               - SysML2Tools_SoftwareStructureViewSvg
               - SysML2Tools_PartOfSpeechViewSvg
+              - SysML2Tools_TokenizationViewSvg
+              - SysML2Tools_ModelStorageViewSvg
+              - SysML2Tools_TaggingViewSvg
+              - SysML2Tools_ToolchainViewSvg

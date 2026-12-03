@@ -31,19 +31,26 @@ constituent software items, specifically:
 - **Tagging (Subsystem)** — with the **FeatureExtractor**, **TagDecoder**, **TokenConstraint**, **Glossary** and
   **Tagger** units
 
-The following OTS items are also covered:
+The following OTS items are also covered. All of them are OTS tools that never ship with the library (it has no runtime
+OTS items); their verification evidence is in `docs/verification/ots.md` and `docs/verification/ots/tools/`:
 
 - **ApiMark** — API reference generation tool
 - **BuildMark** — build-notes documentation tool
+- **CanvasNet** — diagram, chart, and equation rendering tool
 - **FileAssert** — document assertion tool
+- **LintMark** — Markdown lint and auto-fix tool
 - **Pandoc** — Markdown-to-HTML conversion tool
 - **ReqStream** — requirements traceability tool
 - **ReviewMark** — file review enforcement tool
 - **SarifMark** — SARIF report conversion tool
 - **SonarMark** — SonarCloud quality report tool
+- **SonarScanner** — SonarCloud static analysis scanner
+- **SysML2Tools** — architecture model lint and diagram rendering tool
+- **TextLint** — spell-checking tool
 - **VersionMark** — tool-version documentation tool
 - **WeasyPrint** — HTML-to-PDF conversion tool
 - **xUnit** — unit-testing framework
+- **YamlLint** — YAML lint and auto-fix tool
 
 This verification documentation covers the same software items as the design documentation.
 
@@ -71,10 +78,12 @@ trees. In-house items have artifacts in these parallel locations:
   the tests use; the throughput, thread-safety, allocation and tiny-model methods are described in the system, subsystem
   and unit verification documents
 - SysML2 model: `docs/sysml2/model/{system}/.../{item}.sysml` (kebab-case)
-OTS items have parallel artifacts in:
+OTS tools have parallel artifacts in:
 
-- Requirements: `docs/reqstream/ots/{ots-name}.yaml` (kebab-case)
-- Verification: `docs/verification/ots/{ots-name}.md` (kebab-case)
+- Requirements: `docs/reqstream/ots/tools/{tool-name}.yaml` (kebab-case)
+- Design: `docs/design/ots/tools/{tool-name}.md` (kebab-case)
+- Verification: `docs/verification/ots/tools/{tool-name}.md` (kebab-case)
+- SysML2 model: the parts of the `Toolchain` in `docs/sysml2/model/tools.sysml`
 
 Review-sets: defined in `.reviewmark.yaml`
 

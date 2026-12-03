@@ -36,8 +36,8 @@ jobs:
         run: >
           dotnet tool restore
 
-      # Python runs the data-tool checks of lint.ps1 (the 'datatools' check: the Python data tools,
-      # their unit tests, and the corpus corrections). YAML is linted by the .NET YamlLint tool.
+      # Python runs the data-tool checks of lint.ps1 (the Python data tools, their unit tests,
+      # and the corpus corrections). YAML is linted by the .NET YamlLint tool.
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
@@ -67,6 +67,24 @@ jobs:
           dotnet versionmark
           --validate
           --results artifacts/versionmark-self-validation-quality.trx
+
+      - name: Run YamlLint self-validation
+        run: >
+          dotnet yamllint
+          --validate
+          --results artifacts/yamllint-self-validation.trx
+
+      - name: Run TextLint self-validation
+        run: >
+          dotnet textlint
+          --validate
+          --results artifacts/textlint-self-validation.trx
+
+      - name: Run LintMark self-validation
+        run: >
+          dotnet lintmark
+          --validate
+          --results artifacts/lintmark-self-validation.trx
 
       # === RUN QUALITY CHECKS ===
       # This section runs the linting and quality checks for the project.
@@ -217,6 +235,14 @@ jobs:
           dotnet dotnet-sonarscanner
           end
           /d:sonar.token="${{ secrets.SONAR_TOKEN }}"
+
+      # SonarScanner has no self-validation: FileAssert checks that the 'end' step recorded the analysis task it
+      # submitted to SonarCloud (.sonarqube/**/report-task.txt), which is the OTS evidence for SonarScanner.
+      - name: Assert SonarScanner analysis with FileAssert
+        run: >
+          dotnet fileassert
+          --results artifacts/fileassert-sonarscanner-${{ matrix.os }}.trx
+          sonarscanner
 
       - name: Create Library Package
         run: >
@@ -385,6 +411,17 @@ jobs:
       - name: Create documents output directory
         shell: bash
         run: mkdir -p docs/generated
+
+      # === CANVASNET SELF-VALIDATION ===
+      # Every document definition runs the CanvasNet Pandoc filter (docs/filters/canvasnet.lua),
+      # so CanvasNet self-validation runs before the first document is compiled.
+      # Downstream projects: Add any additional diagram tool self-validation steps here.
+
+      - name: Run CanvasNet self-validation
+        run: >
+          dotnet canvasnet
+          --validate
+          --results artifacts/canvasnet-self-validation.trx
 
       # === COMPILE BUILD NOTES ===
       # This section generates the Build Notes document. BuildMark and VersionMark self-validations
