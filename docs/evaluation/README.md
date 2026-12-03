@@ -400,7 +400,7 @@ dotnet run -c Release --project tools/DemaConsulting.PartOfSpeech.Trainer -- eva
 ```
 
 The UD English-EWT run is local. The treebank is licensed CC BY-SA 4.0, so it is never committed: the files go into a
-git-ignored cache and only aggregate figures and tag-level confusion enter a report. You need Python 3.10 or later (no
+git-ignored cache and only aggregate figures and tag-level confusion enter a report. You need the latest Python (no
 packages) and network access to GitHub:
 
 ```text

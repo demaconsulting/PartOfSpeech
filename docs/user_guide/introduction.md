@@ -54,9 +54,9 @@ Install the library using the .NET CLI:
 dotnet add package DemaConsulting.PartOfSpeech
 ```
 
-The package targets .NET Standard 2.0 (and so runs on .NET Framework 4.8.1 and every .NET version that implements it),
-.NET 8, .NET 9, .NET 10 and .NET 11. It has no package dependencies. The package also contains a Markdown API reference
-of the public API under its `api/` folder, generated from the XML documentation of the library.
+The package targets .NET Standard 2.0 (and so runs on .NET Framework, tested as `net481`, and on every .NET version
+that implements it), .NET 8, .NET 9, .NET 10 and .NET 11. It has no package dependencies. The package also contains a
+Markdown API reference of the public API under its `api/` folder, generated from the XML documentation of the library.
 
 **The trained model is part of the package.** The package contains the tokenizer, the tagger, the file formats, the
 compiled word lexicon with the analyses of its spellings (762,836 bytes compressed) and the trained averaged-perceptron
