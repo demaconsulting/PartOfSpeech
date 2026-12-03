@@ -81,8 +81,8 @@ Verification*).
   checksums depend on. No network access is needed; the UD English-EWT treebank is not required (the treebank check of
   the evaluation record tests runs its cache part only where a developer has fetched the treebank).
 - **Platform evidence**: the platform requirements are proven by one end-to-end test that runs on the CI matrix
-  (Windows, Linux and macOS, with .NET 8, 9, 10 and 11, and .NET Framework (`net481`) for `netstandard2.0`); the
-  requirements carry source filters so that only runs on that platform count.
+  (Windows, Linux and macOS, with .NET 8, 9, 10 and 11, and the `net481` test target on .NET Framework for the
+  `netstandard2.0` build); the requirements carry source filters so that only runs on that platform count.
 
 ## Acceptance Criteria
 
@@ -838,6 +838,6 @@ table is accepted in the pending and in the applied state (where the corpus file
 
 **Test**: `PartOfSpeech_Tagging_Text_TagsEveryTokenWithEmbeddedLexicon` with a source filter per requirement
 
-The platform requirements (Windows, Linux, macOS, .NET 8, .NET 9, .NET 10, .NET 11 and .NET Standard 2.0 through .NET
-Framework as `net481`) are proven by the scenario *Tagging: Embedded Lexicon, Whole Pipeline* passing under each
-platform and framework.
+The platform requirements (Windows, Linux, macOS, .NET 8, .NET 9, .NET 10, .NET 11 and .NET Standard 2.0) are proven by
+the scenario *Tagging: Embedded Lexicon, Whole Pipeline* passing under each platform and framework; the
+`netstandard2.0` build is exercised on .NET Framework by the `net481` test target.
