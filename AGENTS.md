@@ -148,7 +148,8 @@ Full lint compliance is a **pre-PR step**: invoke the lint-fix agent once before
 ## CI Quality Tools
 
 CI runs `lint.ps1 -All` which checks: lintmark, textlint, yamllint, dotnet format,
-reqstream, versionmark, reviewmark, and sysml2tools.
+reqstream, versionmark, reviewmark, sysml2tools, and the Python data-tool checks (the only Python the repository
+needs, standard library only).
 
 # Efficient Validation (ALL Agents)
 
