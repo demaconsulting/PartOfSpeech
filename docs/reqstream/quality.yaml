@@ -36,11 +36,11 @@ sections:
           - PartOfSpeech-OTS-VersionMark-Lint
 
       - id: Quality-StaticAnalysis
-        title: The repository shall rely on SarifMark and SonarMark to enforce static-analysis quality gates.
+        title: The repository shall rely on SarifMark, SonarScanner, and SonarMark to enforce static-analysis quality gates.
         tags: [quality]
         justification: |
-          Code quality assurance depends on SarifMark's SARIF-based enforcement and
-          SonarMark's SonarCloud integration. This grouping requirement links those
+          Code quality assurance depends on SarifMark's SARIF-based enforcement,
+          SonarScanner's analysis submission, and SonarMark's SonarCloud integration. This grouping requirement links those
           OTS requirements to the quality root so they participate in orphan
           detection without being falsely reported as disconnected from library
           functionality.
@@ -48,6 +48,7 @@ sections:
           - PartOfSpeech-OTS-SarifMark
           - PartOfSpeech-OTS-SarifMark-Enforcement
           - PartOfSpeech-OTS-SonarMark
+          - PartOfSpeech-OTS-SonarScanner-Analysis
 
       - id: Quality-PeerReview
         title: The repository shall rely on ReviewMark to enforce peer-review tracking and reporting.
@@ -67,16 +68,18 @@ sections:
           - PartOfSpeech-OTS-ReviewMark-DirectoryOverride
 
       - id: Quality-DocumentationGeneration
-        title: The repository shall rely on Pandoc and WeasyPrint to generate HTML and PDF documentation.
+        title: The repository shall rely on Pandoc, CanvasNet, and WeasyPrint to generate HTML and PDF documentation.
         tags: [quality]
         justification: |
-          Documentation generation depends on Pandoc's format conversion and
-          WeasyPrint's PDF rendering. This grouping requirement links those OTS
+          Documentation generation depends on Pandoc's format conversion, CanvasNet's
+          drawing of pictures, charts, and equations, and WeasyPrint's PDF rendering. This grouping requirement links those OTS
           requirements to the quality root so they participate in orphan detection
           without being falsely reported as disconnected from library functionality.
         children:
           - PartOfSpeech-OTS-Pandoc
           - PartOfSpeech-OTS-WeasyPrint
+          - PartOfSpeech-OTS-CanvasNet-PandocFilter
+          - PartOfSpeech-OTS-CanvasNet-Render
 
       - id: Quality-RequirementsTraceability
         title: >-
@@ -106,6 +109,24 @@ sections:
         children:
           - PartOfSpeech-OTS-SysML2Tools-Lint
           - PartOfSpeech-OTS-SysML2Tools-Render
+
+      - id: Quality-Linting
+        title: >-
+          The repository shall check its YAML, Markdown, and spelling in the merge gate and fail on any
+          finding, and shall provide local auto-fixers for the fixable formatting problems.
+        tags: [quality]
+        justification: |
+          Well-formed YAML, consistent Markdown, and correct spelling keep the configuration and the
+          compliance documents trustworthy for maintainers and reviewers. CI only lints and fails on
+          findings; it never repairs files. Fixing is a local step (fix.ps1) that a contributor runs
+          before pushing. This grouping requirement links the OTS requirements of the lint and
+          auto-fix tools to the quality root so they participate in orphan detection.
+        children:
+          - PartOfSpeech-OTS-YamlLint-Lint
+          - PartOfSpeech-OTS-YamlLint-Fix
+          - PartOfSpeech-OTS-LintMark-Lint
+          - PartOfSpeech-OTS-LintMark-Fix
+          - PartOfSpeech-OTS-TextLint-SpellCheck
 
       - id: Quality-ApiReferenceGeneration
         title: The repository shall rely on ApiMark to generate API reference documentation for the shipped package.

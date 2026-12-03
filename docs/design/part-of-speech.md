@@ -183,23 +183,10 @@ their own models; both formats are specified byte by byte in *ModelStorage Desig
 ## Dependencies
 
 The Part Of Speech has zero runtime NuGet dependencies — it is implemented exclusively
-against the .NET Base Class Library (including `System.IO.Compression.DeflateStream`). The following OTS items are used
-for building and verifying this system (not consumed at runtime); see *OTS Integration Design* (`docs/design/ots.md`)
-and each item's dedicated design document for details:
-
-- **ApiMark** — generates the Markdown API reference that is packed with the library; see *ApiMark Design*
-- **BuildMark** — generates build-notes documentation; see *BuildMark Design*
-- **FileAssert** — validates generated documents against acceptance criteria; see
-  *FileAssert Design*
-- **Pandoc** — converts Markdown documentation to HTML; see *Pandoc Design*
-- **ReqStream** — enforces requirements-to-test traceability; see *ReqStream Design*
-- **ReviewMark** — enforces file review coverage and currency; see *ReviewMark Design*
-- **SarifMark** — converts CodeQL SARIF results to markdown; see *SarifMark Design*
-- **SonarMark** — generates SonarCloud quality reports; see *SonarMark Design*
-- **SysML2Tools** — lints the architecture model and renders its diagrams; see *SysML2Tools Design*
-- **VersionMark** — captures and publishes tool-version information; see *VersionMark Design*
-- **WeasyPrint** — converts HTML documentation to PDF; see *WeasyPrint Design*
-- **xUnit** — executes unit and integration tests; see *xUnit Design*
+against the .NET Base Class Library (including `System.IO.Compression.DeflateStream`) — so it has no runtime OTS items
+and no Shared Packages. The OTS tools that build, test, and document it never ship and are not dependencies of the
+system: they are the parts of the `Toolchain` in `docs/sysml2/model/tools.sysml`, described in *OTS Integration Design*
+(`docs/design/ots.md`) and the design document of each tool.
 
 The following third-party data sets are used to build the data assets. They are data, not software, so they are not OTS
 items and have no OTS design document. Their attribution and license notices are in `THIRD-PARTY-NOTICES.md`, and each

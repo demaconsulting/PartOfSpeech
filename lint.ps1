@@ -133,8 +133,8 @@ if ($Changed) {
         # A tool manifest change can change any dotnet tool, so it runs them all
         $toolManifest = Test-AnyMatch $files '^\.config/dotnet-tools\.json$'
 
-        # yamllint: YAML files (including .yamllint.yaml) and its Python requirements
-        $inputsChanged.yamllint = Test-AnyMatch $files '\.ya?ml$|^pip-requirements\.txt$'
+        # YamlLint: YAML files (including .yamllint.yaml)
+        $inputsChanged.yamllint = $toolManifest -or (Test-AnyMatch $files '\.ya?ml$')
 
         # TextLint: the file types in the 'files' setting of .textlint.yaml (and that YAML file itself)
         $inputsChanged.textlint = $toolManifest -or (Test-AnyMatch $files '\.(md|yaml|yml|json|cs|cpp|hpp|h|txt)$')
@@ -203,61 +203,25 @@ if ($DryRun) {
 
 $lintError = $false
 
-# --- PYTHON SECTION ---
-# Sets up a virtual environment and runs yamllint.
-$skipPython = $true
-if ($run.yamllint) {
-    Write-Host "Linting: YAML..."
-    $skipPython = -not (Initialize-PythonVenv)
-    if ($skipPython) { $lintError = $true }
-
-    if (-not $skipPython) {
-        yamllint .
-        if ($LASTEXITCODE -ne 0) { $lintError = $true }
-        deactivate
-    }
-} else {
-    Write-Skipped 'yamllint'
-}
-
-# [PROJECT-SPECIFIC] Python checks of the data tools and the corpus corrections (standard library only, no network):
-# every tool compiles, the unit tests of the correction tools pass, the correction tables are valid against the corpora
-# (pending or applied) and equal to what the generator writes (in the applied state it reverses the rows in a temporary
-# copy first), and the conventions linter enforces the fix tier (a fix-tier violation fails the lint; the evaluation-only
-# STE set is shown and never counts) and reports the check tier without failing on it. The virtual environment is left,
-# so `python` is the interpreter that the workflow or the developer provides (3.10 or later).
-if ($run.datatools) {
-    Write-Host "Linting: data tools and corpus corrections..."
-    python -m compileall -q tools/data
-    if ($LASTEXITCODE -ne 0) { $lintError = $true }
-
-    # The runner writes the TRX evidence that ReqStream reads (the Quality Checks job uploads the artifacts folder).
-    python tools/data/tests/run_trx.py --out artifacts/python-data-tools.trx --pattern "test_corrections_*.py"
-    if ($LASTEXITCODE -ne 0) { $lintError = $true }
-
-    python tools/data/corrections.py validate
-    if ($LASTEXITCODE -ne 0) { $lintError = $true }
-
-    python tools/data/make_corrections.py --check
-    if ($LASTEXITCODE -ne 0) { $lintError = $true }
-
-    python tools/data/check_conventions.py --tier fix --enforce --apply
-    if ($LASTEXITCODE -ne 0) { $lintError = $true }
-
-    # The check tier needs judgment: report only.
-    python tools/data/check_conventions.py --tier check --apply
-    if ($LASTEXITCODE -ne 0) { $lintError = $true }
-} else {
-    Write-Skipped 'datatools'
-}
-
 # --- DOTNET TOOLS RESTORE ---
-# Restores the local dotnet tools; required by TextLint, LintMark, and the compliance tools.
+# Restores the local dotnet tools; required by YamlLint, TextLint, LintMark, and the compliance tools.
 $skipDotnetTools = $true
-if ($run.textlint -or $run.lintmark -or $run.reqstream -or $run.versionmark -or $run.reviewmark -or $run.sysml2tools) {
+if ($run.yamllint -or $run.textlint -or $run.lintmark -or $run.reqstream -or $run.versionmark -or $run.reviewmark -or $run.sysml2tools) {
     $skipDotnetTools = $false
     dotnet tool restore > $null
     if ($LASTEXITCODE -ne 0) { $lintError = $true; $skipDotnetTools = $true }
+}
+
+# --- YAML SECTION ---
+# Runs YamlLint using the settings in .yamllint.yaml.
+if ($run.yamllint) {
+    Write-Host "Linting: YAML..."
+    if (-not $skipDotnetTools) {
+        dotnet yamllint .
+        if ($LASTEXITCODE -ne 0) { $lintError = $true }
+    }
+} else {
+    Write-Skipped 'yamllint'
 }
 
 # --- SPELLING SECTION ---
@@ -284,7 +248,37 @@ if ($run.lintmark) {
     Write-Skipped 'lintmark'
 }
 
-# [PROJECT-SPECIFIC] Add additional lint checks here.
+# [PROJECT-SPECIFIC] Python checks of the data tools and the corpus corrections (standard library only, no network):
+# every tool compiles, the unit tests of the correction tools pass, the correction tables are valid against the corpora
+# (pending or applied) and equal to what the generator writes (in the applied state it reverses the rows in a temporary
+# copy first), and the conventions linter enforces the fix tier (a fix-tier violation fails the lint; the evaluation-only
+# STE set is shown and never counts) and reports the check tier without failing on it. There is no virtual environment:
+# `python` is the interpreter that the workflow or the developer provides (3.10 or later). This is the only Python the
+# repository needs; YAML is linted by the .NET YamlLint tool.
+if ($run.datatools) {
+    Write-Host "Linting: data tools and corpus corrections..."
+    python -m compileall -q tools/data
+    if ($LASTEXITCODE -ne 0) { $lintError = $true }
+
+    # The runner writes the TRX evidence that ReqStream reads (the Quality Checks job uploads the artifacts folder).
+    python tools/data/tests/run_trx.py --out artifacts/python-data-tools.trx --pattern "test_corrections_*.py"
+    if ($LASTEXITCODE -ne 0) { $lintError = $true }
+
+    python tools/data/corrections.py validate
+    if ($LASTEXITCODE -ne 0) { $lintError = $true }
+
+    python tools/data/make_corrections.py --check
+    if ($LASTEXITCODE -ne 0) { $lintError = $true }
+
+    python tools/data/check_conventions.py --tier fix --enforce --apply
+    if ($LASTEXITCODE -ne 0) { $lintError = $true }
+
+    # The check tier needs judgment: report only.
+    python tools/data/check_conventions.py --tier check --apply
+    if ($LASTEXITCODE -ne 0) { $lintError = $true }
+} else {
+    Write-Skipped 'datatools'
+}
 
 # --- DOTNET LINTING SECTION ---
 # Runs compliance tools: reqstream, versionmark, reviewmark, sysml2tools.

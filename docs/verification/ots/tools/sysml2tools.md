@@ -22,8 +22,9 @@ Part Of Speech model and fails the build on any syntax or reference error. The b
 job runs `dotnet sysml2tools render` to produce one SVG file per declared view under
 `docs/design/generated/`. FileAssert then directly asserts that each declared view's SVG file
 exists and is well-formed XML with an `<svg>` root element (`SysML2Tools_SoftwareStructureViewSvg`,
-`SysML2Tools_PartOfSpeechViewSvg`), before Pandoc compiles `docs/design/*.md`, which embed
-those SVG files by filename. A CI build failure at any of these steps is evidence that SysML2Tools
+`SysML2Tools_PartOfSpeechViewSvg`, `SysML2Tools_TokenizationViewSvg`, `SysML2Tools_ModelStorageViewSvg`,
+`SysML2Tools_TaggingViewSvg` and `SysML2Tools_ToolchainViewSvg`), before Pandoc compiles `docs/design/*.md`, which
+embed those SVG files by filename. A CI build failure at any of these steps is evidence that SysML2Tools
 did not produce the required model validation or diagrams against the real model.
 
 ### Test Scenarios
@@ -69,8 +70,53 @@ named `svg`.
 
 **Requirement coverage**: `PartOfSpeech-OTS-SysML2Tools-Render`.
 
+#### SysML2Tools_TokenizationViewSvg
+
+**Scenario**: The build-docs CI job runs `dotnet sysml2tools render` against the real Part Of Speech
+model, then FileAssert checks the resulting file at
+`docs/design/generated/TokenizationView.svg`.
+
+**Expected**: Exactly one file exists at that path, and it is well-formed XML with a root element
+named `svg`.
+
+**Requirement coverage**: `PartOfSpeech-OTS-SysML2Tools-Render`.
+
+#### SysML2Tools_ModelStorageViewSvg
+
+**Scenario**: The build-docs CI job runs `dotnet sysml2tools render` against the real Part Of Speech
+model, then FileAssert checks the resulting file at
+`docs/design/generated/ModelStorageView.svg`.
+
+**Expected**: Exactly one file exists at that path, and it is well-formed XML with a root element
+named `svg`.
+
+**Requirement coverage**: `PartOfSpeech-OTS-SysML2Tools-Render`.
+
+#### SysML2Tools_TaggingViewSvg
+
+**Scenario**: The build-docs CI job runs `dotnet sysml2tools render` against the real Part Of Speech
+model, then FileAssert checks the resulting file at
+`docs/design/generated/TaggingView.svg`.
+
+**Expected**: Exactly one file exists at that path, and it is well-formed XML with a root element
+named `svg`.
+
+**Requirement coverage**: `PartOfSpeech-OTS-SysML2Tools-Render`.
+
+#### SysML2Tools_ToolchainViewSvg
+
+**Scenario**: The build-docs CI job runs `dotnet sysml2tools render` against the real Part Of Speech
+model, then FileAssert checks the resulting file at
+`docs/design/generated/ToolchainView.svg`.
+
+**Expected**: Exactly one file exists at that path, and it is well-formed XML with a root element
+named `svg`.
+
+**Requirement coverage**: `PartOfSpeech-OTS-SysML2Tools-Render`.
+
 ### Requirements Coverage
 
 - **`PartOfSpeech-OTS-SysML2Tools-Lint`**: SysML2Tools_LintSelfTest
 - **`PartOfSpeech-OTS-SysML2Tools-Render`**: SysML2Tools_RenderSvgSelfTest,
-  SysML2Tools_SoftwareStructureViewSvg, SysML2Tools_PartOfSpeechViewSvg
+  SysML2Tools_SoftwareStructureViewSvg, SysML2Tools_PartOfSpeechViewSvg, SysML2Tools_TokenizationViewSvg,
+  SysML2Tools_ModelStorageViewSvg, SysML2Tools_TaggingViewSvg, SysML2Tools_ToolchainViewSvg
