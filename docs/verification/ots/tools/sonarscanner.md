@@ -21,37 +21,15 @@ The CI build job on Windows, Ubuntu, and macOS, with network access to SonarClou
 
 ### Test Scenarios
 
-#### S
+#### SonarScanner_AnalysisSubmitted
 
-**Scenario**: o
+**Scenario**: The CI build job runs the SonarScanner `begin` step, the build and the tests, and the `end` step, then
+FileAssert checks `.sonarqube/**/report-task.txt`.
 
-**Expected**: n
+**Expected**: Exactly one report-task file exists, and it contains `ceTaskId=`, the identifier of the analysis task
+submitted to SonarCloud.
 
-**Requirement coverage**: `a`.
-
-#### T
-
-**Scenario**: h
-
-**Expected**: e
-
-**Requirement coverage**: ` `.
-
-#### E
-
-**Scenario**: x
-
-**Expected**: a
-
-**Requirement coverage**: `c`.
-
-#### P
-
-**Scenario**: a
-
-**Expected**: r
-
-**Requirement coverage**: `t`.
+**Requirement coverage**: `PartOfSpeech-OTS-SonarScanner-Analysis`.
 
 ### Requirements Coverage
 
