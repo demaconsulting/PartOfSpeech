@@ -51,6 +51,11 @@ We follow a standard GitHub workflow for contributions:
 - .NET 8.0, 9.0, and 10.0 runtimes (or SDKs) to run the tests on every .NET target; the internal tools run on .NET 10
 - .NET Framework 4.8.1 Developer Pack on Windows to build and run the `net481` tests
 - Git
+- Python 3.10 or later (standard library only, no packages): `lint.ps1` runs the data-tool checks (the `datatools`
+  check: the Python tools in `tools/data/`, their correction tests, and the corpus corrections), and CI provisions it in
+  the quality-checks job for that check only. The other scripts in `tools/data/` are manual maintainer tools that CI
+  does not run. YAML is linted and fixed by the .NET YamlLint tool, so no Python packages or virtual environment are
+  needed.
 - A code editor (Visual Studio, VS Code, or Rider recommended)
 
 ### Getting Started

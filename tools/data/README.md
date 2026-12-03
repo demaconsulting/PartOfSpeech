@@ -11,9 +11,9 @@ workflow runs (see *Tests* below); the importers and the other checks are not ru
 
 - **Precedent:** the WordSense project's `tools/open-corpus` and the experiments that produced the data are Python; the
   importers here are mechanical ports of that code, which keeps the conversions auditable against their origin.
-- **Standard library only** (`re`, `csv`, `tarfile`, `urllib`, `hashlib`, `unittest`): no `pip install`, no new entry in
-  `pip-requirements.txt`, no version pin to maintain; Python is already provisioned in the repository (lint environment,
-  GitHub Actions `setup-python`).
+- **Standard library only** (`re`, `csv`, `tarfile`, `urllib`, `hashlib`, `unittest`): no `pip install`, no
+  requirements file, no version pin to maintain; the quality-checks job of the workflow provisions Python with
+  GitHub Actions `setup-python` for these tools only (YAML is linted by the .NET YamlLint tool, not by Python).
 - **Reproducible:** every input is pinned by SHA-256, every output is deterministic (sorted, fixed seeds recorded, LF,
   UTF-8 without BOM, NFC), and a re-run is bit-identical. `data/MANIFEST.tsv` and the C# data tests re-verify the
   committed outputs on every platform, so the importers themselves do not need to run in CI.

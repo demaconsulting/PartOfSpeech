@@ -36,6 +36,8 @@ jobs:
         run: >
           dotnet tool restore
 
+      # Python runs the data-tool checks of lint.ps1 (the 'datatools' check: the Python data tools,
+      # their unit tests, and the corpus corrections). YAML is linted by the .NET YamlLint tool.
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
@@ -52,7 +54,7 @@ jobs:
           echo "Capturing tool versions..."
           dotnet versionmark --capture --job-id "quality" \
             --output "artifacts/versionmark-quality.json" -- \
-            dotnet git versionmark textlint lintmark
+            dotnet git versionmark textlint lintmark yamllint
           echo "✓ Tool versions captured"
 
       # === CAPTURE OTS SELF-VALIDATION RESULTS ===
