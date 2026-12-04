@@ -109,7 +109,7 @@ lexicon sources is in `masc/ATTRIBUTION.md` and in `THIRD-PARTY-NOTICES.md` at t
 
 ## Regenerating
 
-From the repository root, with Python 3.10 or later (standard library only):
+From the repository root, with the latest Python (standard library only):
 
 ```text
 python tools/data/import_open.py   --source-dir <WordSense checkout at the pinned commit>   # open/

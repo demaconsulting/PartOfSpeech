@@ -631,9 +631,11 @@ the hashes in the run log, resumable: a run is complete when its JSON exists).
   documents (`source_id`, or the sentence id when there is none). Two documents are in one group when they share a
   sentence key, the lower-case letters and numbers of the text (the Unicode categories L and N) that the leakage check
   of the data compares. The trainer computes it exactly as the Python normalizer of that check does, by code point, and
-  a fixture of shared cases pins this. The parity targets the Unicode version of the Python normalizer (Python 3.13:
-  Unicode 15.1) for the code points that it assigns; the mechanism for a code point whose general category differs
-  between the Python tables and the runtime's (today only U+1171E) is an explicit category override, derived from an
+  a fixture of shared cases pins this. The parity targets the Unicode version of the Python normalizer (Unicode 15.1,
+  from the Python release named in the doc comments of
+  `tools/DemaConsulting.PartOfSpeech.Trainer/Training/Jackknife.cs`) for the code points that it assigns; the mechanism
+  for a code point whose general category differs between the Python tables and the runtime's (today only U+1171E) is
+  an explicit category override, derived from an
   exhaustive comparison of every code point. Two documents share a group directly or through other documents (union-find
   over the documents; a sentence without a letter or number joins nothing). The fold of a group is the FNV-1a hash of
   its smallest document id (ordinal order) modulo the number of folds. A document is never split, an exact duplicate

@@ -398,7 +398,7 @@ runtimes and legacy environments:
 
 | Target Framework | Runtime / Environment |
 | --- | --- |
-| `netstandard2.0` | .NET Standard 2.0 (implemented by .NET FX 4.8.1+) |
+| `netstandard2.0` | .NET Standard 2.0 (tested on .NET Framework through the `net481` test target) |
 | `net8.0` | .NET 8 LTS |
 | `net9.0` | .NET 9 |
 | `net10.0` | .NET 10 LTS |
