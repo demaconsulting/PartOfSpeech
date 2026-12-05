@@ -180,6 +180,9 @@ jobs:
         run: >
           dotnet restore
 
+      # The tools/ and benchmarks/ folders hold non-shipping code (trainer, lexicon compiler, benchmarks)
+      # that the tests do not exercise. sonar.coverage.exclusions removes them from the coverage metric
+      # only, so their bugs, code smells, and hotspots are still analyzed.
       - name: Start Sonar Scanner
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -191,6 +194,7 @@ jobs:
           /d:sonar.token="${{ secrets.SONAR_TOKEN }}"
           /d:sonar.host.url="https://sonarcloud.io"
           /d:sonar.cs.opencover.reportsPaths=**/coverage.opencover.*.xml
+          /d:sonar.coverage.exclusions="tools/**,benchmarks/**"
           /d:sonar.scanner.scanAll=false
 
       - name: Build
