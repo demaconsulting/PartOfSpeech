@@ -122,9 +122,8 @@ public class HeldOutEvaluationTests
     [Fact]
     public void DataGuard_HeldOutFiles_RefusedForDevelopmentEvaluationAndTraining()
     {
-        foreach (var relative in DataGuard.HeldOutFiles)
+        foreach (var path in DataGuard.HeldOutFiles.Select(DataFiles.Repository))
         {
-            var path = DataFiles.Repository(relative);
             Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureDevelopmentFile(DataFiles.RepositoryRoot, path));
             Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureTrainable(DataFiles.RepositoryRoot, path));
         }

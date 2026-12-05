@@ -1720,9 +1720,8 @@ public class ShapesDevEvaluationTests
         Assert.Equal(5, heldOut.Count);
 
         // Act / Assert: no guard of a development or arm input admits one
-        foreach (var relative in heldOut)
+        foreach (var path in heldOut.Select(DataFiles.Repository))
         {
-            var path = DataFiles.Repository(relative);
             Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureDevelopmentFile(root, path));
             Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureShapesDevelopmentFile(root, path));
             Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureArmFile(root, path));

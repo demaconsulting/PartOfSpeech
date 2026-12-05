@@ -859,12 +859,9 @@ public class ModelTrainerTests
         finally
         {
             // Remove the directory links first: a recursive delete must not follow them into the targets
-            foreach (var link in new[] { Path.Join(open, "folder"), Path.Join(open, "away") })
+            foreach (var link in new[] { Path.Join(open, "folder"), Path.Join(open, "away") }.Where(Directory.Exists))
             {
-                if (Directory.Exists(link))
-                {
-                    Directory.Delete(link, false);
-                }
+                Directory.Delete(link, false);
             }
 
             if (Directory.Exists(repo))
