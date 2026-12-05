@@ -474,14 +474,13 @@ public class HeldOutEvaluationTests
         var path = Path.Join(folder, "test-results.json");
         try
         {
-            var held = DataGuard.AcquireRunLock(path);
+            using var held = DataGuard.AcquireRunLock(path);
             File.WriteAllText(path, "first");
 
             // Act / Assert: the exclusive write fails, the first file is untouched and the lock remains
             Assert.ThrowsAny<IOException>(() => held.Complete("second"));
             Assert.Equal("first", File.ReadAllText(path));
             Assert.True(File.Exists(DataGuard.RunLockPath(path)));
-            held.Dispose();
         }
         finally
         {
