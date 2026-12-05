@@ -9,6 +9,8 @@ SonarCloud, whose quality gate, issues, and hotspots SonarMark reports in the Co
 
 - The `begin` step, which configures the build to collect the analyzer results and the OpenCover coverage
   files
+- The `sonar.coverage.exclusions` property, which removes the non-shipping `tools/` and `benchmarks/`
+  folders from the coverage metric while keeping them in the code-quality analysis
 - The `end` step, which collects the analysis data, uploads it to SonarCloud, and writes a
   `report-task.txt` file that identifies the submitted analysis task
 
