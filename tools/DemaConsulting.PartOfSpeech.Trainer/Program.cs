@@ -871,7 +871,7 @@ Exit codes: 0 success, 1 stale weights (train --check) or a stop condition fired
     private static void PrintBootstrap(string name, List<Outcome> a, List<Outcome> b, int resamples, ulong seed)
     {
         Bootstrap.Compare(a, b, resamples, seed, out var accuracy, out var harmful);
-        string Format(BootstrapResult r) => string.Format(CultureInfo.InvariantCulture, "{0:+0.000;-0.000;0.000} [{1:+0.000;-0.000;0.000}, {2:+0.000;-0.000;0.000}]{3}", r.Difference, r.Low, r.High, r.ContainsZero ? " (tied)" : string.Empty);
+        static string Format(BootstrapResult r) => string.Format(CultureInfo.InvariantCulture, "{0:+0.000;-0.000;0.000} [{1:+0.000;-0.000;0.000}, {2:+0.000;-0.000;0.000}]{3}", r.Difference, r.Low, r.High, r.ContainsZero ? " (tied)" : string.Empty);
         Console.WriteLine($"{name,-12} accuracy a-b (points): {Format(accuracy)}   harmful per 1k N/V a-b: {Format(harmful)}");
     }
 

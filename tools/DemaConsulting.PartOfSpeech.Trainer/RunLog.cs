@@ -76,7 +76,7 @@ internal static class RunLog
         var gold = Metrics.Compute(run.Result.Gold);
         var pooledDecisions = open.NounVerbDecisions + gold.NounVerbDecisions;
         var pooled = pooledDecisions == 0 ? 0 : 1000.0 * (open.HarmfulErrors + gold.HarmfulErrors) / pooledDecisions;
-        string F(double value, string format) => value.ToString(format, CultureInfo.InvariantCulture);
+        static string F(double value, string format) => value.ToString(format, CultureInfo.InvariantCulture);
         return string.Join(
             " | ",
             "| " + run.Label,
