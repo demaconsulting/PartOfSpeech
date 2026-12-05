@@ -455,7 +455,7 @@ internal static class EvaluationReport
         }
 
         Directory.CreateDirectory(directory);
-        File.WriteAllText(Path.Combine(directory, name + ".tsv"), text.ToString(), new UTF8Encoding(false));
+        File.WriteAllText(Path.Join(directory, name + ".tsv"), text.ToString(), new UTF8Encoding(false));
     }
 
     /// <summary>

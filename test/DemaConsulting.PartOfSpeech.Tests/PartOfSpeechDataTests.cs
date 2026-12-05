@@ -789,7 +789,7 @@ public class PartOfSpeechDataTests
         // Assert: exactly one item packs the existing notice file at the package root
         var item = Assert.Single(items);
         var include = ((string?)item.Attribute("Include"))!.Replace('\\', '/');
-        Assert.True(File.Exists(Path.GetFullPath(Path.Combine(Path.GetDirectoryName(projectFile)!, include))));
+        Assert.True(File.Exists(Path.GetFullPath(Path.Join(Path.GetDirectoryName(projectFile)!, include))));
         Assert.Equal("true", (string?)item.Attribute("Pack"));
         Assert.Equal("/", ((string?)item.Attribute("PackagePath"))!.Replace('\\', '/'));
     }
@@ -1950,7 +1950,7 @@ public class PartOfSpeechDataTests
         Assert.DoesNotContain("ProjectReference", project, StringComparison.Ordinal);
         Assert.DoesNotContain("DemaConsulting.PartOfSpeech", project, StringComparison.Ordinal);
         Assert.DoesNotContain("hmm-tags", solution, StringComparison.Ordinal);
-        Assert.DoesNotContain("DemaConsulting.PartOfSpeech", File.ReadAllText(Path.Combine(folder, "Program.cs")), StringComparison.Ordinal);
+        Assert.DoesNotContain("DemaConsulting.PartOfSpeech", File.ReadAllText(Path.Join(folder, "Program.cs")), StringComparison.Ordinal);
     }
 
     /// <summary>
@@ -4089,7 +4089,7 @@ public class PartOfSpeechDataTests
         Assert.Empty(expressions);
         var item = Assert.Single(items);
         var include = ((string?)item.Attribute("Include"))!.Replace('\\', '/');
-        Assert.True(File.Exists(Path.GetFullPath(Path.Combine(Path.GetDirectoryName(projectFile)!, include))));
+        Assert.True(File.Exists(Path.GetFullPath(Path.Join(Path.GetDirectoryName(projectFile)!, include))));
         Assert.Equal("true", (string?)item.Attribute("Pack"));
         Assert.Equal("/", ((string?)item.Attribute("PackagePath"))!.Replace('\\', '/'));
     }

@@ -549,7 +549,7 @@ public class ModelTrainerTests
     public void CorpusReader_Parse_SharedParityCases_AgreeWithPython()
     {
         // Arrange: the shared cases (tag, status cell, verdict, status, flags)
-        var path = Path.Combine(DataFiles.RepositoryRoot, "tools", "data", "tests", "status-cases.tsv");
+        var path = Path.Join(DataFiles.RepositoryRoot, "tools", "data", "tests", "status-cases.tsv");
         var cases = File.ReadLines(path).Where(line => line.Length > 0 && !line.StartsWith("# ", StringComparison.Ordinal)).Select(line => line.Split('\t')).ToList();
         Assert.True(cases.Count > 20);
 
@@ -721,7 +721,7 @@ public class ModelTrainerTests
     public void DataGuard_EnsureDevelopmentFile_HeldOutOrOtherFile_Refused(string relativePath)
     {
         // Arrange / Act / Assert
-        var path = Path.Combine(DataFiles.RepositoryRoot, relativePath.Replace('/', Path.DirectorySeparatorChar));
+        var path = Path.Join(DataFiles.RepositoryRoot, relativePath.Replace('/', Path.DirectorySeparatorChar));
         Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureDevelopmentFile(DataFiles.RepositoryRoot, path));
     }
 
@@ -735,7 +735,7 @@ public class ModelTrainerTests
     public void DataGuard_EnsureDevelopmentFile_DevelopmentFile_Admitted(string relativePath)
     {
         // Arrange / Act
-        var path = Path.Combine(DataFiles.RepositoryRoot, relativePath.Replace('/', Path.DirectorySeparatorChar));
+        var path = Path.Join(DataFiles.RepositoryRoot, relativePath.Replace('/', Path.DirectorySeparatorChar));
         var resolved = DataGuard.EnsureDevelopmentFile(DataFiles.RepositoryRoot, path);
 
         // Assert
@@ -757,7 +757,7 @@ public class ModelTrainerTests
     public void DataGuard_EnsureTrainable_HeldOutOrDevelopmentFile_Refused(string path)
     {
         // Arrange / Act / Assert
-        var full = Path.Combine(DataFiles.RepositoryRoot, path);
+        var full = Path.Join(DataFiles.RepositoryRoot, path);
         Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureTrainable(DataFiles.RepositoryRoot, full));
         Assert.Throws<InvalidOperationException>(() => CorpusReader.ReadFile(DataFiles.RepositoryRoot, full, new SourceConfig { Name = "t" }));
     }
@@ -806,7 +806,7 @@ public class ModelTrainerTests
     public void CorpusReader_LoadSources_RootedPathOutsideData_Refused()
     {
         // Arrange: a rooted path that is not below the data folder of the repository
-        var rooted = Path.Combine(Path.GetTempPath(), "other-corpus.tsv");
+        var rooted = Path.Join(Path.GetTempPath(), "other-corpus.tsv");
         var config = new TrainingConfig { Sources = { new SourceConfig { Name = "rooted", Path = rooted.Replace('\\', '/') } } };
 
         // Act / Assert
@@ -823,43 +823,43 @@ public class ModelTrainerTests
     {
 #if NET6_0_OR_GREATER
         // Arrange: a fake repository with a training file, a held-out folder and an outside folder
-        var repo = Path.Combine(Path.GetTempPath(), "pos-guard-" + Guid.NewGuid().ToString("N"));
-        var open = Path.Combine(repo, "data", "open");
+        var repo = Path.Join(Path.GetTempPath(), "pos-guard-" + Guid.NewGuid().ToString("N"));
+        var open = Path.Join(repo, "data", "open");
         try
         {
-            var heldOut = Path.Combine(repo, "data", "eval", "gold-v2");
-            var outside = Path.Combine(repo, "elsewhere");
+            var heldOut = Path.Join(repo, "data", "eval", "gold-v2");
+            var outside = Path.Join(repo, "elsewhere");
             Directory.CreateDirectory(open);
             Directory.CreateDirectory(heldOut);
             Directory.CreateDirectory(outside);
-            File.WriteAllText(Path.Combine(open, "train.tsv"), "# fixture");
-            File.WriteAllText(Path.Combine(heldOut, "secret.tsv"), "# fixture");
-            File.WriteAllText(Path.Combine(outside, "other.tsv"), "# fixture");
-            if (!TryCreateDirectoryLink(Path.Combine(open, "folder"), heldOut) || !TryCreateDirectoryLink(Path.Combine(open, "away"), outside))
+            File.WriteAllText(Path.Join(open, "train.tsv"), "# fixture");
+            File.WriteAllText(Path.Join(heldOut, "secret.tsv"), "# fixture");
+            File.WriteAllText(Path.Join(outside, "other.tsv"), "# fixture");
+            if (!TryCreateDirectoryLink(Path.Join(open, "folder"), heldOut) || !TryCreateDirectoryLink(Path.Join(open, "away"), outside))
             {
                 Assert.Skip("Neither symbolic links nor junctions can be created here.");
             }
 
             // Act / Assert: the directory links lead to refused places although the written paths look like training files
-            Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureTrainable(repo, Path.Combine(open, "folder", "secret.tsv")));
-            Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureTrainable(repo, Path.Combine(open, "away", "other.tsv")));
+            Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureTrainable(repo, Path.Join(open, "folder", "secret.tsv")));
+            Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureTrainable(repo, Path.Join(open, "away", "other.tsv")));
 
             // File links, where the system allows them: held-out and outside targets are refused, a link to a training file is admitted
-            if (TryCreateFileLink(Path.Combine(open, "innocent.tsv"), Path.Combine(heldOut, "secret.tsv"))
-                && TryCreateFileLink(Path.Combine(open, "outside-file.tsv"), Path.Combine(outside, "other.tsv"))
-                && TryCreateFileLink(Path.Combine(open, "same-folder.tsv"), Path.Combine(open, "train.tsv")))
+            if (TryCreateFileLink(Path.Join(open, "innocent.tsv"), Path.Join(heldOut, "secret.tsv"))
+                && TryCreateFileLink(Path.Join(open, "outside-file.tsv"), Path.Join(outside, "other.tsv"))
+                && TryCreateFileLink(Path.Join(open, "same-folder.tsv"), Path.Join(open, "train.tsv")))
             {
-                Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureTrainable(repo, Path.Combine(open, "innocent.tsv")));
-                Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureTrainable(repo, Path.Combine(open, "outside-file.tsv")));
-                DataGuard.EnsureTrainable(repo, Path.Combine(open, "same-folder.tsv"));
+                Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureTrainable(repo, Path.Join(open, "innocent.tsv")));
+                Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureTrainable(repo, Path.Join(open, "outside-file.tsv")));
+                DataGuard.EnsureTrainable(repo, Path.Join(open, "same-folder.tsv"));
             }
 
-            DataGuard.EnsureTrainable(repo, Path.Combine(open, "train.tsv"));
+            DataGuard.EnsureTrainable(repo, Path.Join(open, "train.tsv"));
         }
         finally
         {
             // Remove the directory links first: a recursive delete must not follow them into the targets
-            foreach (var link in new[] { Path.Combine(open, "folder"), Path.Combine(open, "away") })
+            foreach (var link in new[] { Path.Join(open, "folder"), Path.Join(open, "away") })
             {
                 if (Directory.Exists(link))
                 {
@@ -2061,7 +2061,7 @@ public class ModelTrainerTests
         // Arrange: the entry point and the two source files of the evaluation
         var run = typeof(GlossaryEvaluation).GetMethod(nameof(GlossaryEvaluation.Run))!;
         var folder = DataFiles.Repository("tools/DemaConsulting.PartOfSpeech.Trainer/Evaluation");
-        var sources = new[] { "GlossaryEvaluation.cs", "GlossaryEvaluationReport.cs" }.Select(f => File.ReadAllText(Path.Combine(folder, f))).ToList();
+        var sources = new[] { "GlossaryEvaluation.cs", "GlossaryEvaluationReport.cs" }.Select(f => File.ReadAllText(Path.Join(folder, f))).ToList();
 
         // Act / Assert: the parameters are data and settings only (weights, sentences, targets, lexicon, seed, resamples)
         Assert.DoesNotContain(run.GetParameters(), p => p.ParameterType == typeof(string));
@@ -2520,7 +2520,7 @@ public class ModelTrainerTests
     {
         // Arrange: the shared cases (id, input and key as hexadecimal code points, the newer Unicode version that the case needs, description);
         // the case tables of .NET Framework 4.8 are those of Unicode 8, so on it the cases of newer scripts are left out
-        var path = Path.Combine(DataFiles.RepositoryRoot, "tools", "data", "tests", "sentence-key-cases.tsv");
+        var path = Path.Join(DataFiles.RepositoryRoot, "tools", "data", "tests", "sentence-key-cases.tsv");
         var cases = File.ReadLines(path).Where(line => line.Length > 0 && !line.StartsWith("# ", StringComparison.Ordinal)).Select(line => line.Split('\t')).ToList();
         Assert.True(cases.Count >= 40);
         Assert.Contains(cases, c => c[0] == "deseret-capital-astral" && c[2].Length > 0);

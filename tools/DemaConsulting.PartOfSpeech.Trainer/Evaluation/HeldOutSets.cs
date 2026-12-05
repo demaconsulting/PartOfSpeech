@@ -17,7 +17,7 @@ internal static class DataManifest
     public static Dictionary<string, string> Load(string repositoryRoot)
     {
         ArgumentNullException.ThrowIfNull(repositoryRoot);
-        var path = Path.Combine(repositoryRoot, "data", "MANIFEST.tsv");
+        var path = Path.Join(repositoryRoot, "data", "MANIFEST.tsv");
         var result = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var line in File.ReadLines(path))
         {

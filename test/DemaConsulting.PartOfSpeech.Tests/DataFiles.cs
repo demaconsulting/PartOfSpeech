@@ -133,8 +133,8 @@ internal static class DataFiles
             var directory = new DirectoryInfo(AppContext.BaseDirectory);
             while (directory != null)
             {
-                if (File.Exists(Path.Combine(directory.FullName, "PartOfSpeech.slnx")) ||
-                    Directory.Exists(Path.Combine(directory.FullName, ".git")))
+                if (File.Exists(Path.Join(directory.FullName, "PartOfSpeech.slnx")) ||
+                    Directory.Exists(Path.Join(directory.FullName, ".git")))
                 {
                     return directory.FullName;
                 }
@@ -152,7 +152,7 @@ internal static class DataFiles
     /// <param name="relativePath">The path below the root, with forward slashes.</param>
     /// <returns>The full path.</returns>
     public static string Repository(string relativePath) =>
-        Path.Combine(RepositoryRoot, relativePath.Replace('/', Path.DirectorySeparatorChar));
+        Path.Join(RepositoryRoot, relativePath.Replace('/', Path.DirectorySeparatorChar));
 
     /// <summary>
     ///     Gets the full path of a file below the <c>data</c> folder.
