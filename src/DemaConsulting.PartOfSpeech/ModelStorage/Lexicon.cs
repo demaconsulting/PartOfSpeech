@@ -891,6 +891,7 @@ internal sealed class Lexicon
         var seenLists = new HashSet<string>(StringComparer.Ordinal);
         var used = new bool[header.TemplateCount];
         var listTied = new bool[header.ListCount];
+        var key = new StringBuilder();
         for (var l = 0; l < header.ListCount; l++)
         {
             listStarts[l] = items.Count;
@@ -900,7 +901,7 @@ internal sealed class Lexicon
                 throw new InvalidDataException($"Invalid lexicon file: list {l} has {count} templates (list 0 must be empty, every other list not, at most {MaxAnalysesPerSpelling}).");
             }
 
-            var key = new StringBuilder();
+            key.Clear();
             var lastTag = -1;
             var mask = 0;
             for (var k = 0; k < count; k++)

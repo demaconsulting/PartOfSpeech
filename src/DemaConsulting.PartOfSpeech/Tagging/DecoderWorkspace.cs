@@ -162,17 +162,17 @@ internal sealed class DecoderWorkspace
     /// <summary>
     ///     The buckets of the token that is being scored.
     /// </summary>
-    public int[] Buckets = new int[FeatureExtractor.BucketCapacity];
+    public readonly int[] Buckets = new int[FeatureExtractor.BucketCapacity];
 
     /// <summary>
     ///     The integer score of every tag for the token that is being scored.
     /// </summary>
-    public int[] Scores = new int[UposExtensions.Count];
+    public readonly int[] Scores = new int[UposExtensions.Count];
 
     /// <summary>
     ///     The real-valued score of every tag, then its unnormalized probability.
     /// </summary>
-    public double[] Real = new double[UposExtensions.Count];
+    public readonly double[] Real = new double[UposExtensions.Count];
 
     /// <summary>
     ///     The buffer for lexicon lookups; it is sized for the lexicon on first use.
@@ -195,7 +195,7 @@ internal sealed class DecoderWorkspace
     ///     It has the size of the longest base word that the lexicon format allows, so it never grows and is filled for
     ///     one lookup only.
     /// </remarks>
-    public byte[] LemmaBytes = new byte[Lexicon.MaxLemmaBytes];
+    public readonly byte[] LemmaBytes = new byte[Lexicon.MaxLemmaBytes];
 
     /// <summary>
     ///     Selects the groups of context features and the lexicon they read, before a sentence is prepared.

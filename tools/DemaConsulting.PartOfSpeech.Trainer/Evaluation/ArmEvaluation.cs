@@ -256,7 +256,7 @@ internal sealed class ArmEvaluationData
     /// <param name="relative">The file, one of <see cref="DataGuard.DevelopmentFiles"/>.</param>
     /// <returns>The hash as 64 lower-case hexadecimal digits.</returns>
     private static string HashOf(string repositoryRoot, string relative) =>
-        ModelBuilder.Sha256Hex(File.ReadAllBytes(DataGuard.EnsureDevelopmentFile(repositoryRoot, Path.Combine(repositoryRoot, relative.Replace('/', Path.DirectorySeparatorChar)))));
+        ModelBuilder.Sha256Hex(File.ReadAllBytes(DataGuard.EnsureDevelopmentFile(repositoryRoot, Path.Join(repositoryRoot, relative.Replace('/', Path.DirectorySeparatorChar)))));
 }
 
 /// <summary>

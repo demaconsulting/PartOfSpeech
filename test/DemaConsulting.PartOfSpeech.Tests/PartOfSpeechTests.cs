@@ -660,7 +660,7 @@ public class PartOfSpeechTests
     public void PartOfSpeech_Model_LoadFromStream_TagsText()
     {
         // Arrange: write the weights to a temporary file
-        var path = Path.Combine(Path.GetTempPath(), "pos-weights-" + Guid.NewGuid().ToString("N") + ".bin");
+        var path = Path.Join(Path.GetTempPath(), "pos-weights-" + Guid.NewGuid().ToString("N") + ".bin");
         File.WriteAllBytes(path, TinyWeights);
         try
         {

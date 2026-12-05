@@ -828,7 +828,7 @@ internal static class DevSets
     /// <exception cref="InvalidDataException">The file does not announce a development split or is malformed.</exception>
     public static List<TrainingSentence> ReadOpenDev(string repositoryRoot)
     {
-        var path = DataGuard.EnsureDevelopmentFile(repositoryRoot, Path.Combine(repositoryRoot, "data", "open", "dev.tsv"));
+        var path = DataGuard.EnsureDevelopmentFile(repositoryRoot, Path.Join(repositoryRoot, "data", "open", "dev.tsv"));
         DataGuard.EnsureDevelopmentHeader(File.ReadLines(path, Encoding.UTF8).Take(20), path);
         return ParseOpenDev(File.ReadLines(path, Encoding.UTF8), path);
     }
@@ -857,7 +857,7 @@ internal static class DevSets
     /// <returns><c>true</c> when the file exists.</returns>
     /// <exception cref="InvalidOperationException">A link lies on the way to the file.</exception>
     public static bool ShapesDevExists(string repositoryRoot, ShapesDevTranche tranche) =>
-        File.Exists(DataGuard.EnsureShapesDevelopmentFile(repositoryRoot, Path.Combine(repositoryRoot, ShapesDevFileOf(tranche).Replace('/', Path.DirectorySeparatorChar))));
+        File.Exists(DataGuard.EnsureShapesDevelopmentFile(repositoryRoot, Path.Join(repositoryRoot, ShapesDevFileOf(tranche).Replace('/', Path.DirectorySeparatorChar))));
 
     /// <summary>
     ///     Gets the name of a tranche of the hard-shape development set, as the corpus comment and the command line spell it.
@@ -954,7 +954,7 @@ internal static class DevSets
     /// <exception cref="InvalidDataException">The file does not announce a development split or the tranche it is read as (corpus header, sentence id prefix), or is malformed.</exception>
     public static List<ShapesDevItem> ReadShapesDev(string repositoryRoot, ShapesDevTranche tranche, out string sha256)
     {
-        var path = DataGuard.EnsureShapesDevelopmentFile(repositoryRoot, Path.Combine(repositoryRoot, ShapesDevFileOf(tranche).Replace('/', Path.DirectorySeparatorChar)));
+        var path = DataGuard.EnsureShapesDevelopmentFile(repositoryRoot, Path.Join(repositoryRoot, ShapesDevFileOf(tranche).Replace('/', Path.DirectorySeparatorChar)));
         if (!File.Exists(path))
         {
             throw new FileNotFoundException($"The shapes development set {path} does not exist.", path);
@@ -1028,7 +1028,7 @@ internal static class DevSets
     /// <exception cref="InvalidDataException">The file does not announce a development split or is malformed.</exception>
     public static List<GoldTarget> ReadGoldDev(string repositoryRoot)
     {
-        var path = DataGuard.EnsureDevelopmentFile(repositoryRoot, Path.Combine(repositoryRoot, "data", "eval", "gold-v2", "dev.tsv"));
+        var path = DataGuard.EnsureDevelopmentFile(repositoryRoot, Path.Join(repositoryRoot, "data", "eval", "gold-v2", "dev.tsv"));
         DataGuard.EnsureDevelopmentHeader(File.ReadLines(path, Encoding.UTF8).Take(20), path);
         return ParseGoldDev(File.ReadLines(path, Encoding.UTF8), path);
     }
@@ -1057,7 +1057,7 @@ internal static class DevSets
     public static List<UdSentence> ReadUdDev(string repositoryRoot, out string sha256)
     {
         ArgumentNullException.ThrowIfNull(repositoryRoot);
-        var path = Path.GetFullPath(Path.Combine(repositoryRoot, DataGuard.UdCacheFolder.Replace('/', Path.DirectorySeparatorChar), DataGuard.UdDevMappedFile));
+        var path = Path.GetFullPath(Path.Join(repositoryRoot, DataGuard.UdCacheFolder.Replace('/', Path.DirectorySeparatorChar), DataGuard.UdDevMappedFile));
         const string Recipe = "Run: python tools/data/fetch_ud_ewt.py fetch, then python tools/data/fetch_ud_ewt.py map.";
         if (!File.Exists(path))
         {
@@ -1311,9 +1311,15 @@ internal static class HeldOutReader
         ArgumentNullException.ThrowIfNull(repositoryRoot);
         ArgumentNullException.ThrowIfNull(selection);
         ArgumentNullException.ThrowIfNull(mappedSha256);
+        // The cache folder may be absolute or relative to the repository root; .NET Framework (the test project compiles
+        // this file for it too) has no base-path overload of GetFullPath, so it keeps the rooted handling of Path.Combine
+#if NET
+        var folder = Path.GetFullPath(cacheFolder.Replace('/', Path.DirectorySeparatorChar), repositoryRoot);
+#else
         var folder = Path.GetFullPath(Path.Combine(repositoryRoot, cacheFolder.Replace('/', Path.DirectorySeparatorChar)));
-        var sourcePath = Path.Combine(folder, UdSource);
-        var mappedPath = Path.Combine(folder, DataGuard.UdMappedFile);
+#endif
+        var sourcePath = Path.Join(folder, UdSource);
+        var mappedPath = Path.Join(folder, DataGuard.UdMappedFile);
         const string Recipe = "Run: python tools/data/fetch_ud_ewt.py fetch, then python tools/data/fetch_ud_ewt.py map.";
         if (!File.Exists(sourcePath) || !File.Exists(mappedPath))
         {
@@ -1321,7 +1327,7 @@ internal static class HeldOutReader
         }
 
         // The pinned source decides which treebank text the mapped table may have been made from
-        var pins = Path.Combine(repositoryRoot, DataGuard.UdPinsFile.Replace('/', Path.DirectorySeparatorChar));
+        var pins = Path.Join(repositoryRoot, DataGuard.UdPinsFile.Replace('/', Path.DirectorySeparatorChar));
         var pinned = File.ReadLines(pins)
             .Where(l => l.Length > 0 && l[0] != '#')
             .Select(l => l.Split('\t'))

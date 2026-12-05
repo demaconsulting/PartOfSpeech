@@ -15,7 +15,7 @@ internal static class BenchmarkData
     ///     The sentences of the open development set, each as its list of tokens.
     /// </summary>
     private static readonly Lazy<IReadOnlyList<IReadOnlyList<string>>> LazySentences =
-        new(() => ReadCorpus(Path.Combine(RepositoryRoot(), "data", "open", "dev.tsv")));
+        new(() => ReadCorpus(Path.Join(RepositoryRoot(), "data", "open", "dev.tsv")));
 
     /// <summary>
     ///     Gets the sentences of the open development set, each as its list of tokens.
@@ -33,7 +33,7 @@ internal static class BenchmarkData
     /// <returns>The glossary.</returns>
     public static Glossary CreateGlossary()
     {
-        var terms = ReadCorpus(Path.Combine(RepositoryRoot(), "data", "open", "train.tsv"))
+        var terms = ReadCorpus(Path.Join(RepositoryRoot(), "data", "open", "train.tsv"))
             .SelectMany(tokens => tokens.Zip(tokens.Skip(1), (first, second) => (First: first, Second: second)))
             .Where(pair => pair.First.All(char.IsLetter) && pair.Second.All(char.IsLetter))
             .Select(pair => pair.First + " " + pair.Second)
@@ -90,7 +90,7 @@ internal static class BenchmarkData
         {
             for (var folder = new DirectoryInfo(start); folder != null; folder = folder.Parent)
             {
-                if (File.Exists(Path.Combine(folder.FullName, "PartOfSpeech.slnx")))
+                if (File.Exists(Path.Join(folder.FullName, "PartOfSpeech.slnx")))
                 {
                     return folder.FullName;
                 }

@@ -101,9 +101,8 @@ internal static class EvaluationReport
         var labels = Enumerable.Range(0, EvalTally.Labels.Count).Where(i => tally.TruePositives[i] + tally.FalseNegatives[i] + tally.FalsePositives[i] > 0).ToList();
         foreach (var label in labels)
         {
-            var captured = label;
-            statistics.Add(t => t.Precision(captured));
-            statistics.Add(t => t.Recall(captured));
+            statistics.Add(t => t.Precision(label));
+            statistics.Add(t => t.Recall(label));
         }
 
         var intervals = clusters.Count == 0 ? null : ClusterBootstrap.Intervals(clusters, statistics, resamples, seed);
@@ -455,7 +454,7 @@ internal static class EvaluationReport
         }
 
         Directory.CreateDirectory(directory);
-        File.WriteAllText(Path.Combine(directory, name + ".tsv"), text.ToString(), new UTF8Encoding(false));
+        File.WriteAllText(Path.Join(directory, name + ".tsv"), text.ToString(), new UTF8Encoding(false));
     }
 
     /// <summary>

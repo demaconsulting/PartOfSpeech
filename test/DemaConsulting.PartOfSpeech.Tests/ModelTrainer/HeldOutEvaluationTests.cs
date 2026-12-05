@@ -122,9 +122,8 @@ public class HeldOutEvaluationTests
     [Fact]
     public void DataGuard_HeldOutFiles_RefusedForDevelopmentEvaluationAndTraining()
     {
-        foreach (var relative in DataGuard.HeldOutFiles)
+        foreach (var path in DataGuard.HeldOutFiles.Select(DataFiles.Repository))
         {
-            var path = DataFiles.Repository(relative);
             Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureDevelopmentFile(DataFiles.RepositoryRoot, path));
             Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureTrainable(DataFiles.RepositoryRoot, path));
         }
@@ -366,9 +365,9 @@ public class HeldOutEvaluationTests
     public void DataGuard_EnsureNotEvaluated_ExistingResultsFile_Throws()
     {
         // Arrange
-        var folder = Path.Combine(Path.GetTempPath(), "pos-run-once-" + Guid.NewGuid().ToString("N"));
+        var folder = Path.Join(Path.GetTempPath(), "pos-run-once-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
-        var path = Path.Combine(folder, "results.json");
+        var path = Path.Join(folder, "results.json");
         try
         {
             // Act / Assert: missing file passes, existing file is refused
@@ -395,9 +394,9 @@ public class HeldOutEvaluationTests
     public void DataGuard_AcquireRunLock_ExclusiveAndRemovedOnCompletion()
     {
         // Arrange
-        var folder = Path.Combine(Path.GetTempPath(), "pos-run-lock-" + Guid.NewGuid().ToString("N"));
+        var folder = Path.Join(Path.GetTempPath(), "pos-run-lock-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
-        var path = Path.Combine(folder, "test-results.json");
+        var path = Path.Join(folder, "test-results.json");
         var lockPath = DataGuard.RunLockPath(path);
         try
         {
@@ -432,9 +431,9 @@ public class HeldOutEvaluationTests
     public void DataGuard_AcquireRunLock_StaleLock_BlocksUntilDeletedByHand()
     {
         // Arrange
-        var folder = Path.Combine(Path.GetTempPath(), "pos-run-stale-" + Guid.NewGuid().ToString("N"));
+        var folder = Path.Join(Path.GetTempPath(), "pos-run-stale-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
-        var path = Path.Combine(folder, "test-results.json");
+        var path = Path.Join(folder, "test-results.json");
         var lockPath = DataGuard.RunLockPath(path);
         try
         {
@@ -469,19 +468,18 @@ public class HeldOutEvaluationTests
     public void RunLock_Complete_ExistingResultsFile_ThrowsAndKeepsLock()
     {
         // Arrange
-        var folder = Path.Combine(Path.GetTempPath(), "pos-run-complete-" + Guid.NewGuid().ToString("N"));
+        var folder = Path.Join(Path.GetTempPath(), "pos-run-complete-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
-        var path = Path.Combine(folder, "test-results.json");
+        var path = Path.Join(folder, "test-results.json");
         try
         {
-            var held = DataGuard.AcquireRunLock(path);
+            using var held = DataGuard.AcquireRunLock(path);
             File.WriteAllText(path, "first");
 
             // Act / Assert: the exclusive write fails, the first file is untouched and the lock remains
             Assert.ThrowsAny<IOException>(() => held.Complete("second"));
             Assert.Equal("first", File.ReadAllText(path));
             Assert.True(File.Exists(DataGuard.RunLockPath(path)));
-            held.Dispose();
         }
         finally
         {
@@ -496,9 +494,9 @@ public class HeldOutEvaluationTests
     public void DataGuard_AcquireRunLock_ConcurrentAttempts_ExactlyOneWins()
     {
         // Arrange
-        var folder = Path.Combine(Path.GetTempPath(), "pos-run-race-" + Guid.NewGuid().ToString("N"));
+        var folder = Path.Join(Path.GetTempPath(), "pos-run-race-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
-        var path = Path.Combine(folder, "test-results.json");
+        var path = Path.Join(folder, "test-results.json");
         var winners = new System.Collections.Concurrent.ConcurrentBag<RunLock>();
         var refused = 0;
         try
@@ -542,9 +540,9 @@ public class HeldOutEvaluationTests
 
         // Act / Assert
         Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureOutsideRepository(root, root));
-        Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureOutsideRepository(root, Path.Combine(root, "docs", "evaluation")));
-        Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureOutsideRepository(root, Path.Combine(root, "docs", "..", "data", "dump")));
-        var outside = Path.Combine(Path.GetTempPath(), "pos-dump-" + Guid.NewGuid().ToString("N"));
+        Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureOutsideRepository(root, Path.Join(root, "docs", "evaluation")));
+        Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureOutsideRepository(root, Path.Join(root, "docs", "..", "data", "dump")));
+        var outside = Path.Join(Path.GetTempPath(), "pos-dump-" + Guid.NewGuid().ToString("N"));
         Assert.Equal(Path.GetFullPath(outside), DataGuard.EnsureOutsideRepository(root, outside));
     }
 
@@ -555,12 +553,12 @@ public class HeldOutEvaluationTests
     public void HeldOutReader_Read_FixtureRepository_VerifiesHashAndHeader()
     {
         // Arrange: a fixture root with one corpus file and a manifest that records its hash
-        var root = Path.Combine(Path.GetTempPath(), "pos-held-out-" + Guid.NewGuid().ToString("N"));
-        Directory.CreateDirectory(Path.Combine(root, "data", "open"));
+        var root = Path.Join(Path.GetTempPath(), "pos-held-out-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(Path.Join(root, "data", "open"));
         var content = "# corpus = fixture, test split\n\n# sent_id = s1\n# source_id = d1\nA\tDET\tunanimous\n";
-        var file = Path.Combine(root, "data", "open", DataGuard.HeldOutFiles[0].Substring("data/open/".Length));
+        var file = Path.Join(root, "data", "open", DataGuard.HeldOutFiles[0].Substring("data/open/".Length));
         File.WriteAllText(file, content);
-        var manifest = Path.Combine(root, "data", "MANIFEST.tsv");
+        var manifest = Path.Join(root, "data", "MANIFEST.tsv");
         File.WriteAllText(manifest, "# comment\n" + DataGuard.HeldOutFiles[0].Substring("data/".Length) + "\t10\t" + ModelBuilder.Sha256Hex(new System.Text.UTF8Encoding(false).GetBytes(content)) + "\t1\t-\n");
         try
         {
@@ -590,16 +588,16 @@ public class HeldOutEvaluationTests
     public void HeldOutReader_ReadUd_FixtureCache_VerifiesPin()
     {
         // Arrange: a fixture root with a pin file, a cached source and a mapped table
-        var root = Path.Combine(Path.GetTempPath(), "pos-ud-" + Guid.NewGuid().ToString("N"));
-        var cache = Path.Combine(root, "cache");
+        var root = Path.Join(Path.GetTempPath(), "pos-ud-" + Guid.NewGuid().ToString("N"));
+        var cache = Path.Join(root, "cache");
         Directory.CreateDirectory(cache);
-        Directory.CreateDirectory(Path.Combine(root, "tools", "data", "pins"));
+        Directory.CreateDirectory(Path.Join(root, "tools", "data", "pins"));
         var source = new System.Text.UTF8Encoding(false).GetBytes("fixture source\n");
-        File.WriteAllBytes(Path.Combine(cache, DataGuard.UdSourceFile), source);
+        File.WriteAllBytes(Path.Join(cache, DataGuard.UdSourceFile), source);
         var mappedText = "# columns = form, mapped_upos, raw_upos, rule\n\n# sent_id = x-0001\nA\tDET\tDET\t_\n";
         var mappedPin = ModelBuilder.Sha256Hex(new System.Text.UTF8Encoding(false).GetBytes(mappedText));
-        File.WriteAllText(Path.Combine(cache, DataGuard.UdMappedFile), mappedText);
-        var pins = Path.Combine(root, DataGuard.UdPinsFile.Replace('/', Path.DirectorySeparatorChar));
+        File.WriteAllText(Path.Join(cache, DataGuard.UdMappedFile), mappedText);
+        var pins = Path.Join(root, DataGuard.UdPinsFile.Replace('/', Path.DirectorySeparatorChar));
         File.WriteAllText(pins, "# pins\n" + DataGuard.UdSourceFile + "\t" + ModelBuilder.Sha256Hex(source) + "\n");
         try
         {
@@ -611,13 +609,13 @@ public class HeldOutEvaluationTests
 
             // A mapped table that differs from the pin is refused, even though the pinned source is intact: the run pins the table of the held-out run
             Assert.Throws<InvalidDataException>(() => HeldOutReader.ReadUd(root, "cache", Selection()));
-            File.WriteAllText(Path.Combine(cache, DataGuard.UdMappedFile), mappedText.Replace("DET\tDET", "NOUN\tDET"));
+            File.WriteAllText(Path.Join(cache, DataGuard.UdMappedFile), mappedText.Replace("DET\tDET", "NOUN\tDET"));
             Assert.Contains("pinned", Assert.Throws<InvalidDataException>(() => HeldOutReader.ReadUd(root, "cache", Selection(), mappedPin)).Message, StringComparison.Ordinal);
-            File.WriteAllText(Path.Combine(cache, DataGuard.UdMappedFile), mappedText);
+            File.WriteAllText(Path.Join(cache, DataGuard.UdMappedFile), mappedText);
 
-            File.WriteAllBytes(Path.Combine(cache, DataGuard.UdSourceFile), new System.Text.UTF8Encoding(false).GetBytes("changed\n"));
+            File.WriteAllBytes(Path.Join(cache, DataGuard.UdSourceFile), new System.Text.UTF8Encoding(false).GetBytes("changed\n"));
             Assert.Contains("fetch", Assert.Throws<InvalidDataException>(() => HeldOutReader.ReadUd(root, "cache", Selection(), mappedPin)).Message, StringComparison.Ordinal);
-            File.Delete(Path.Combine(cache, DataGuard.UdMappedFile));
+            File.Delete(Path.Join(cache, DataGuard.UdMappedFile));
             Assert.Throws<InvalidDataException>(() => HeldOutReader.ReadUd(root, "cache", Selection(), mappedPin));
         }
         finally
@@ -967,19 +965,19 @@ public class HeldOutEvaluationTests
     public void EvaluationReport_ReadDisclosure_CollapsesLineBreaksAndTreatsMissingOrBlankAsNone()
     {
         // Arrange
-        var folder = Path.Combine(Path.GetTempPath(), "pos-disclosure-" + Guid.NewGuid().ToString("N"));
+        var folder = Path.Join(Path.GetTempPath(), "pos-disclosure-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
         try
         {
-            var wrapped = Path.Combine(folder, "wrapped.md");
+            var wrapped = Path.Join(folder, "wrapped.md");
             File.WriteAllText(wrapped, "First line of the notice,\r\n  second line, third\nline.\n\n");
-            var blank = Path.Combine(folder, "blank.md");
+            var blank = Path.Join(folder, "blank.md");
             File.WriteAllText(blank, " \r\n\t\n");
 
             // Act and Assert
             Assert.Equal("First line of the notice, second line, third line.", EvaluationReport.ReadDisclosure(wrapped));
             Assert.Null(EvaluationReport.ReadDisclosure(blank));
-            Assert.Null(EvaluationReport.ReadDisclosure(Path.Combine(folder, "missing.md")));
+            Assert.Null(EvaluationReport.ReadDisclosure(Path.Join(folder, "missing.md")));
         }
         finally
         {
@@ -1368,7 +1366,7 @@ public class HeldOutEvaluationTests
     public void EvaluationReport_WriteDump_Tokens_HeaderAndRows()
     {
         // Arrange
-        var folder = Path.Combine(Path.GetTempPath(), "pos-dump-" + Guid.NewGuid().ToString("N"));
+        var folder = Path.Join(Path.GetTempPath(), "pos-dump-" + Guid.NewGuid().ToString("N"));
         var tokens = new List<EvalToken> { Token("fixture-set", "doc", "s1", false, 0.9), Token("fixture-set", "doc", "s2", true, 0.6) };
         try
         {
@@ -1377,7 +1375,7 @@ public class HeldOutEvaluationTests
             EvaluationReport.WriteDump(folder, "fixture-set", tokens);
 
             // Assert
-            var lines = File.ReadAllLines(Path.Combine(folder, "fixture-set.tsv"));
+            var lines = File.ReadAllLines(Path.Join(folder, "fixture-set.tsv"));
             Assert.Equal(3, lines.Length);
             Assert.Equal(8 + UposExtensions.Count, lines[0].Split('\t').Length);
             Assert.Equal(lines[0].Split('\t').Length, lines[1].Split('\t').Length);
@@ -1425,9 +1423,9 @@ public class HeldOutEvaluationTests
         // Arrange
         var data = Data();
         var text = OperatingPointsFile.Format(data);
-        var folder = Path.Combine(Path.GetTempPath(), "pos-points-" + Guid.NewGuid().ToString("N"));
+        var folder = Path.Join(Path.GetTempPath(), "pos-points-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
-        var path = Path.Combine(folder, "operating-points.json");
+        var path = Path.Join(folder, "operating-points.json");
         try
         {
             // Assert: canonical form and round trip
@@ -1547,25 +1545,25 @@ public class HeldOutEvaluationTests
     public void OperatingPointsFile_Expect_MissingOrChangedDevelopmentFile_Throws()
     {
         // Arrange: a repository folder with a manifest that records two development files
-        var root = Path.Combine(Path.GetTempPath(), "pos-expect-" + Guid.NewGuid().ToString("N"));
+        var root = Path.Join(Path.GetTempPath(), "pos-expect-" + Guid.NewGuid().ToString("N"));
         try
         {
-            Directory.CreateDirectory(Path.Combine(root, "data", "open"));
-            Directory.CreateDirectory(Path.Combine(root, "data", "eval", "gold-v2"));
+            Directory.CreateDirectory(Path.Join(root, "data", "open"));
+            Directory.CreateDirectory(Path.Join(root, "data", "eval", "gold-v2"));
             var open = System.Text.Encoding.UTF8.GetBytes("open development fixture\n");
             var gold = System.Text.Encoding.UTF8.GetBytes("gold development fixture\n");
             File.WriteAllText(
-                Path.Combine(root, "data", "MANIFEST.tsv"),
+                Path.Join(root, "data", "MANIFEST.tsv"),
                 "# fixture\nopen/dev.tsv\t" + open.Length + "\t" + ModelBuilder.Sha256Hex(open) + "\neval/gold-v2/dev.tsv\t" + gold.Length + "\t" + ModelBuilder.Sha256Hex(gold) + "\n");
             var weights = new byte[] { 1, 2, 3 };
 
             // Act / Assert: both files missing, then one present, then both present but one changed, then both as recorded
             Assert.Throws<InvalidDataException>(() => OperatingPointsFile.Expect(root, ModelHash, ModelHash, weights));
-            File.WriteAllBytes(Path.Combine(root, "data", "open", "dev.tsv"), open);
+            File.WriteAllBytes(Path.Join(root, "data", "open", "dev.tsv"), open);
             Assert.Throws<InvalidDataException>(() => OperatingPointsFile.Expect(root, ModelHash, ModelHash, weights));
-            File.WriteAllBytes(Path.Combine(root, "data", "eval", "gold-v2", "dev.tsv"), System.Text.Encoding.UTF8.GetBytes("gold development fixture changed\n"));
+            File.WriteAllBytes(Path.Join(root, "data", "eval", "gold-v2", "dev.tsv"), System.Text.Encoding.UTF8.GetBytes("gold development fixture changed\n"));
             Assert.Throws<InvalidDataException>(() => OperatingPointsFile.Expect(root, ModelHash, ModelHash, weights));
-            File.WriteAllBytes(Path.Combine(root, "data", "eval", "gold-v2", "dev.tsv"), gold);
+            File.WriteAllBytes(Path.Join(root, "data", "eval", "gold-v2", "dev.tsv"), gold);
             var expectation = OperatingPointsFile.Expect(root, ModelHash, ModelHash, weights);
 
             // The derivations are wired in (they are not run here) and the hashes are the manifest's

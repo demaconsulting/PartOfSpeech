@@ -254,7 +254,7 @@ Exit codes: 0 success, 1 stale weights (train --check) or a stop condition fired
     private static int Train(CommandLine line, string root)
     {
         // Load the committed configuration and apply the experiment overrides
-        var configPath = line.Value("--config") ?? Path.Combine(root, DefaultConfig.Replace('/', Path.DirectorySeparatorChar));
+        var configPath = line.Value("--config") ?? Path.Join(root, DefaultConfig.Replace('/', Path.DirectorySeparatorChar));
         var committed = ConfigFile.Load(configPath);
         var config = committed.Clone();
         var overridden = ApplyOverrides(config, line);
@@ -331,11 +331,11 @@ Exit codes: 0 success, 1 stale weights (train --check) or a stop condition fired
         Console.WriteLine($"Trained {perceptron.Steps:N0} steps in {trainSeconds:0.0} s; image {image.Length:N0} bytes, {finalRows.Count:N0} rows, sha256 {sha}");
         if (check)
         {
-            return Verify(config, image, sha, line.Value("--weights") ?? Path.Combine(root, DefaultWeights.Replace('/', Path.DirectorySeparatorChar)));
+            return Verify(config, image, sha, line.Value("--weights") ?? Path.Join(root, DefaultWeights.Replace('/', Path.DirectorySeparatorChar)));
         }
 
         // Write the weights file, optionally record the image hash, and optionally evaluate
-        var output = line.Value("--output") ?? Path.Combine(root, DefaultWeights.Replace('/', Path.DirectorySeparatorChar));
+        var output = line.Value("--output") ?? Path.Join(root, DefaultWeights.Replace('/', Path.DirectorySeparatorChar));
         var compressed = ModelBuilder.Encode(finalRows, config, true);
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output))!);
         File.WriteAllBytes(output, compressed);
@@ -421,7 +421,7 @@ Exit codes: 0 success, 1 stale weights (train --check) or a stop condition fired
     /// <returns>The exit code.</returns>
     private static int Eval(CommandLine line, string root)
     {
-        var path = line.Value("--weights") ?? Path.Combine(root, DefaultWeights.Replace('/', Path.DirectorySeparatorChar));
+        var path = line.Value("--weights") ?? Path.Join(root, DefaultWeights.Replace('/', Path.DirectorySeparatorChar));
         var file = File.ReadAllBytes(path);
         if (line.Value("--temperature") is { } temperature)
         {
@@ -441,7 +441,7 @@ Exit codes: 0 success, 1 stale weights (train --check) or a stop condition fired
     /// <returns>The exit code.</returns>
     private static int EvalShapes(CommandLine line, string root)
     {
-        var path = line.Value("--weights") ?? Path.Combine(root, DefaultWeights.Replace('/', Path.DirectorySeparatorChar));
+        var path = line.Value("--weights") ?? Path.Join(root, DefaultWeights.Replace('/', Path.DirectorySeparatorChar));
         var file = File.ReadAllBytes(path);
         var which = line.Value("--tranche") ?? "both";
         ShapesDevCommand.EnsureSelection(which);
@@ -473,7 +473,7 @@ Exit codes: 0 success, 1 stale weights (train --check) or a stop condition fired
         var jsonPath = DataGuard.EnsureArmFile(root, RequireValue(line, "--json"));
         var label = RequireValue(line, "--label");
         var weights = File.ReadAllBytes(weightsPath);
-        var committed = ConfigFile.Load(Path.Combine(root, DefaultConfig.Replace('/', Path.DirectorySeparatorChar)));
+        var committed = ConfigFile.Load(Path.Join(root, DefaultConfig.Replace('/', Path.DirectorySeparatorChar)));
         var data = ArmEvaluationData.Load(root);
         (data.Inputs.Commit, data.Inputs.Dirty) = GitState(root);
         var echo = new ArmConfigEcho { PreviewFolds = committed.PreviewFolds, Epochs = committed.Epochs, Prune = committed.PruneThreshold };
@@ -576,7 +576,7 @@ Exit codes: 0 success, 1 stale weights (train --check) or a stop condition fired
         Console.WriteLine($"Gold v2 dev at that temperature: NLL {gold.Nll:0.0000}, ECE {gold.Ece:0.00}%");
         if (line.Flag("--update-config"))
         {
-            var configPath = line.Value("--config") ?? Path.Combine(root, DefaultConfig.Replace('/', Path.DirectorySeparatorChar));
+            var configPath = line.Value("--config") ?? Path.Join(root, DefaultConfig.Replace('/', Path.DirectorySeparatorChar));
             var config = ConfigFile.Load(configPath);
             config.Temperature = best.Temperature;
             ConfigFile.Save(configPath, config);
@@ -668,7 +668,7 @@ Exit codes: 0 success, 1 stale weights (train --check) or a stop condition fired
         // The model must be the frozen one: its image hash is recorded in the configuration
         var weights = OperatingPointsFile.ReadEmbeddedWeights();
         var modelSha = ModelBuilder.Sha256Hex(PerceptronModel.ToUncompressedImage(weights));
-        var config = ConfigFile.Load(Path.Combine(root, DefaultConfig.Replace('/', Path.DirectorySeparatorChar)));
+        var config = ConfigFile.Load(Path.Join(root, DefaultConfig.Replace('/', Path.DirectorySeparatorChar)));
         if (!string.Equals(modelSha, config.ImageSha256, StringComparison.OrdinalIgnoreCase))
         {
             throw new InvalidDataException("The embedded weights are not the frozen model of training.json; the selection is made for the frozen model only.");
@@ -686,10 +686,10 @@ Exit codes: 0 success, 1 stale weights (train --check) or a stop condition fired
             throw new InvalidDataException("The 0.45 row does not reproduce the frozen development figures; nothing was written.");
         }
 
-        var folder = Path.Combine(root, EvaluationFolder.Replace('/', Path.DirectorySeparatorChar));
+        var folder = Path.Join(root, EvaluationFolder.Replace('/', Path.DirectorySeparatorChar));
         Directory.CreateDirectory(folder);
-        File.WriteAllText(Path.Combine(folder, "operating-points.json"), OperatingPointsFile.Format(selection.ToArtifact(OperatingPointsFile.DevFiles(root))));
-        File.WriteAllText(Path.Combine(folder, "confidence-thresholds.md"), EvaluationReport.RenderDev(selection, EvaluationReport.ReadDisclosure(Path.Combine(folder, DisclosureFile))));
+        File.WriteAllText(Path.Join(folder, "operating-points.json"), OperatingPointsFile.Format(selection.ToArtifact(OperatingPointsFile.DevFiles(root))));
+        File.WriteAllText(Path.Join(folder, "confidence-thresholds.md"), EvaluationReport.RenderDev(selection, EvaluationReport.ReadDisclosure(Path.Join(folder, DisclosureFile))));
         foreach (var point in selection.Points)
         {
             Console.WriteLine(point.Row == null
@@ -722,12 +722,12 @@ Exit codes: 0 success, 1 stale weights (train --check) or a stop condition fired
         // The gate: the committed selection must be valid for the frozen model and the committed development files
         var weights = OperatingPointsFile.ReadEmbeddedWeights();
         var modelSha = ModelBuilder.Sha256Hex(PerceptronModel.ToUncompressedImage(weights));
-        var config = ConfigFile.Load(Path.Combine(root, DefaultConfig.Replace('/', Path.DirectorySeparatorChar)));
-        var folder = Path.Combine(root, EvaluationFolder.Replace('/', Path.DirectorySeparatorChar));
-        var selection = OperatingPointsFile.Load(Path.Combine(folder, "operating-points.json"), OperatingPointsFile.Expect(root, modelSha, config.ImageSha256, weights));
+        var config = ConfigFile.Load(Path.Join(root, DefaultConfig.Replace('/', Path.DirectorySeparatorChar)));
+        var folder = Path.Join(root, EvaluationFolder.Replace('/', Path.DirectorySeparatorChar));
+        var selection = OperatingPointsFile.Load(Path.Join(folder, "operating-points.json"), OperatingPointsFile.Expect(root, modelSha, config.ImageSha256, weights));
 
         // Run once, and keep the per-token records outside the repository
-        var resultsPath = Path.Combine(folder, "test-results.json");
+        var resultsPath = Path.Join(folder, "test-results.json");
         string? dump = null;
         if (!preflight)
         {
@@ -800,7 +800,7 @@ Exit codes: 0 success, 1 stale weights (train --check) or a stop condition fired
             Console.WriteLine($"Wrote the per-token records to {dump}.");
         }
 
-        File.WriteAllText(Path.Combine(folder, "test-results.md"), EvaluationReport.RenderResults(results, scores, EvaluationReport.ReadDisclosure(Path.Combine(folder, DisclosureFile))));
+        File.WriteAllText(Path.Join(folder, "test-results.md"), EvaluationReport.RenderResults(results, scores, EvaluationReport.ReadDisclosure(Path.Join(folder, DisclosureFile))));
         runLock.Complete(OperatingPointsFile.Format(results));
         Console.WriteLine($"Wrote test-results.md and test-results.json to {folder}.");
         Console.WriteLine(results.TripwiresFired.Count == 0 ? "No stop condition fired." : "Stop conditions fired:\n" + string.Join("\n", results.TripwiresFired));
@@ -816,7 +816,7 @@ Exit codes: 0 success, 1 stale weights (train --check) or a stop condition fired
     private static int GlossaryDecision(CommandLine line, string root)
     {
         // M0: the configured model; M1: the same configuration trained with simulated glossary hints
-        var configPath = line.Value("--config") ?? Path.Combine(root, DefaultConfig.Replace('/', Path.DirectorySeparatorChar));
+        var configPath = line.Value("--config") ?? Path.Join(root, DefaultConfig.Replace('/', Path.DirectorySeparatorChar));
         var config = ConfigFile.Load(configPath).Clone();
         config.Validate();
 
@@ -871,7 +871,7 @@ Exit codes: 0 success, 1 stale weights (train --check) or a stop condition fired
     private static void PrintBootstrap(string name, List<Outcome> a, List<Outcome> b, int resamples, ulong seed)
     {
         Bootstrap.Compare(a, b, resamples, seed, out var accuracy, out var harmful);
-        string Format(BootstrapResult r) => string.Format(CultureInfo.InvariantCulture, "{0:+0.000;-0.000;0.000} [{1:+0.000;-0.000;0.000}, {2:+0.000;-0.000;0.000}]{3}", r.Difference, r.Low, r.High, r.ContainsZero ? " (tied)" : string.Empty);
+        static string Format(BootstrapResult r) => string.Format(CultureInfo.InvariantCulture, "{0:+0.000;-0.000;0.000} [{1:+0.000;-0.000;0.000}, {2:+0.000;-0.000;0.000}]{3}", r.Difference, r.Low, r.High, r.ContainsZero ? " (tied)" : string.Empty);
         Console.WriteLine($"{name,-12} accuracy a-b (points): {Format(accuracy)}   harmful per 1k N/V a-b: {Format(harmful)}");
     }
 
@@ -909,7 +909,8 @@ Exit codes: 0 success, 1 stale weights (train --check) or a stop condition fired
         Console.WriteLine($"[{label}] model    : {summary.Rows:N0} rows, {summary.Weights:N0} weights, {summary.RawBytes:N0} bytes raw, temperature {model.Temperature:0.###}, scale {model.Scale}");
         if (log != null)
         {
-            var path = Path.IsPathRooted(log) ? log : Path.Combine(root, log.Replace('/', Path.DirectorySeparatorChar));
+            // The log may be absolute or relative to the repository root
+            var path = Path.GetFullPath(log.Replace('/', Path.DirectorySeparatorChar), root);
             RunLog.Append(path, summary);
             Console.WriteLine($"Appended a row to {path}.");
         }
@@ -1183,7 +1184,7 @@ Exit codes: 0 success, 1 stale weights (train --check) or a stop condition fired
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
         while (directory != null)
         {
-            if (File.Exists(Path.Combine(directory.FullName, "PartOfSpeech.slnx")))
+            if (File.Exists(Path.Join(directory.FullName, "PartOfSpeech.slnx")))
             {
                 return directory.FullName;
             }

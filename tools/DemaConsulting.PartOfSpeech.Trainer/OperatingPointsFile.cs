@@ -124,7 +124,7 @@ internal static class OperatingPointsFile
         foreach (var file in DevFiles(repositoryRoot))
         {
             // Fail closed: the development data must be there and must be the data of the manifest, otherwise nothing can be derived
-            var full = Path.Combine(repositoryRoot, "data", file.Path.Replace('/', Path.DirectorySeparatorChar));
+            var full = Path.Join(repositoryRoot, "data", file.Path.Replace('/', Path.DirectorySeparatorChar));
             if (!File.Exists(full))
             {
                 throw new InvalidDataException($"The development file 'data/{file.Path}' is missing; a held-out run needs the development data to check the selection.");

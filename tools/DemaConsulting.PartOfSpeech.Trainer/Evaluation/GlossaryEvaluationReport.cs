@@ -333,7 +333,7 @@ internal static partial class GlossaryEvaluation
             }
         }
 
-        string Ratio(int correct, int count) => count == 0 ? "-" : Pct(100.0 * correct / count);
+        static string Ratio(int correct, int count) => count == 0 ? "-" : Pct(100.0 * correct / count);
         return string.Join(
             " ",
             counts[0].ToString(CultureInfo.InvariantCulture),
@@ -433,7 +433,7 @@ internal static partial class GlossaryEvaluation
         var wrong = Tally(run, scenario.Categories, c => c == GlossaryCategory.HeadWrong, out var wrongCorrect);
         var neighbors = Tally(run, scenario.Categories, IsNeighbor, out var neighborCorrect);
         var all = run.Outcomes.Length;
-        string Ratio(int correct, int count) => count == 0 ? "-" : Pct(100.0 * correct / count);
+        static string Ratio(int correct, int count) => count == 0 ? "-" : Pct(100.0 * correct / count);
         return string.Join(
             " ",
             right.ToString(CultureInfo.InvariantCulture),

@@ -75,11 +75,11 @@ internal static class Program
             // The default input pair is lexicon.tsv with analyses.tsv; an explicit input without analyses has none
             if (input == null && analysesPath == null)
             {
-                analysesPath = Path.Combine(FindRepositoryRoot(), DefaultAnalyses.Replace('/', Path.DirectorySeparatorChar));
+                analysesPath = Path.Join(FindRepositoryRoot(), DefaultAnalyses.Replace('/', Path.DirectorySeparatorChar));
             }
 
-            input ??= Path.Combine(FindRepositoryRoot(), DefaultInput.Replace('/', Path.DirectorySeparatorChar));
-            output ??= Path.Combine(FindRepositoryRoot(), DefaultOutput.Replace('/', Path.DirectorySeparatorChar));
+            input ??= Path.Join(FindRepositoryRoot(), DefaultInput.Replace('/', Path.DirectorySeparatorChar));
+            output ??= Path.Join(FindRepositoryRoot(), DefaultOutput.Replace('/', Path.DirectorySeparatorChar));
 
             // Compile the tables (the writer validates every format rule and reports the offending line)
             var entries = LexiconWriter.FromTsv(File.ReadLines(input));
@@ -157,7 +157,7 @@ internal static class Program
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
         while (directory != null)
         {
-            if (File.Exists(Path.Combine(directory.FullName, "PartOfSpeech.slnx")))
+            if (File.Exists(Path.Join(directory.FullName, "PartOfSpeech.slnx")))
             {
                 return directory.FullName;
             }

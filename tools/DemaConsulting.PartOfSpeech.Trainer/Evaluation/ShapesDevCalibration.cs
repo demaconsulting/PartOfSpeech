@@ -279,13 +279,10 @@ internal static class ShapesDevCalibration
         {
             var answers = 0;
             var wrong = 0;
-            foreach (var outcome in outcomes)
+            foreach (var outcome in outcomes.Where(o => o.Confidence >= threshold))
             {
-                if (outcome.Confidence >= threshold)
-                {
-                    answers++;
-                    wrong += outcome.Correct ? 0 : 1;
-                }
+                answers++;
+                wrong += outcome.Correct ? 0 : 1;
             }
 
             thresholds.Add(new CalibrationThresholdRow(threshold, answers, wrong));
@@ -337,15 +334,12 @@ internal static class ShapesDevCalibration
         foreach (var threshold in ConfidenceCurve.Grid)
         {
             int answers = 0, wrong = 0, nounVerb = 0, harmful = 0;
-            foreach (var outcome in outcomes)
+            foreach (var outcome in outcomes.Where(o => o.Confidence >= threshold))
             {
-                if (outcome.Confidence >= threshold)
-                {
-                    answers++;
-                    wrong += outcome.Correct ? 0 : 1;
-                    nounVerb += outcome.NounVerb ? 1 : 0;
-                    harmful += outcome.Harmful ? 1 : 0;
-                }
+                answers++;
+                wrong += outcome.Correct ? 0 : 1;
+                nounVerb += outcome.NounVerb ? 1 : 0;
+                harmful += outcome.Harmful ? 1 : 0;
             }
 
             rows.Add(new CalibrationCurveRow(threshold, outcomes.Count, answers, wrong, nounVerb, harmful));

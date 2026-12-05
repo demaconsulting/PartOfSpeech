@@ -99,11 +99,11 @@ public class ShapesDevEvaluationTests
     /// </summary>
     private static string TempRoot(IEnumerable<string>? lines, string file = "dev.tsv")
     {
-        var root = Path.Combine(Path.GetTempPath(), "shapes-dev-" + Guid.NewGuid().ToString("N"));
-        Directory.CreateDirectory(Path.Combine(root, "data", "eval", "shapes-dev"));
+        var root = Path.Join(Path.GetTempPath(), "shapes-dev-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(Path.Join(root, "data", "eval", "shapes-dev"));
         if (lines != null)
         {
-            System.IO.File.WriteAllText(Path.Combine(root, "data", "eval", "shapes-dev", file), string.Join("\n", lines) + "\n");
+            System.IO.File.WriteAllText(Path.Join(root, "data", "eval", "shapes-dev", file), string.Join("\n", lines) + "\n");
         }
 
         return root;
@@ -321,7 +321,7 @@ public class ShapesDevEvaluationTests
             Assert.Throws<FileNotFoundException>(() => DevSets.ReadShapesDev(missing, out _));
             var items = DevSets.ReadShapesDev(valid, out var sha256);
             Assert.Single(items);
-            Assert.Equal(ModelBuilder.Sha256Hex(System.IO.File.ReadAllBytes(Path.Combine(valid, "data", "eval", "shapes-dev", "dev.tsv"))), sha256);
+            Assert.Equal(ModelBuilder.Sha256Hex(System.IO.File.ReadAllBytes(Path.Join(valid, "data", "eval", "shapes-dev", "dev.tsv"))), sha256);
         }
         finally
         {
@@ -384,7 +384,7 @@ public class ShapesDevEvaluationTests
         var standardLines = File(CompoundHead("s1"), CompoundHead("s2"));
         var hardLines = HardFile(CompoundHead("shapes-dev-hard-0001"));
         var root = TempRoot(standardLines);
-        System.IO.File.WriteAllText(Path.Combine(root, "data", "eval", "shapes-dev", "hard.tsv"), string.Join("\n", hardLines) + "\n");
+        System.IO.File.WriteAllText(Path.Join(root, "data", "eval", "shapes-dev", "hard.tsv"), string.Join("\n", hardLines) + "\n");
         try
         {
             // Act
@@ -398,7 +398,7 @@ public class ShapesDevEvaluationTests
             Assert.Equal(new[] { "shapes-dev-hard-0001" }, hard.Select(i => i.Id));
             Assert.All(hard, i => Assert.Equal(ShapesDevTranche.Hard, i.Tranche));
             Assert.NotEqual(standardSha, hardSha);
-            Assert.Equal(ModelBuilder.Sha256Hex(System.IO.File.ReadAllBytes(Path.Combine(root, "data", "eval", "shapes-dev", "hard.tsv"))), hardSha);
+            Assert.Equal(ModelBuilder.Sha256Hex(System.IO.File.ReadAllBytes(Path.Join(root, "data", "eval", "shapes-dev", "hard.tsv"))), hardSha);
             Assert.Equal(standardSha, defaultSha);
             Assert.Equal(2, unchanged.Count);
             Assert.True(DevSets.ShapesDevExists(root, ShapesDevTranche.Hard));
@@ -429,7 +429,7 @@ public class ShapesDevEvaluationTests
             // Assert: a hard file with a held-out looking header
             var wrong = File(CompoundHead());
             wrong[0] = "# corpus = fixture hard-shape set, test split";
-            System.IO.File.WriteAllText(Path.Combine(root, "data", "eval", "shapes-dev", "hard.tsv"), string.Join("\n", wrong) + "\n");
+            System.IO.File.WriteAllText(Path.Join(root, "data", "eval", "shapes-dev", "hard.tsv"), string.Join("\n", wrong) + "\n");
             Assert.Contains("development split", Assert.Throws<InvalidDataException>(() => DevSets.ReadShapesDev(root, ShapesDevTranche.Hard, out _)).Message);
         }
         finally
@@ -449,8 +449,8 @@ public class ShapesDevEvaluationTests
         var standardLines = File(CompoundHead("shapes-dev-0001"));
         var hardLines = HardFile(CompoundHead("shapes-dev-hard-0001"));
         var root = TempRoot(hardLines);
-        var hardPath = Path.Combine(root, "data", "eval", "shapes-dev", "hard.tsv");
-        var standardPath = Path.Combine(root, "data", "eval", "shapes-dev", "dev.tsv");
+        var hardPath = Path.Join(root, "data", "eval", "shapes-dev", "hard.tsv");
+        var standardPath = Path.Join(root, "data", "eval", "shapes-dev", "dev.tsv");
         try
         {
             // Act / Assert: hard header at the standard path
@@ -486,7 +486,7 @@ public class ShapesDevEvaluationTests
     {
         // Arrange: the repository root is the folder above data/ (found from the test assembly folder)
         var root = AppContext.BaseDirectory;
-        while (root != null && !System.IO.File.Exists(Path.Combine(root, "data", "eval", "shapes-dev", "hard.tsv")))
+        while (root != null && !System.IO.File.Exists(Path.Join(root, "data", "eval", "shapes-dev", "hard.tsv")))
         {
             root = Path.GetDirectoryName(root);
         }
@@ -761,7 +761,7 @@ public class ShapesDevEvaluationTests
         var resolved = DataGuard.EnsureShapesDevelopmentFile(DataFiles.RepositoryRoot, DataFiles.Repository(relativePath));
 
         // Assert
-        Assert.EndsWith(Path.Combine("data", "eval", "shapes-dev", relativePath.EndsWith("hard.tsv", StringComparison.Ordinal) ? "hard.tsv" : "dev.tsv"), resolved, StringComparison.OrdinalIgnoreCase);
+        Assert.EndsWith(Path.Join("data", "eval", "shapes-dev", relativePath.EndsWith("hard.tsv", StringComparison.Ordinal) ? "hard.tsv" : "dev.tsv"), resolved, StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>
@@ -795,25 +795,25 @@ public class ShapesDevEvaluationTests
     {
 #if NET6_0_OR_GREATER
         // Arrange: two fake repositories, one with a link as the file and one with a link as the folder
-        var temp = Path.Combine(Path.GetTempPath(), "pos-shapes-dev-" + Guid.NewGuid().ToString("N"));
-        var fileRepo = Path.Combine(temp, "file-repo");
-        var folderRepo = Path.Combine(temp, "folder-repo");
-        var realRepo = Path.Combine(temp, "real-repo");
+        var temp = Path.Join(Path.GetTempPath(), "pos-shapes-dev-" + Guid.NewGuid().ToString("N"));
+        var fileRepo = Path.Join(temp, "file-repo");
+        var folderRepo = Path.Join(temp, "folder-repo");
+        var realRepo = Path.Join(temp, "real-repo");
         var relative = allowedFile.Replace('/', Path.DirectorySeparatorChar);
         try
         {
-            var other = Path.Combine(temp, "other");
+            var other = Path.Join(temp, "other");
             Directory.CreateDirectory(other);
-            System.IO.File.WriteAllText(Path.Combine(other, "dev.tsv"), "# fixture");
+            System.IO.File.WriteAllText(Path.Join(other, "dev.tsv"), "# fixture");
             foreach (var repo in new[] { fileRepo, realRepo })
             {
-                Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(repo, relative))!);
+                Directory.CreateDirectory(Path.GetDirectoryName(Path.Join(repo, relative))!);
             }
 
-            System.IO.File.WriteAllText(Path.Combine(realRepo, relative), "# fixture");
-            Directory.CreateDirectory(Path.Combine(folderRepo, "data", "eval"));
-            var fileLinked = TryCreateFileLink(Path.Combine(fileRepo, relative), Path.Combine(other, "dev.tsv"));
-            var folderLinked = TryCreateDirectoryLink(Path.Combine(folderRepo, "data", "eval", "shapes-dev"), other);
+            System.IO.File.WriteAllText(Path.Join(realRepo, relative), "# fixture");
+            Directory.CreateDirectory(Path.Join(folderRepo, "data", "eval"));
+            var fileLinked = TryCreateFileLink(Path.Join(fileRepo, relative), Path.Join(other, "dev.tsv"));
+            var folderLinked = TryCreateDirectoryLink(Path.Join(folderRepo, "data", "eval", "shapes-dev"), other);
             if (!fileLinked && !folderLinked)
             {
                 Assert.Skip("Neither symbolic links nor junctions can be created here.");
@@ -822,20 +822,20 @@ public class ShapesDevEvaluationTests
             // Act / Assert: the written path is the allowed one, but a link lies on its way
             if (fileLinked)
             {
-                Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureShapesDevelopmentFile(fileRepo, Path.Combine(fileRepo, relative)));
+                Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureShapesDevelopmentFile(fileRepo, Path.Join(fileRepo, relative)));
             }
 
             if (folderLinked)
             {
-                Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureShapesDevelopmentFile(folderRepo, Path.Combine(folderRepo, relative)));
+                Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureShapesDevelopmentFile(folderRepo, Path.Join(folderRepo, relative)));
             }
 
-            Assert.Equal(Path.Combine(realRepo, relative), DataGuard.EnsureShapesDevelopmentFile(realRepo, Path.Combine(realRepo, relative)));
+            Assert.Equal(Path.Join(realRepo, relative), DataGuard.EnsureShapesDevelopmentFile(realRepo, Path.Join(realRepo, relative)));
         }
         finally
         {
             // Remove the links first: a recursive delete must not follow them into the targets
-            var folderLink = Path.Combine(folderRepo, "data", "eval", "shapes-dev");
+            var folderLink = Path.Join(folderRepo, "data", "eval", "shapes-dev");
             if (Directory.Exists(folderLink))
             {
                 Directory.Delete(folderLink, false);
@@ -861,13 +861,13 @@ public class ShapesDevEvaluationTests
     {
 #if NET6_0_OR_GREATER
         // Arrange
-        var temp = Path.Combine(Path.GetTempPath(), "pos-dev-links-" + Guid.NewGuid().ToString("N"));
+        var temp = Path.Join(Path.GetTempPath(), "pos-dev-links-" + Guid.NewGuid().ToString("N"));
         var links = new List<string>();
         try
         {
-            var other = Path.Combine(temp, "other");
+            var other = Path.Join(temp, "other");
             Directory.CreateDirectory(other);
-            System.IO.File.WriteAllText(Path.Combine(other, "dev.tsv"), "# fixture");
+            System.IO.File.WriteAllText(Path.Join(other, "dev.tsv"), "# fixture");
             var created = 0;
             var number = 0;
             foreach (var allowed in DataGuard.DevelopmentFiles)
@@ -876,39 +876,39 @@ public class ShapesDevEvaluationTests
                 var parent = Path.GetDirectoryName(relative)!;
 
                 // A real repository admits the file
-                var realRepo = Path.Combine(temp, "real-" + number);
-                Directory.CreateDirectory(Path.Combine(realRepo, parent));
-                System.IO.File.WriteAllText(Path.Combine(realRepo, relative), "# fixture");
-                Assert.Equal(Path.Combine(realRepo, relative), DataGuard.EnsureDevelopmentFile(realRepo, Path.Combine(realRepo, relative)));
+                var realRepo = Path.Join(temp, "real-" + number);
+                Directory.CreateDirectory(Path.Join(realRepo, parent));
+                System.IO.File.WriteAllText(Path.Join(realRepo, relative), "# fixture");
+                Assert.Equal(Path.Join(realRepo, relative), DataGuard.EnsureDevelopmentFile(realRepo, Path.Join(realRepo, relative)));
 
                 // A link as the file
-                var fileRepo = Path.Combine(temp, "file-" + number);
-                Directory.CreateDirectory(Path.Combine(fileRepo, parent));
-                if (TryCreateFileLink(Path.Combine(fileRepo, relative), Path.Combine(other, "dev.tsv")))
+                var fileRepo = Path.Join(temp, "file-" + number);
+                Directory.CreateDirectory(Path.Join(fileRepo, parent));
+                if (TryCreateFileLink(Path.Join(fileRepo, relative), Path.Join(other, "dev.tsv")))
                 {
                     created++;
-                    links.Add(Path.Combine(fileRepo, relative));
-                    Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureDevelopmentFile(fileRepo, Path.Combine(fileRepo, relative)));
+                    links.Add(Path.Join(fileRepo, relative));
+                    Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureDevelopmentFile(fileRepo, Path.Join(fileRepo, relative)));
                 }
 
                 // A link as the folder that holds the file
-                var folderRepo = Path.Combine(temp, "folder-" + number);
-                Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(folderRepo, parent))!);
-                if (TryCreateDirectoryLink(Path.Combine(folderRepo, parent), other))
+                var folderRepo = Path.Join(temp, "folder-" + number);
+                Directory.CreateDirectory(Path.GetDirectoryName(Path.Join(folderRepo, parent))!);
+                if (TryCreateDirectoryLink(Path.Join(folderRepo, parent), other))
                 {
                     created++;
-                    links.Add(Path.Combine(folderRepo, parent));
-                    Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureDevelopmentFile(folderRepo, Path.Combine(folderRepo, relative)));
+                    links.Add(Path.Join(folderRepo, parent));
+                    Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureDevelopmentFile(folderRepo, Path.Join(folderRepo, relative)));
                 }
 
                 // A link as the data folder
-                var dataRepo = Path.Combine(temp, "data-" + number);
+                var dataRepo = Path.Join(temp, "data-" + number);
                 Directory.CreateDirectory(dataRepo);
-                if (TryCreateDirectoryLink(Path.Combine(dataRepo, "data"), other))
+                if (TryCreateDirectoryLink(Path.Join(dataRepo, "data"), other))
                 {
                     created++;
-                    links.Add(Path.Combine(dataRepo, "data"));
-                    Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureDevelopmentFile(dataRepo, Path.Combine(dataRepo, relative)));
+                    links.Add(Path.Join(dataRepo, "data"));
+                    Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureDevelopmentFile(dataRepo, Path.Join(dataRepo, relative)));
                 }
 
                 number++;
@@ -1086,20 +1086,20 @@ public class ShapesDevEvaluationTests
     {
         // Arrange
         var root = DataFiles.RepositoryRoot;
-        var dataFolder = Path.Combine(root, "data");
-        var detour = Path.Combine(root, "tools", "..", "data", "x.txt");
-        var temporary = Path.Combine(Path.GetTempPath(), "shapes-tokenize-guard", "in.txt");
+        var dataFolder = Path.Join(root, "data");
+        var detour = Path.Join(root, "tools", "..", "data", "x.txt");
+        var temporary = Path.Join(Path.GetTempPath(), "shapes-tokenize-guard", "in.txt");
 
         // Act / Assert: refused inside the data folder
         Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureOutsideData(root, DataFiles.Repository(DataGuard.ShapesDevelopmentFile)));
         Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureOutsideData(root, DataFiles.Repository(DataGuard.ShapesDevelopmentHardFile)));
-        Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureOutsideData(root, Path.Combine(dataFolder, "new-output.txt")));
+        Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureOutsideData(root, Path.Join(dataFolder, "new-output.txt")));
         Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureOutsideData(root, dataFolder));
         Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureOutsideData(root, detour));
 
         // Assert: admitted outside the repository, and next to the data folder
         Assert.Equal(Path.GetFullPath(temporary), DataGuard.EnsureOutsideData(root, temporary));
-        Assert.Equal(Path.GetFullPath(Path.Combine(root, "database.txt")), DataGuard.EnsureOutsideData(root, Path.Combine(root, "database.txt")));
+        Assert.Equal(Path.GetFullPath(Path.Join(root, "database.txt")), DataGuard.EnsureOutsideData(root, Path.Join(root, "database.txt")));
     }
 
 #if NET8_0_OR_GREATER
@@ -1697,7 +1697,7 @@ public class ShapesDevEvaluationTests
     {
         // Arrange
         var root = DataFiles.RepositoryRoot;
-        var temporary = Path.Combine(Path.GetTempPath(), "arm-guard", "result.json");
+        var temporary = Path.Join(Path.GetTempPath(), "arm-guard", "result.json");
 
         // Act / Assert
         Assert.Equal(Path.GetFullPath(temporary), DataGuard.EnsureArmFile(root, temporary));
@@ -1720,9 +1720,8 @@ public class ShapesDevEvaluationTests
         Assert.Equal(5, heldOut.Count);
 
         // Act / Assert: no guard of a development or arm input admits one
-        foreach (var relative in heldOut)
+        foreach (var path in heldOut.Select(DataFiles.Repository))
         {
-            var path = DataFiles.Repository(relative);
             Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureDevelopmentFile(root, path));
             Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureShapesDevelopmentFile(root, path));
             Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureArmFile(root, path));
@@ -1762,8 +1761,8 @@ public class ShapesDevEvaluationTests
     public void DevSets_ReadUdDev_MissingOrChangedTable_RefusedAndPinnedTableRead()
     {
         // Arrange: a fake repository root with an empty cache folder
-        var root = Path.Combine(Path.GetTempPath(), "ud-dev-" + Guid.NewGuid().ToString("N"));
-        var cache = Path.Combine(root, "tools", "data", "cache", "ud-ewt");
+        var root = Path.Join(Path.GetTempPath(), "ud-dev-" + Guid.NewGuid().ToString("N"));
+        var cache = Path.Join(root, "tools", "data", "cache", "ud-ewt");
         Directory.CreateDirectory(cache);
         try
         {
@@ -1772,11 +1771,11 @@ public class ShapesDevEvaluationTests
             Assert.Contains("fetch_ud_ewt.py", missing.Message, StringComparison.Ordinal);
 
             // Act / Assert: a cache that holds the test table only is still a missing development table
-            System.IO.File.WriteAllText(Path.Combine(cache, DataGuard.UdMappedFile), "# cache file, never commit: test, convention-mapped\n");
+            System.IO.File.WriteAllText(Path.Join(cache, DataGuard.UdMappedFile), "# cache file, never commit: test, convention-mapped\n");
             Assert.Throws<InvalidDataException>(() => DevSets.ReadUdDev(root, out _));
 
             // Act / Assert: another table in the place of the development table
-            System.IO.File.WriteAllText(Path.Combine(cache, DataGuard.UdDevMappedFile), "# cache file, never commit: dev, convention-mapped\n");
+            System.IO.File.WriteAllText(Path.Join(cache, DataGuard.UdDevMappedFile), "# cache file, never commit: dev, convention-mapped\n");
             var changed = Assert.Throws<InvalidDataException>(() => DevSets.ReadUdDev(root, out _));
             Assert.Contains("pinned SHA-256", changed.Message, StringComparison.Ordinal);
         }
@@ -1873,7 +1872,7 @@ public class ShapesDevEvaluationTests
     ///     Writes a file into the shapes development folder of a temporary repository root.
     /// </summary>
     private static void WriteShapes(string root, string file, IEnumerable<string> lines) =>
-        System.IO.File.WriteAllText(Path.Combine(root, "data", "eval", "shapes-dev", file), string.Join("\n", lines) + "\n");
+        System.IO.File.WriteAllText(Path.Join(root, "data", "eval", "shapes-dev", file), string.Join("\n", lines) + "\n");
 
     /// <summary>
     ///     Creates an item of a single-shape tranche with a one-word sentence.
@@ -1991,7 +1990,7 @@ public class ShapesDevEvaluationTests
             Assert.All(compound, i => Assert.Equal(ShapesDevTranche.CompoundHead, i.Tranche));
             Assert.All(headings, i => Assert.Equal(ShapesDevTranche.Headings, i.Tranche));
             Assert.All(named, i => Assert.Equal(ShapesDevTranche.NamedState, i.Tranche));
-            Assert.Equal(ModelBuilder.Sha256Hex(System.IO.File.ReadAllBytes(Path.Combine(root, "data", "eval", "shapes-dev", "headings.tsv"))), headingsSha);
+            Assert.Equal(ModelBuilder.Sha256Hex(System.IO.File.ReadAllBytes(Path.Join(root, "data", "eval", "shapes-dev", "headings.tsv"))), headingsSha);
             Assert.Equal(3, new[] { compoundSha, headingsSha, namedSha }.Distinct().Count());
             Assert.Equal("data/eval/shapes-dev/named-state.tsv", DevSets.ShapesDevFileOf(ShapesDevTranche.NamedState));
             Assert.Single(DevSets.ReadShapesDev(root, ShapesDevTranche.Standard, out _));
@@ -1999,7 +1998,7 @@ public class ShapesDevEvaluationTests
             Assert.True(DevSets.ShapesDevExists(root, ShapesDevTranche.Headings));
 
             // Assert: removing a file makes it absent and its read an error
-            System.IO.File.Delete(Path.Combine(root, "data", "eval", "shapes-dev", "headings.tsv"));
+            System.IO.File.Delete(Path.Join(root, "data", "eval", "shapes-dev", "headings.tsv"));
             Assert.False(DevSets.ShapesDevExists(root, ShapesDevTranche.Headings));
             Assert.Throws<FileNotFoundException>(() => DevSets.ReadShapesDev(root, ShapesDevTranche.Headings, out _));
         }
@@ -2090,7 +2089,7 @@ public class ShapesDevEvaluationTests
         var resolved = DataGuard.EnsureShapesDevelopmentFile(DataFiles.RepositoryRoot, DataFiles.Repository(relativePath));
 
         // Assert
-        Assert.EndsWith(Path.Combine("data", "eval", "shapes-dev", Path.GetFileName(relativePath)), resolved, StringComparison.OrdinalIgnoreCase);
+        Assert.EndsWith(Path.Join("data", "eval", "shapes-dev", Path.GetFileName(relativePath)), resolved, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain(relativePath, DataGuard.DevelopmentFiles);
         Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureDevelopmentFile(DataFiles.RepositoryRoot, DataFiles.Repository(relativePath)));
         Assert.Throws<InvalidOperationException>(() => DataGuard.EnsureTrainable(DataFiles.RepositoryRoot, DataFiles.Repository(relativePath)));
@@ -2428,8 +2427,8 @@ public class ShapesDevEvaluationTests
             Assert.Equal(expected, lines);
 
             // Assert: with no file at all every tranche is noted
-            Directory.Delete(Path.Combine(root, "data", "eval", "shapes-dev"), true);
-            Directory.CreateDirectory(Path.Combine(root, "data", "eval", "shapes-dev"));
+            Directory.Delete(Path.Join(root, "data", "eval", "shapes-dev"), true);
+            Directory.CreateDirectory(Path.Join(root, "data", "eval", "shapes-dev"));
             var none = ShapesDevCommand.Run(root, tagger, "m", "w", "new");
             Assert.Equal(5, none.Count);
             Assert.Equal(new[] { ShapesDevTranche.CompoundHead, ShapesDevTranche.Headings, ShapesDevTranche.NamedState }.Select(ShapesDevReport.RenderTrancheMissing), none.Where(l => l.Length > 0));
@@ -2600,7 +2599,7 @@ public class ShapesDevEvaluationTests
             Assert.Contains("sentence id", Assert.Throws<InvalidDataException>(() => DevSets.ReadShapesDev(root, ShapesDevTranche.Headings2, out _)).Message);
 
             // Assert: removing a file makes it absent and its read an error
-            System.IO.File.Delete(Path.Combine(root, "data", "eval", "shapes-dev", "headings-2.tsv"));
+            System.IO.File.Delete(Path.Join(root, "data", "eval", "shapes-dev", "headings-2.tsv"));
             Assert.False(DevSets.ShapesDevExists(root, ShapesDevTranche.Headings2));
             Assert.Throws<FileNotFoundException>(() => DevSets.ReadShapesDev(root, ShapesDevTranche.Headings2, out _));
         }
@@ -2929,7 +2928,7 @@ public class ShapesDevEvaluationTests
             Assert.Contains("sentence id", Assert.Throws<InvalidDataException>(() => DevSets.ReadShapesDev(root, ShapesDevTranche.Standard, out _)).Message, StringComparison.Ordinal);
 
             // Assert: removing a file makes it absent and its read an error that names the file
-            System.IO.File.Delete(Path.Combine(root, "data", "eval", "shapes-dev", "clause-verbs.tsv"));
+            System.IO.File.Delete(Path.Join(root, "data", "eval", "shapes-dev", "clause-verbs.tsv"));
             Assert.False(DevSets.ShapesDevExists(root, ShapesDevTranche.ClauseVerbs));
             Assert.Contains("clause-verbs.tsv", Assert.Throws<FileNotFoundException>(() => DevSets.ReadShapesDev(root, ShapesDevTranche.ClauseVerbs, out _)).Message, StringComparison.Ordinal);
         }
@@ -3198,8 +3197,8 @@ public class ShapesDevEvaluationTests
             Assert.Equal(new[] { "compound-head", "headings", "named-state", "compound-head-2", "headings-2", "step-lines" }, order);
 
             // Assert: with no file at all every tranche of a group is noted and there is no counts table
-            Directory.Delete(Path.Combine(root, "data", "eval", "shapes-dev"), true);
-            Directory.CreateDirectory(Path.Combine(root, "data", "eval", "shapes-dev"));
+            Directory.Delete(Path.Join(root, "data", "eval", "shapes-dev"), true);
+            Directory.CreateDirectory(Path.Join(root, "data", "eval", "shapes-dev"));
             var none = ShapesDevCommand.Run(root, tagger, "m", "w", "technical");
             Assert.Equal(7, none.Count);
             Assert.Equal(ShapesDevCommand.TechnicalTranches.Select(ShapesDevReport.RenderTrancheMissing), none.Where(l => l.Length > 0));
