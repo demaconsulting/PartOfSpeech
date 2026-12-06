@@ -9,25 +9,31 @@
 [![Security][badge-security]][link-security]
 [![NuGet][badge-nuget]][link-nuget]
 
+<!-- IMPORTANT: All links in this file must be absolute URLs.
+     This file is distributed in packages and relative links will not resolve. -->
+
 .NET library for part-of-speech tagging of English text, with calibrated confidences.
 
 ![Architecture: an application calls the Tagger, which uses tokenization, the model and Upos][architecture]
 
 ## Features
 
-- 🔤 **Tokenizer** - English text to sentences and tokens with offsets
-- 🏷️ **Tagger** - 17 Universal POS tags from an averaged perceptron
-- 📊 **Confidences** - calibrated probabilities and ranked alternatives for every tag
-- 🚦 **Rule checker signals** - margin and known-word flag per token
-- 🔎 **Word lookup** - possible tags, base words and forms
-- 🔒 **Constraints** - restrict or steer the tag of single tokens
-- 📚 **Glossaries** - tag domain terms correctly, in hard or soft mode
-- 🧩 **Pre-tokenized input** - tag tokens that you already have
-- 📦 **No dependencies** - lexicon and weights are embedded, nothing to download
-- ⚡ **Fast** - hundreds of thousands of tokens per second, thread-safe
-- 🎯 **Wide support** - .NET Standard 2.0 and .NET 8 to 11
-- 📄 **API reference** - generated Markdown reference packed with the library
-- ✅ [**Continuous Compliance**][link-continuous-compliance] - evidence generated on every CI run
+PartOfSpeech provides:
+
+- 🔤 **Tokenizer**: Splits English text into sentences and tokens with exact character offsets
+- 🏷️ **Universal POS Tags**: Tags every token with one of the 17 Universal POS tags
+- 📊 **Calibrated Confidences**: A probability and ranked alternatives for every tag
+- 🎯 **Measured Accuracy**: 96.7% on the held-out open test split, with recommended thresholds
+- 🚦 **Rule Checker Signals**: Margin to the runner-up and a known-word flag on every token
+- 🔎 **Word Lookup**: Possible tags, base words and forms of a single word, from the lexicon
+- 🔒 **Token Constraints**: Restrict, prefer or penalize the tags of single tokens
+- 📚 **Domain Glossaries**: Steer the tags of domain terms and their inflected forms, in hard or soft mode
+- 🧩 **Pre-Tokenized Input**: Tags tokens that you already have
+- 📦 **Model Included**: Lexicon and trained weights are embedded; no download, no package dependencies
+- ⚡ **Fast and Thread-Safe**: Hundreds of thousands of tokens per second; one tagger serves every thread
+- 🖥️ **Cross-Platform**: Runs on Windows, Linux, and macOS
+- 📖 **API Reference Included**: Markdown API reference ships in the package's `api/` folder
+- 🛡️ **Continuous Compliance**: CI generates evidence using [Continuous Compliance][link-continuous-compliance]
 
 ## Installation
 
@@ -37,11 +43,14 @@ Install the library using the .NET CLI:
 dotnet add package DemaConsulting.PartOfSpeech
 ```
 
-## Usage
+Targets .NET Standard 2.0 and .NET 8 or later; tested on .NET Framework 4.8.1 and .NET 8 or later.
+
+## Getting Started
 
 ```csharp
 using DemaConsulting.PartOfSpeech;
 
+// Tag text with the shared, thread-safe tagger and its embedded model
 foreach (TaggedSentence sentence in Tagger.Default.Tag("The cat sat on the mat. It didn't move."))
 {
     foreach (TaggedToken token in sentence.Tokens)
@@ -49,32 +58,20 @@ foreach (TaggedSentence sentence in Tagger.Default.Tag("The cat sat on the mat. 
         Console.WriteLine($"{token.Text} {token.Tag.ToTagString()} {token.Confidence:0.00}");
     }
 }
-```
 
-`Tagger.Default` is a shared, thread-safe tagger that uses the model and the lexicon that are embedded in the package,
-so it needs no file and no download. The first read inflates and validates the embedded files once. To use other
-weights, create a tagger with `Tagger.Load(stream)`. The [user guide][link-user-guide] explains confidences and
-alternatives, constraints, glossaries and the tokenization conventions.
-
-To tag domain terms correctly, give the tagger a glossary. The general model reads `bleed` in `bleed valve` as a verb;
-the glossary says that the term is a noun, also in the plural and at the start of a sentence:
-
-```csharp
+// A glossary tags domain terms correctly, also in the plural and at the start of a sentence
 Glossary glossary = new GlossaryBuilder
 {
     { "bleed valve", Upos.Noun, "A valve that releases trapped air." },
     { "torque wrench", Upos.Noun },
 }.Build();
 
-TaggedSentence sentence = Tagger.Default.Tag("Bleed valves need a torque wrench.", glossary)[0];
-foreach (GlossaryMatch match in sentence.GlossaryMatches)
+TaggedSentence tagged = Tagger.Default.Tag("Bleed valves need a torque wrench.", glossary)[0];
+foreach (GlossaryMatch match in tagged.GlossaryMatches)
 {
-    Console.WriteLine($"{match.Text} -> {sentence.Tokens[match.HeadToken].Tag}");   // Bleed valves -> Noun
+    Console.WriteLine($"{match.Text} -> {tagged.Tokens[match.HeadToken].Tag}");   // Bleed valves -> Noun
 }
 ```
-
-The default is hard mode: the entries are trusted completely, so a wrong entry forces a wrong tag. Use hard mode for
-curated lists and soft mode for lists that may contain errors.
 
 ## Accuracy
 
@@ -96,69 +93,46 @@ A harmful error is a noun tagged as a verb or a verb tagged as a noun. The rate 
 | `challenge-set` | 92.28 | 0.0 |
 | `ud-test-mapped` | 93.17 | 17.9 |
 
-Recommended confidence thresholds, with the share of the noun-verb decisions that they answer (coverage) and the
-harmful errors per 1,000 answered decisions on the open test split:
+A consumer that needs a low harmful rate must use a confidence threshold. The recommended thresholds, with the share of
+the noun-verb decisions that they answer (coverage) and the harmful errors per 1,000 answered decisions on the open test
+split:
 
 | Threshold | Value | Coverage (%) | Harmful per 1,000 answered |
 | --- | ---: | ---: | ---: |
 | `strict` | 0.90 | 89.7 | 4.6 |
 | `balanced` | 0.75 | 94.9 | 9.1 |
 
-Rule checkers should use `strict` together with `Margin`, `IsKnownWord` and a domain `Glossary` or `TokenConstraint`:
+Rule checkers should use `strict` together with `Margin`, `IsKnownWord` and a domain `Glossary` or `TokenConstraint`, as
+the [user guide][link-guide-rule-checker] explains. The [evaluation report][link-evaluation] has the details.
 
-- Treat tokens whose confidence is below the threshold as unknown.
-- Also treat as unknown the tokens of words that the lexicon does not know (`IsKnownWord`) when their tag is a noun,
-  a verb or a proper noun.
-- Remove a confident error on a term that the dictionary knows with the glossary, not with a higher threshold.
+## API Reference
 
-The [evaluation report][link-evaluation] has the details.
+The NuGet package includes a Markdown API reference, generated by [ApiMark][link-apimark] from the XML
+documentation comments. It is in the `api/` folder at the root of the package: start at `api/api.md` (the
+index), open a namespace page for an overview and a usage example, then follow the links to the type and
+member pages you need. After a restore, the files are in the NuGet global-packages folder, for example
+`~/.nuget/packages/<package-id>/<version>/api/api.md` (the package id in lowercase; run
+`dotnet nuget locals global-packages --list` to find the folder), so an IDE or a coding agent can read them
+without network access. For example, the `DemaConsulting.PartOfSpeech` namespace page carries the confidence
+thresholds and the rule checker guidance.
+
+## Learn More
+
+The [User Guide][link-user-guide] covers everything else:
+
+- [Reading confidences and choosing a threshold][link-guide-confidences]
+- [Constraints][link-guide-constraints] and [glossaries of domain terms][link-guide-glossary]
+- [Using the tagger in a rule checker][link-guide-rule-checker]
+- [Looking up a word][link-guide-lookup] and [loading your own weights][link-guide-weights]
+- [Tokenization conventions][link-guide-tokenization]
+- [Data, licenses and credits][link-guide-data], including the [data folder][link-data]
 
 ## Documentation
 
-The [user guide][link-user-guide] is in the repository. The [GitHub releases][link-releases] attach the generated
-documents as PDFs, including build notes, the user guide, the code quality report, requirements with justifications and
-the requirements trace matrix. The [Technical Overview][link-technical-overview] explains how the tagger works:
-tokenization, hashed features, the averaged perceptron, decoding, confidence calibration and the evaluation method.
-
-## Data
-
-The repository holds the open training data, the evaluation data and a part-of-speech lexicon for the 17 Universal POS
-tags in the [data folder][link-data], each source with its origin, license and recipe, verified against checksums. At
-run time the library uses only the lexicon and the trained weights, both embedded in the assembly. The trainer in
-`tools/DemaConsulting.PartOfSpeech.Trainer` reproduces the weights from the committed data. The corpora and the
-evaluation sets are not shipped.
-
-## Credits and Licenses
-
-PartOfSpeech is MIT licensed. The package also embeds a lexicon and trained weights that are derived from third-party
-data, so its license is the file [PACKAGE-LICENSE.md][link-package-license]. It starts with the SPDX expression
-`MIT AND CC-BY-4.0 AND CC-BY-3.0-US`; nuget.org accepts only expressions of OSI or FSF approved licenses, and CC BY 3.0
-US is neither. The attribution notices are in [THIRD-PARTY-NOTICES.md][link-notices]. Both files are packed in the
-NuGet package.
-
-Third-party sources:
-
-- **MASC**: the Manually Annotated Sub-Corpus of the Open American National Corpus
-  ([CC BY 3.0 US][link-cc-by-3]), converted to Universal POS tags; the lexicon and the trained weights were derived in
-  part from the converted data.
-- **Open English WordNet** ([CC BY 4.0][link-cc-by-4]), which carries the Princeton WordNet notice: its word forms were
-  reduced to the lexicon and to the base word, tag and features of each form that the lexicon carries.
-- **The open part-of-speech corpus** of the [WordSense][link-wordsense] project (a related project with taggers of its
-  own): annotations and selection are CC0 1.0, and the sentences are public domain in the United States or come from
-  the Tatoeba CC0 export. The silver data (Tatoeba and Project Gutenberg text), the imperative, compound, headings and
-  technical-text training sources (text of US federal government documents; 17 U.S.C. 105) and the evaluation sets
-  follow the same terms.
-- **UD English-EWT** (CC BY-SA 4.0) is used for **evaluation only**: it is not distributed, nothing is trained on it,
-  and the repository ignores its files.
-
-No CC BY-SA or NonCommercial data is committed to this repository or included in the package.
-
-**AI-generated annotations:** language models wrote the tags of the open corpus, of the silver data and of the
-imperative, compound, headings and technical-text sources, and no human has reviewed them.
-
-**Rights in the annotations:** in the owner's position, GitHub claims no ownership of model outputs, so the repository
-owner holds the rights in them and dedicates them to the public domain under CC0 1.0. That is the owner's position, not
-legal advice or a warranty.
+The [GitHub releases][link-releases] attach the generated documents as PDFs, including build notes, the user guide, the
+code quality report, requirements with justifications and the requirements trace matrix. The
+[Technical Overview][link-technical-overview] explains how the tagger works: tokenization, hashed features, the averaged
+perceptron, decoding, confidence calibration and the evaluation method.
 
 ## Contributing
 
@@ -168,9 +142,14 @@ process.
 ## License
 
 Copyright (c) DEMA Consulting. The code is licensed under the MIT License. See [LICENSE][link-license] for details; the
-license of the NuGet package, which also covers the embedded data, is [PACKAGE-LICENSE.md][link-package-license].
+license of the NuGet package, which also covers the embedded lexicon and weights derived from third-party data, is
+[PACKAGE-LICENSE.md][link-package-license], and the attribution notices are in [THIRD-PARTY-NOTICES.md][link-notices].
 
 By contributing to this project, you agree that your contributions will be licensed under the MIT License.
+
+<!-- Image References -->
+[hero]: https://raw.githubusercontent.com/demaconsulting/PartOfSpeech/main/docs/images/hero.png
+[architecture]: https://raw.githubusercontent.com/demaconsulting/PartOfSpeech/main/docs/images/architecture.png
 
 <!-- Badge References -->
 [badge-forks]: https://img.shields.io/github/forks/demaconsulting/PartOfSpeech?style=plastic
@@ -192,16 +171,20 @@ By contributing to this project, you agree that your contributions will be licen
 [link-security]: https://sonarcloud.io/dashboard?id=demaconsulting_PartOfSpeech
 [link-nuget]: https://www.nuget.org/packages/DemaConsulting.PartOfSpeech
 [link-continuous-compliance]: https://github.com/demaconsulting/ContinuousCompliance
+[link-apimark]: https://github.com/demaconsulting/ApiMark
 [link-contributing]: https://github.com/demaconsulting/PartOfSpeech/blob/main/CONTRIBUTING.md
 [link-data]: https://github.com/demaconsulting/PartOfSpeech/blob/main/data/README.md
 [link-user-guide]: https://github.com/demaconsulting/PartOfSpeech/blob/main/docs/user_guide/introduction.md
+[link-guide-confidences]: https://github.com/demaconsulting/PartOfSpeech/blob/main/docs/user_guide/introduction.md#reading-confidences-and-alternatives
+[link-guide-constraints]: https://github.com/demaconsulting/PartOfSpeech/blob/main/docs/user_guide/introduction.md#constraints
+[link-guide-glossary]: https://github.com/demaconsulting/PartOfSpeech/blob/main/docs/user_guide/introduction.md#glossary
+[link-guide-rule-checker]: https://github.com/demaconsulting/PartOfSpeech/blob/main/docs/user_guide/introduction.md#using-the-tagger-in-a-rule-checker
+[link-guide-lookup]: https://github.com/demaconsulting/PartOfSpeech/blob/main/docs/user_guide/introduction.md#looking-up-a-word
+[link-guide-weights]: https://github.com/demaconsulting/PartOfSpeech/blob/main/docs/user_guide/introduction.md#loading-a-weights-file
+[link-guide-tokenization]: https://github.com/demaconsulting/PartOfSpeech/blob/main/docs/user_guide/introduction.md#tokenization-conventions
+[link-guide-data]: https://github.com/demaconsulting/PartOfSpeech/blob/main/docs/user_guide/introduction.md#data-and-licenses
 [link-technical-overview]: https://github.com/demaconsulting/PartOfSpeech/blob/main/docs/technical_overview/introduction.md
 [link-evaluation]: https://github.com/demaconsulting/PartOfSpeech/blob/main/docs/evaluation/README.md
 [link-notices]: https://github.com/demaconsulting/PartOfSpeech/blob/main/THIRD-PARTY-NOTICES.md
 [link-package-license]: https://github.com/demaconsulting/PartOfSpeech/blob/main/PACKAGE-LICENSE.md
-[link-wordsense]: https://github.com/demaconsulting/WordSense
 [link-releases]: https://github.com/demaconsulting/PartOfSpeech/releases
-[link-cc-by-3]: https://creativecommons.org/licenses/by/3.0/us/
-[link-cc-by-4]: https://creativecommons.org/licenses/by/4.0/
-[architecture]: https://raw.githubusercontent.com/demaconsulting/PartOfSpeech/main/docs/images/architecture.png
-[hero]: https://raw.githubusercontent.com/demaconsulting/PartOfSpeech/main/docs/images/hero.png

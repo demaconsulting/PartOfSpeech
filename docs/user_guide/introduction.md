@@ -917,12 +917,14 @@ the root of the NuGet package. It starts with the SPDX expression `MIT AND CC-BY
 license covers which part, and is used instead of a license expression because nuget.org accepts only expressions of
 licenses that the Open Source Initiative or the Free Software Foundation approve, which CC BY 3.0 US is not. The
 repository also holds open data for the 17 Universal POS tags: training corpora, a part-of-speech lexicon and evaluation
-sets, described in the [data folder](https://github.com/demaconsulting/PartOfSpeech/blob/main/data/README.md). The parts
-of the data that the library uses at run time are the lexicon, which is compiled into a binary file that is embedded in
-the assembly, restricts the tags of known words and carries the base word, tag and features of the forms of its
-spellings, and the weights, which the trainer tool of the repository learned from the open corpus, MASC, the silver
-corpus, the imperative source, the compound sources and the technical-text sources and which are embedded as a binary
-file too. The attribution and license notices of the third-party data are in
+sets, described in the [data folder](https://github.com/demaconsulting/PartOfSpeech/blob/main/data/README.md), each
+source with its origin, license and recipe, verified against checksums. The parts of the data that the library uses at
+run time are the lexicon, which is compiled into a binary file that is embedded in the assembly, restricts the tags of
+known words and carries the base word, tag and features of the forms of its spellings, and the weights, which the
+trainer tool of the repository learned from the open corpus, MASC, the silver corpus, the imperative source, the
+compound sources and the technical-text sources and which are embedded as a binary file too. The trainer in
+`tools/DemaConsulting.PartOfSpeech.Trainer` reproduces the weights from the committed data. The corpora and the
+evaluation sets are not shipped in the package. The attribution and license notices of the third-party data are in
 [THIRD-PARTY-NOTICES.md](https://github.com/demaconsulting/PartOfSpeech/blob/main/THIRD-PARTY-NOTICES.md), which is also
 packed at the root of the NuGet package.
 
@@ -936,11 +938,18 @@ packed at the root of the NuGet package.
   Princeton WordNet notice. Its word forms were reduced to a lexicon of spellings and the Universal POS tags they may
   carry, and to the base word, tag and features of each form (the analyses); the lexicon is embedded in the package in a
   compiled form.
-- **The open part-of-speech corpus** of the WordSense project (<https://github.com/demaconsulting/WordSense>): the
-  annotations and the selection are CC0 1.0, and the sentences are public domain in the United States or come from the
-  Tatoeba CC0 export. The silver data (Tatoeba and Project Gutenberg text), the imperative, compound, headings and
-  technical-text training sources (text of US federal government documents; 17 U.S.C. 105) and the evaluation sets
-  follow the same terms.
+- **The open part-of-speech corpus** of the WordSense project (<https://github.com/demaconsulting/WordSense>), a related
+  project with taggers of its own: the annotations and the selection are CC0 1.0, and the sentences are public domain in
+  the United States or come from the Tatoeba CC0 export. The silver data (Tatoeba and Project Gutenberg text), the
+  imperative, compound, headings and technical-text training sources (text of US federal government documents;
+  17 U.S.C. 105) and the evaluation sets follow the same terms.
+
+**AI-generated annotations:** language models wrote the tags of the open corpus, of the silver data and of the
+imperative, compound, headings and technical-text sources, and no human has reviewed them.
+
+**Rights in the annotations:** in the owner's position, GitHub claims no ownership of model outputs, so the repository
+owner holds the rights in them and dedicates them to the public domain under CC0 1.0. That is the owner's position, not
+legal advice or a warranty.
 
 ## Evaluation-Only Data
 
