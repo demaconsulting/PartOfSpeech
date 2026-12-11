@@ -3234,6 +3234,14 @@ whose code point Unicode 15.1 does not assign (parity targets the Unicode versio
 corpora has such a code point). The corpus measurement below was repeated with the override: the keys of all 48,790 sentences
 are unchanged and still equal the Python keys.
 
+Follow-up (Python 3.14): CI pins Python 3.14 (Unicode 16.0), so the fixture, which Python 3.13 had written, failed the two
+sigma cases around U+1171E in `test_common.py` (Unicode 16.0 files it under the spacing marks). The fixture was regenerated
+with Python 3.14, the category override of U+1171E now names the spacing mark (an older runtime, such as .NET 8 and 9, has it
+under the nonspacing marks), and the key lists the lower-case mapping of the 27 letters that Unicode 16.0 added (Garay, and
+single letters of the Cyrillic and Latin scripts), which no runtime maps. A new check of every code point (the same four
+contexts) against Python 3.14 finds no difference on .NET 10 and 11 except U+FFFE, which `string.Normalize` rejects; the
+cases of the new letters need Unicode 16.0, so the trainer tests skip them on runtimes with older data.
+
 Effect on the training corpus (the 48,790 distinct sentences of the sources of `training.json`; the same measurement as in
 amendment 1):
 

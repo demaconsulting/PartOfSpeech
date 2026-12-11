@@ -135,7 +135,8 @@ held-out file or writes into a data folder.
   `Jackknife_SentenceKey_SharedParityCases_AgreeWithPython` (the sentence key reproduces, for every case of
   `tools/data/tests/sentence-key-cases.tsv`, the key that the Python normalizer of the leakage check wrote:
   supplementary-plane letters and numbers, combining marks, the sigma rules and other case folding; the Python tests
-  read the same file; the cases of scripts newer than Unicode 8 are left out on .NET Framework only),
+  read the same file; the cases of scripts newer than the Unicode data of the runtime are left out: Unicode 8 on .NET
+  Framework, Unicode 15 before .NET 10),
   `Jackknife_Compute_DuplicatesAcrossDocuments_FoldModelNeverSeesAHeldOutSentenceKey` (a toy corpus with duplicates
   under other document ids: the document ids alone would have split a duplicate from its original, no key of a held-out
   fold occurs in the training set of its fold model, and the tags equal a replay of that model),

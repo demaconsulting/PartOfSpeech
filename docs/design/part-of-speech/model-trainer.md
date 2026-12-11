@@ -631,22 +631,22 @@ the hashes in the run log, resumable: a run is complete when its JSON exists).
   documents (`source_id`, or the sentence id when there is none). Two documents are in one group when they share a
   sentence key, the lower-case letters and numbers of the text (the Unicode categories L and N) that the leakage check
   of the data compares. The trainer computes it exactly as the Python normalizer of that check does, by code point, and
-  a fixture of shared cases pins this. The parity targets the Unicode version of the Python normalizer (Unicode 15.1,
-  from the Python release named in the doc comments of
-  `tools/DemaConsulting.PartOfSpeech.Trainer/Training/Jackknife.cs`) for the code points that it assigns; the mechanism
-  for a code point whose general category differs between the Python tables and the runtime's (today only U+1171E) is
-  an explicit category override, derived from an
-  exhaustive comparison of every code point. Two documents share a group directly or through other documents (union-find
-  over the documents; a sentence without a letter or number joins nothing). The fold of a group is the FNV-1a hash of
-  its smallest document id (ordinal order) modulo the number of folds. A document is never split, an exact duplicate
-  sentence under two document ids never lands in two folds (no held-out sentence key occurs in the training set of its
-  fold model), and the same sentences share a fold in every run and for every seed; a document that shares no key with
-  another one has the fold of its own id. For each fold a model is trained on the other folds without the right preview
-  group (the other groups, the settings and the seed of the run) and tags its fold with `QuantizedPredictor`, the
-  quantized weights and the lexicon restriction, which is the first pass of the decoder. The first pass at run time uses
-  the final model and the training tags come from the fold models; that mismatch is accepted. The tags are not cached:
-  the fold models depend on the other groups of the arm and on the seed, so no two runs of the experiment share them,
-  and a run that fails is repeated from the start.
+  a fixture of shared cases pins this. The parity targets the Unicode version of the Python normalizer that CI pins
+  (Unicode 16.0, Python 3.14, named in the doc comments of
+  `tools/DemaConsulting.PartOfSpeech.Trainer/Training/Jackknife.cs`) for the code points that it assigns; the mechanisms
+  for a code point on which the runtime's tables differ from Python's are an explicit lower-case list (the letters that
+  Unicode 16.0 added, which the runtimes lack) and an explicit category override (today only U+1171E), both derived from
+  an exhaustive comparison of every code point. Two documents share a group directly or through other documents
+  (union-find over the documents; a sentence without a letter or number joins nothing). The fold of a group is the
+  FNV-1a hash of its smallest document id (ordinal order) modulo the number of folds. A document is never split, an
+  exact duplicate sentence under two document ids never lands in two folds (no held-out sentence key occurs in the
+  training set of its fold model), and the same sentences share a fold in every run and for every seed; a document that
+  shares no key with another one has the fold of its own id. For each fold a model is trained on the other folds without
+  the right preview group (the other groups, the settings and the seed of the run) and tags its fold with
+  `QuantizedPredictor`, the quantized weights and the lexicon restriction, which is the first pass of the decoder. The
+  first pass at run time uses the final model and the training tags come from the fold models; that mismatch is
+  accepted. The tags are not cached: the fold models depend on the other groups of the arm and on the seed, so no two
+  runs of the experiment share them, and a run that fails is repeated from the start.
 - **`eval-arm`** (`ArmEvaluation`, `ArmEvaluationData`): scores one weights file through the real decoder (all 16
   alternatives, `Metrics.Judge`) on the standard and the hard tranche of the shapes development set (per shape and
   pooled; `items` lists `d`, `c` and `h` for every target item, which sum to the pooled decisions, correct and harmful

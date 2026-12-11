@@ -2516,16 +2516,21 @@ public class ModelTrainerTests
     public void Jackknife_SentenceKey_SharedParityCases_AgreeWithPython()
     {
         // Arrange: the shared cases (id, input and key as hexadecimal code points, the newer Unicode version that the case needs, description);
-        // the case tables of .NET Framework 4.8 are those of Unicode 8, so on it the cases of newer scripts are left out
+        // the case tables of the runtime are those of its Unicode version, so the cases of newer scripts are left out where it is older
+        // (the Python that CI pins, 3.14, has Unicode 16.0, as .NET 10 and later)
         var path = Path.Join(DataFiles.RepositoryRoot, "tools", "data", "tests", "sentence-key-cases.tsv");
         var cases = File.ReadLines(path).Where(line => line.Length > 0 && !line.StartsWith("# ", StringComparison.Ordinal)).Select(line => line.Split('\t')).ToList();
         Assert.True(cases.Count >= 40);
         Assert.Contains(cases, c => c[0] == "deseret-capital-astral" && c[2].Length > 0);
+        Assert.Contains(cases, c => c[0] == "garay-astral" && c[3] == "16.0");
 #if NETFRAMEWORK
-        var checkedCases = cases.Where(c => c[3].Length == 0).ToList();
+        const double runtimeUnicodeVersion = 8.0;
+#elif NET10_0_OR_GREATER
+        const double runtimeUnicodeVersion = 16.0;
 #else
-        var checkedCases = cases;
+        const double runtimeUnicodeVersion = 15.0;
 #endif
+        var checkedCases = cases.Where(c => c[3].Length == 0 || double.Parse(c[3], CultureInfo.InvariantCulture) <= runtimeUnicodeVersion).ToList();
 
         // Act: the key of every input
         var mismatches = checkedCases
