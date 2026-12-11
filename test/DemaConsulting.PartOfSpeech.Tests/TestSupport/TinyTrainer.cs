@@ -222,7 +222,7 @@ internal static class TinyTrainer
         }
 
         row[tag] += delta;
-        totals[bucket][tag] += delta * step;
+        totals[bucket][tag] += delta * (double)step;
     }
 
     /// <summary>
