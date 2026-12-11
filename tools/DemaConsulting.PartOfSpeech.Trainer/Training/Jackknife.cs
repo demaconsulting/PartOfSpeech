@@ -70,19 +70,22 @@ internal static class Jackknife
     ///         The definition is the one of the Python leakage check, <c>"".join(ch for ch in nfc(text).lower() if ch.isalnum())</c>, which
     ///         works on code points, so the supplementary planes are letters and numbers too. The equivalent steps here are: iterate by
     ///         code point (a surrogate pair is one code point); lower-case every code point with the simple mapping of the invariant
-    ///         culture, except that the supplementary-plane mapping (the Deseret, Osage, Vithkuqi, Old Hungarian, Warang Citi, Medefaidrin
-    ///         and Adlam letters) is listed here because the runtimes differ in it; map <c>U+0130</c> to <c>i</c> and its combining dot
+    ///         culture, except that the mapping of the supplementary-plane letters (the Deseret, Osage, Vithkuqi, Old Hungarian, Garay,
+    ///         Warang Citi, Medefaidrin and Adlam letters) and of the letters that Unicode 16.0 added to the Cyrillic and Latin scripts
+    ///         is listed here because the runtimes differ in it; map <c>U+0130</c> to <c>i</c> and its combining dot
     ///         (which is no letter); map the capital sigma to the final sigma where Python does (a cased letter before it and none
     ///         behind it, ignoring case-ignorable code points in between); keep the code points of the categories letter (<c>L*</c>)
     ///         and number (<c>N*</c>: decimal digits, letter numbers such as the Roman numerals, and other numbers such as the
     ///         superscripts and the fractions), which are the code points for which <c>str.isalnum()</c> is true.
     ///     </para>
     ///     <para>
-    ///         The parity targets the Unicode version of the Python normalizer (Python 3.13: Unicode 15.1) for the code points that it
-    ///         assigns; the mechanism for a code point whose general category differs between its tables and the runtime's is
-    ///         <see cref="CategoryOverrides"/>, which is derived from an exhaustive comparison of every code point (in the contexts of
-    ///         the sigma rules) and holds only U+1171E today. Code points that the Python version does not assign are outside the
-    ///         parity; no sentence of the corpora has one.
+    ///         The parity targets the Unicode version of the Python normalizer that CI pins (Python 3.14: Unicode 16.0) for the code
+    ///         points that it assigns; the mechanism for a code point whose general category differs between its tables and the
+    ///         runtime's is <see cref="CategoryOverrides"/>, and the lower-case mapping that the runtimes lack is
+    ///         <c>ListedLowerCase</c>; both are derived from an exhaustive comparison of every code point (in the contexts of the
+    ///         sigma rules) and hold only U+1171E and the letters that Unicode 16.0 added today. The trainer runs on .NET 10, whose
+    ///         tables are those of Unicode 16.0; on an older runtime a code point that Unicode 16.0 assigned and the runtime does not
+    ///         is outside the parity (no sentence of the corpora has one).
     ///     </para>
     ///     <para>
     ///         The parity is pinned by the fixture <c>tools/data/tests/sentence-key-cases.tsv</c>, whose keys the Python function wrote.
@@ -157,13 +160,8 @@ internal static class Jackknife
             return 'i';
         }
 
-        if (codePoint <= 0xFFFF)
-        {
-            return char.ToLowerInvariant((char)codePoint);
-        }
-
-        // The supplementary-plane letters that have a lower case: the first, the last and the offset of every run
-        foreach (var (first, last, offset) in SupplementaryLowerCase)
+        // The letters whose lower case the runtimes lack or disagree on: the first, the last and the offset of every run
+        foreach (var (first, last, offset) in ListedLowerCase)
         {
             if (codePoint >= first && codePoint <= last)
             {
@@ -171,14 +169,21 @@ internal static class Jackknife
             }
         }
 
-        return codePoint;
+        return codePoint <= 0xFFFF ? char.ToLowerInvariant((char)codePoint) : codePoint;
     }
 
     /// <summary>
-    ///     The runs of the supplementary-plane lower-case mapping (Unicode 15.1, as Python 3.13 has it).
+    ///     The runs of the lower-case mapping that the key lists itself (Unicode 16.0, as Python 3.14 has it): the supplementary-plane
+    ///     letters, because the runtimes differ in them, and the letters that Unicode 16.0 added to the Latin, Cyrillic and Garay
+    ///     scripts, which the runtimes older than .NET 10 lack and which <c>char.ToLowerInvariant</c> does not map even on .NET 10.
     /// </summary>
-    private static readonly (int First, int Last, int Offset)[] SupplementaryLowerCase =
+    private static readonly (int First, int Last, int Offset)[] ListedLowerCase =
     {
+        (0x1C89, 0x1C89, 0x1),
+        (0xA7CB, 0xA7CB, 0x0264 - 0xA7CB),
+        (0xA7CC, 0xA7CC, 0x1),
+        (0xA7DA, 0xA7DA, 0x1),
+        (0xA7DC, 0xA7DC, 0x019B - 0xA7DC),
         (0x10400, 0x10427, 0x28),
         (0x104B0, 0x104D3, 0x28),
         (0x10570, 0x1057A, 0x27),
@@ -186,6 +191,7 @@ internal static class Jackknife
         (0x1058C, 0x10592, 0x27),
         (0x10594, 0x10595, 0x27),
         (0x10C80, 0x10CB2, 0x40),
+        (0x10D50, 0x10D65, 0x20),
         (0x118A0, 0x118BF, 0x20),
         (0x16E40, 0x16E5F, 0x20),
         (0x1E900, 0x1E921, 0x22)
@@ -229,14 +235,15 @@ internal static class Jackknife
     }
 
     /// <summary>
-    ///     The code points whose general category in Python 3.13 (Unicode 15.1) differs from the one of the runtime, so that the
-    ///     rules that read categories (the letters and numbers of the key, and the case-ignorable code points of the final sigma)
-    ///     give the Python result. U+1171E (Ahom consonant sign medial wa) is a nonspacing mark in Python and a spacing mark in the
-    ///     newer Unicode data of .NET 10; as a case-ignorable mark it decides a final sigma next to it.
+    ///     The code points whose general category in Python 3.14 (Unicode 16.0) differs from the one of a supported runtime, so that
+    ///     the rules that read categories (the letters and numbers of the key, and the case-ignorable code points of the final sigma)
+    ///     give the Python result on every runtime. U+1171E (Ahom consonant sign medial wa) is a spacing mark in Unicode 16.0 (a
+    ///     nonspacing mark before it, as in .NET 8 and 9 and in Python 3.13); a spacing mark is not case-ignorable, so it decides a
+    ///     final sigma next to it.
     /// </summary>
     private static readonly Dictionary<int, UnicodeCategory> CategoryOverrides = new()
     {
-        [0x1171E] = UnicodeCategory.NonSpacingMark
+        [0x1171E] = UnicodeCategory.SpacingCombiningMark
     };
 
     /// <summary>

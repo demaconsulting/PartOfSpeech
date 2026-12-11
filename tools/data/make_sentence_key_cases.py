@@ -37,8 +37,8 @@ CASES = [
     ("greek-sigma-after-full-stop", "a full stop is case-ignorable, so the sigma behind it is final", "\u0391.\u03a3"),
     ("greek-sigma-before-full-stop", "the sigma before a full stop and a letter is no final sigma", "\u0391\u03a3.\u0391"),
     ("greek-sigma-before-mark", "a combining mark behind the sigma is skipped, so the sigma is final", "\u0391\u03a3\u0301"),
-    ("greek-sigma-after-ahom-mark", "U+1171E is a nonspacing mark in Python (spacing mark in newer Unicode data): it is skipped, so the sigma before it and a letter is no final sigma", "\u0391\u03a3\U0001171e\u0391"),
-    ("greek-sigma-before-ahom-mark", "U+1171E before the sigma is skipped as well, so the sigma at the end is final", "\u0391\U0001171e\u03a3"),
+    ("greek-sigma-after-ahom-mark", "U+1171E is a spacing mark since Unicode 16.0 (a nonspacing mark before): it is no case-ignorable code point and no cased letter, so the sigma before it is final", "\u0391\u03a3\U0001171e\u0391"),
+    ("greek-sigma-before-ahom-mark", "U+1171E before the sigma is not skipped either and no cased letter, so the sigma behind it is no final sigma", "\u0391\U0001171e\u03a3"),
     ("greek-final-sigma-lower", "an already lower-case final sigma stays", "\u03bf\u03b4\u03c5\u03c3\u03c3\u03ad\u03b1\u03c2"),
     ("cyrillic", "Cyrillic case", "\u041f\u0420\u0418\u0412\u0415\u0422 \u043f\u0440\u0438\u0432\u0435\u0442"),
     ("fullwidth", "fullwidth Latin letters and digits lower-case and stay", "\uff21\uff22\uff23\uff11\uff12\uff13"),
@@ -62,6 +62,8 @@ CASES = [
     ("cjk-extension-b-astral", "an ideograph of the supplementary plane is a letter", "\U00020000 x"),
     ("astral-with-latin", "supplementary-plane and Latin letters in one sentence", "The \U00010400 cat sat. \U0001f600 Done!"),
     ("astral-digits", "mathematical digits are decimal digits", "\U0001d7d8\U0001d7d9 7"),
+    ("garay-astral", "Garay, the letters that Unicode 16.0 added with a lower case", "\U00010d50\U00010d65"),
+    ("latin-cyrillic-unicode-16", "the capital letters of Unicode 16.0 in the Cyrillic and Latin scripts with a lower case", "\u1c89\ua7cb\ua7cc\ua7da\ua7dc"),
 ]
 
 
@@ -70,12 +72,14 @@ def hexes(text):
 
 
 # The Unicode version that a case needs when it is newer than the data of the .NET Framework 4.8 (Unicode 8): the trainer tests
-# skip such cases on that framework only, the trainer itself is a .NET 10 tool.
+# skip such a case on every runtime whose Unicode data is older than that version, the trainer itself is a .NET 10 tool (Unicode 16.0).
 SINCE = {
     "osage-astral": "9.0",
     "adlam-astral": "9.0",
     "medefaidrin-astral": "11.0",
     "vithkuqi-astral": "14.0",
+    "garay-astral": "16.0",
+    "latin-cyrillic-unicode-16": "16.0",
 }
 
 
@@ -85,7 +89,7 @@ def main():
         out.write("# keys; the Python tests (test_common.py) and the trainer (Jackknife.SentenceKey, ModelTrainerTests.cs) must reproduce\n")
         out.write("# them. Generated once by tools/data/make_sentence_key_cases.py; do not edit by hand.\n")
         out.write("# columns = id, input (hexadecimal code points), key (hexadecimal code points; empty = the empty key),\n")
-        out.write("# since (Unicode version that the case needs when newer than 8.0, else empty; skipped on .NET Framework), description\n")
+        out.write("# since (Unicode version that the case needs when newer than 8.0, else empty; skipped on a runtime with older Unicode data), description\n")
         for case_id, description, text in CASES:
             out.write("\t".join((case_id, hexes(text), hexes(common.key(text)), SINCE.get(case_id, ""), description)) + "\n")
     print("wrote", len(CASES), "cases to", OUT)
