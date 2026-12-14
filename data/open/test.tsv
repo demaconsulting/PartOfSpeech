@@ -1,9 +1,9 @@
-# corpus = DemaConsulting.PartOfSpeech open corpus, test split (UPOS projection of the WordSense open English POS corpus)
+# corpus = DemaConsulting.PartOfSpeech open corpus, test split (UPOS projection of the open English POS corpus authored by DEMA Consulting)
 # license = CC0-1.0 for annotations and selection; sentences are public domain or CC0 per source, see sources.tsv
 # columns = form, upos, status
 # status = unanimous | disputed | unchecked (consensus of the two annotators; unchecked = no second annotator)
 # status flags = a status may be followed by +foreign (word of another language) and +mentioned (word talked about, not used), in that order; a flag never changes the tag (data/CONVENTIONS.md)
-# origin = WordSense commit 6530de1928baf30f9a14446a54bfb5dd5f67b41c, corpus/open/representative/data/test.tsv, sha256 578d2f341c9baff78ec31997506d409deeacd922b4d1ae825e8c65275c2e19ae
+# origin = DEMA Consulting source commit 6530de1928baf30f9a14446a54bfb5dd5f67b41c, corpus/open/representative/data/test.tsv, sha256 578d2f341c9baff78ec31997506d409deeacd922b4d1ae825e8c65275c2e19ae
 
 # sent_id = tatoeba-10002832
 # source_id = tatoeba-10002832

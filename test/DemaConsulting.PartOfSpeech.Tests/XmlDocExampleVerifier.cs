@@ -38,7 +38,7 @@ namespace DemaConsulting.PartOfSpeech.Tests;
 ///     tests.
 ///     </para>
 ///     <para>
-///     This file is modeled on the verifier of the sibling WordSense repository and is a copy in this repository's
+///     This file is modeled on an earlier DEMA Consulting verifier and is a copy in this repository's
 ///     test project rather than shared through a project reference.
 ///     </para>
 /// </remarks>

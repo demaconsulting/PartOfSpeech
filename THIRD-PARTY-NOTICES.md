@@ -9,8 +9,8 @@ WordNet and the Moby Part-of-Speech List, with tags attested in MASC and the ope
 restricts the tags of known words, together with the analyses table `data/lexicon/analyses.tsv` (the base word, tag and
 features of the forms of the spellings, derived from the same sources), and the trained weights of the tagger
 (`Resources/weights.bin`), which the Trainer tool learned from the corpora in `data/open/`, `data/masc/` and
-`data/silver/`. The file `PACKAGE-LICENSE.md`, also packed at the root of the package, is the license of the package and
-states which license covers which part.
+`data/silver/`. The license of the package is the file `PACKAGE-LICENSE.md`, also packed at the root of the package: it
+states the expression `MIT AND CC-BY-4.0 AND CC-BY-3.0-US` and which license covers which part.
 
 No Creative Commons Attribution-ShareAlike (CC BY-SA), NonCommercial or NoDerivatives material is part of this
 repository or package. The one CC BY-SA corpus that the project evaluates against is described in the last section and
@@ -55,8 +55,8 @@ The spelling-to-UPOS lexicon in `data/lexicon/` is derived from the word forms o
   sources and reduced to a table that maps a lower-case spelling to the UPOS tags it may carry. The lexicon is not the
   original Open English WordNet data, and the glosses, examples and relations are not part of it. The analyses table
   (`data/lexicon/analyses.tsv`), which the same embedded resource carries, was derived from the same word forms
-  (Open English WordNet and its rule-generated inflections, the Moby Part-of-Speech reverse forms, the additions of the
-  WordSense project under the MIT License and the closed-class list under CC0 1.0) and adds no other source. For
+  (Open English WordNet and its rule-generated inflections, the Moby Part-of-Speech reverse forms, the DEMA Consulting
+  additions under this repository's MIT License and the closed-class list under CC0 1.0) and adds no other source. For
   most spellings it records the lower-case base word (lemma), the UPOS tag and a subset of the morphological features of
   each form (Degree, Number, Person, Tense and VerbForm, written as `Name=Value` pairs joined by `|`); all other columns
   of the word forms were left out, so the table is not the original data either. Open English WordNet
@@ -67,7 +67,8 @@ The spelling-to-UPOS lexicon in `data/lexicon/` is derived from the word forms o
 Open English WordNet is derived from Princeton WordNet under the WordNet License and developed further under CC BY 4.0.
 Its `LICENSE.md` says: "You may share and adapt this resource providing attribution is given to both Princeton WordNet
 and the Open English Wordnet team." The notice that Open English WordNet distributes as `WNDB_License.txt` is
-reproduced here, as the license requires (Princeton University, <https://wordnet.princeton.edu>):
+reproduced here, as the license requires, and it also covers the sense tag counts of Princeton WordNet that the
+rule-based part of the silver labeler used (Princeton University, <https://wordnet.princeton.edu>):
 
 ```text
 This software and database is being provided to you, the LICENSEE, by
@@ -105,10 +106,24 @@ Princeton University and LICENSEE agrees to preserve same.
 ## Embedded Weights
 
 The weights embedded in the package (`Resources/weights.bin`) are the output of the Trainer tool of this repository
-(`tools/DemaConsulting.PartOfSpeech.Trainer`), which learned them from the open corpus (CC0 1.0), the written texts of
-MASC (CC BY 3.0 US, see the MASC section above), the silver corpus (CC0 1.0), the imperative source, the compound
-source and the technical source (annotations and selection CC0 1.0, sentences from US federal government works, see
-below). The tool, its settings
+(`tools/DemaConsulting.PartOfSpeech.Trainer`), which learned them from every source that `training.json` gives a
+weight above zero:
+
+- the open corpus (`data/open/train.tsv`, weight 2): Tatoeba sentences from the CC0 export and United States
+  public-domain text (Project Gutenberg books published 1930 or earlier, VOA Learning English, NOAA and National Weather
+  Service, USGS and National Park Service pages), tagged by language models; annotations CC0 1.0;
+- the written texts of MASC (CC BY 3.0 US, see the MASC section above);
+- the silver corpus (`data/silver/`): Tatoeba CC0 and Project Gutenberg public-domain sentences with labels that DEMA
+  Consulting produced from the CC0 and public-domain open corpus, using a frozen `bert-base-cased` encoder (Google,
+  Apache-2.0, ONNX export) with a logistic-regression part-of-speech head that was trained only on the training split
+  of the open corpus, fused with a rule-based tagger that used the sense tag counts of Princeton WordNet (the Princeton
+  WordNet notice above applies); the models are not shipped, and no MASC, Penn Treebank, OntoNotes, CoNLL or UD
+  English-EWT data trained them; labels CC0 1.0;
+- the imperative source, the compound sources (`compound.tsv` and `compound-2.tsv`) and the technical source
+  (`deverbal.tsv`, `terms.tsv`, `steps.tsv` and `clauses.tsv`): annotations and selection CC0 1.0, sentences from US
+  federal government works (17 U.S.C. 105), see below.
+
+The heading sources have weight 0, so the weights were not learned from them. The tool, its settings
 (`training.json`) and its run log (`RUN-LOG.md`) are in the repository, and the committed corpora and the tool
 reproduce the model bit for bit. Because of the MASC part, the attribution of MASC applies to the weights.
 
@@ -124,14 +139,14 @@ The lexicon also uses the part-of-speech data of the Moby Part-of-Speech List (M
 ### The open English part-of-speech corpus (CC0 1.0)
 
 `data/open/` and the evaluation sets in `data/eval/` other than `shapes-dev/` are copies, reduced to Universal POS tags,
-of data of the WordSense project (<https://github.com/demaconsulting/WordSense>). The annotations and the selection are
+of data authored by DEMA Consulting. The annotations and the selection are
 dedicated to the public domain under CC0 1.0 (<https://creativecommons.org/publicdomain/zero/1.0/>). The sentences are
 not CC0 as a whole: they
 are public domain in the United States (Project Gutenberg books published 1930 or earlier, and works of US federal
 agencies), come from the CC0 export of Tatoeba, or are project-written. The license basis of every document is in
 `data/open/sources.tsv`.
 
-The development set `data/eval/shapes-dev/` is not a copy of WordSense data: this project built it from text of US
+The development set `data/eval/shapes-dev/` is not a copy of that data: this project built it from text of US
 federal government documents (Army, Navy, Bureau of Mines, Department of Agriculture, Forest Service and NASA
 publications; 17 U.S.C. 105). Its annotations and its selection are dedicated to the public domain under CC0 1.0, and
 the license basis of every document is quoted in `data/eval/shapes-dev/sources.tsv`. Two NIST handbooks that were used
@@ -142,8 +157,8 @@ The hard tranche of that set (`data/eval/shapes-dev/hard.tsv`) uses the same kin
 families Army, Navy, Bureau of Mines, Department of Agriculture, Forest Service and NASA, plus Bureau of Standards
 (NIST), Bureau of Reclamation, Federal Civil Defense Administration, Public Health Service and NOAA publications (17
 U.S.C. 105; 43 documents are also in the standard tranche). The license basis of every document is quoted in
-`data/eval/shapes-dev/hard-sources.tsv`. Numeric output of the WordSense Basic classifier (same owner, run unmodified)
-helped to choose which sentences to label; no WordSense text, label or data is copied.
+`data/eval/shapes-dev/hard-sources.tsv`. Numeric output of an earlier DEMA Consulting Basic tagger (HMM tagger plus cue
+model, run unmodified) helped to choose which sentences to label; no text, label or data of it is copied.
 
 The three single-shape tranches of that set (`compound-head.tsv`, `headings.tsv` and `named-state.tsv` in
 `data/eval/shapes-dev/`) are cut from new documents: 74, 51 and 59 documents of the federal families War Department,
@@ -152,8 +167,8 @@ scans on the Internet Archive whose records carry the Public Domain Mark or a st
 copyright, and a NASA Technical Reports Server record with the determination `GOV_PUBLIC_USE_PERMITTED` and no
 third-party material). No document is in a training source or in any other evaluation set; the three tranches may share
 documents among themselves, but no sentence. The license basis of every document is quoted in
-`data/eval/shapes-dev/<tranche>-sources.tsv`. Numeric output of the WordSense Basic classifier (same owner, run
-unmodified) helped to choose the `compound-head` sentences; no WordSense text, label or data is copied.
+`data/eval/shapes-dev/<tranche>-sources.tsv`. Numeric output of an earlier DEMA Consulting Basic tagger (run
+unmodified) helped to choose the `compound-head` sentences; no text, label or data of it is copied.
 
 The training source `data/imperative/` is built the same way from instructional text of US federal government
 documents: 122 documents of the federal families War Department and Army, Navy, Department of Agriculture, Forest
@@ -189,8 +204,8 @@ development data; the compound source is training data registered with weight 1 
 from it) and the headings source is training data registered with weight 0 (so the embedded weights were not learned
 from it). The annotations and the selection are dedicated to the public domain under CC0 1.0, and the license basis
 of every document is quoted in `data/eval/shapes-dev/<tranche>-sources.tsv`, `data/compound/compound-2-sources.tsv`
-and `data/headings/headings-2-sources.tsv`. Numeric output of the WordSense Basic classifier (same owner, run
-unmodified) helped to choose the `compound-head-2` sentences; no WordSense text, label or data is copied.
+and `data/headings/headings-2-sources.tsv`. Numeric output of an earlier DEMA Consulting Basic tagger (run
+unmodified) helped to choose the `compound-head-2` sentences; no text, label or data of it is copied.
 
 The four technical-text tranches of that set (`deverbal-heads.tsv`, `defined-terms.tsv`, `step-lines.tsv` and
 `clause-verbs.tsv` in `data/eval/shapes-dev/`) and the four technical-text training sources (`deverbal.tsv`,
@@ -209,9 +224,9 @@ distribution statement other than public release, a copyright notice or a third-
 `data/eval/shapes-dev/excluded-sources.tsv`. The tranches are development data; the four sources are training data
 registered with weight 1 (so the embedded weights were learned from them). The annotations and the selection are
 dedicated to the public domain under CC0 1.0, and the license basis of every document is quoted in
-`data/eval/shapes-dev/<tranche>-sources.tsv` and `data/technical/<source>-sources.tsv`. Numeric output of the
-WordSense Basic classifier (same owner, run unmodified) helped to choose the `deverbal-heads`, `step-lines` and
-`clause-verbs` sentences; no WordSense text, label or data is copied.
+`data/eval/shapes-dev/<tranche>-sources.tsv` and `data/technical/<source>-sources.tsv`. Numeric output of an earlier
+DEMA Consulting Basic tagger (run unmodified) helped to choose the `deverbal-heads`, `step-lines` and
+`clause-verbs` sentences; no text, label or data of it is copied.
 
 Language models wrote the tags, and no human has reviewed them. In the owner's position, GitHub claims no ownership of
 model outputs, so the repository owner, who prompted their creation, holds the rights in them and dedicates them to the

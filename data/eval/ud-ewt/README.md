@@ -14,7 +14,7 @@ python tools/data/fetch_ud_ewt.py map                        # write the convent
 ```
 
 - **Source:** <https://github.com/UniversalDependencies/UD_English-EWT>, pinned to commit
-  `4a4d77f599ea53cc405f85d0cec4b2f14f81d42b` (the same files WordSense pins).
+  `4a4d77f599ea53cc405f85d0cec4b2f14f81d42b` (the same files as the pinned DEMA Consulting source files).
 - **Cache:** `tools/data/cache/ud-ewt/` (git-ignored). The script verifies the SHA-256 of every file and refuses a
   mismatch: `en_ewt-ud-dev.conllu` `39239e0a...90f8`, `en_ewt-ud-test.conllu` `fa024f43...494a`,
   `en_ewt-ud-train.conllu` `d68e0612...2143` (full hashes in `tools/data/pins/ud-ewt.tsv`). The train file is fetched

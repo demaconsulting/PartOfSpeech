@@ -43,6 +43,7 @@ OTS items); their verification evidence is in `docs/verification/ots.md` and `do
 - **ReqStream** — requirements traceability tool
 - **ReviewMark** — file review enforcement tool
 - **SarifMark** — SARIF report conversion tool
+- **SbomMark** — SBOM generation, verification, and conformance-check tool
 - **SonarMark** — SonarCloud quality report tool
 - **SonarScanner** — SonarCloud static analysis scanner
 - **SysML2Tools** — architecture model lint and diagram rendering tool

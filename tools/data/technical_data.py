@@ -18,7 +18,7 @@ frozen labeler template, partition key, caps, hand-check helpers and the data to
        training     `clauses`          data/technical/clauses*.tsv                strata main | sub, contrast strata noun | adj
 
 No model of this project is used: the tool never calls a tagger, reads no weights and no prediction, and a data test scans its source for that. The only non-frame
-input is the Basic mass of the WordSense library (the pinned `hmm.tsv`), for the development band of S1, S3 and S4 (S4 without an upper bound: amendment A1, rule item 5), as in PR #18 and #20. Frames are position and lexicon
+input is the Basic mass of the earlier DEMA Consulting Basic tagger (the pinned `hmm.tsv`), for the development band of S1, S3 and S4 (S4 without an upper bound: amendment A1, rule item 5), as in PR #18 and #20. Frames are position and lexicon
 only (technical_frames.py, which holds the definition of every frame). The blind labeling is done by the frozen commands of shapes_dev.py (`export`, `check-batches`,
 `validate-output`, `status`, `decide` with `--round`); `decide` adds one report row per technical shape that is present.
 
@@ -54,7 +54,7 @@ RUN-LOG.md, section "beta.3 phase 1: pre-registered rule (before any fetch)")
    `candidate_rows` draws the controls first and never gives one sentence to both. An `np` target that both labelers tag NOUN is a class-mismatch drop, never a control. The labelers' exact tag
    alone decides the kind, so the wider frame only widens the pool of candidates. Pins: none covers a frame (DRAFT, TOKENS, HMM and CONVENTIONS are unchanged).
 5. Candidates (seeded order `rank_of(20261110, ...)`; the product and the stratum are in the label and in the candidate id prefix, for example `dh-pred-c00001`). Development targets
-   of S1, S3 and S4 lie in the contested band 0.10 <= q < 0.97 of the pinned WordSense Basic mass (class Noun for S1, Verb for S3 and S4), q ascending, hardest first; S2, all
+   of S1, S3 and S4 lie in the contested band 0.10 <= q < 0.97 of the pinned earlier DEMA Consulting Basic tagger mass (class Noun for S1, Verb for S3 and S4), q ascending, hardest first; S2, all
    controls and all training candidates use no band.
    AMENDMENT A1 (before any label other than the S2 pilot; an implementing-agent decision, not the owner's): for the S4 development targets ONLY the band has no upper bound
    (0.10 <= q; `in_band`, `LOWER_BOUND_ONLY`), because the upper bound kept 78 of 1,034 frame hits (the verb frame after a plural subject is mostly easy for the Basic model). The
@@ -247,14 +247,14 @@ def kind_of_label(product, label):
 
 # ---- pins of the inputs (set by the R1 commit; `require_pins` refuses candidate and pilot commands unless every pinned input still has these bytes)
 # R0 (the pre-registered rule, before any fetch) had no pin set. R1 froze the sources-draft.tsv of the sourced documents (451 documents), its tokens.tsv (373,490 units, with the step units),
-# the pinned WordSense Basic mass (`hmm.tsv`, WordSense commit 6530de19..., DLL b96e0055..., made by tools/data/hmm-tags from tokens.tsv: 357,270 tagged sentences) and data/CONVENTIONS.md
+# the pinned earlier DEMA Consulting Basic tagger mass (`hmm.tsv`, DEMA Consulting source commit 6530de19..., DLL b96e0055..., made outside this repository from tokens.tsv: 357,270 tagged sentences) and data/CONVENTIONS.md
 # as the labelers read it (the section "Capitalized Defined Terms" of the commit 67d7dc2); the convention file must not change after the pin.
 # R1 pins (commit 68fd57c): DRAFT c03a3975..., TOKENS aebca046..., HMM 71fa239d... . The commit C6 (amendment A1 and the DEV top-up of 121 documents) re-froze the three inputs below before any
-# label other than the S2 pilot: 572 documents (the 451 old rows and texts byte-identical, 121 DEV documents appended), 459,396 units, 439,507 tagged sentences; CONVENTIONS_SHA256 is unchanged.
+# label other than the S2 pilot: 572 documents (the 451 old rows and texts byte-identical, 121 DEV documents appended), 459,396 units, 439,507 tagged sentences; CONVENTIONS_SHA256 was re-pinned once after wording-only edits of data/CONVENTIONS.md (the corpus guideline reference and the name of the earlier tagger); the file that the labelers read had SHA-256 42da154c60272dc9a105c5496fa3c8797cffa81cfb55d34505497b33520e5bb2.
 DRAFT_SHA256 = "b48d463364275182f4e704625d069b9c9ef06f48ca068405925c06ab0be142ae"
 TOKENS_SHA256 = "dfe0ba191496d53727c1dcea8d2d5e0841a7885a4ad9c489e7f8b81f6f7ef4aa"
 HMM_SHA256 = "43432b1a2522bf6e85b7a6e380dfaa4d94a5b26a066e94fa0b8c127c9bf602f7"
-CONVENTIONS_SHA256 = "42da154c60272dc9a105c5496fa3c8797cffa81cfb55d34505497b33520e5bb2"
+CONVENTIONS_SHA256 = "82314f02a6b35c18d31944780e713706f33c7b23fff26a204bd37683f2c43e96"
 
 # ---- partition
 DEV_SHARE = 0.40

@@ -179,7 +179,7 @@ These are findings of the run. They are reported and the model was not changed i
    and for the raw view of the treebank. In both the cause is a convention difference, not an error of the tagger: see
    the next two points. The protocol text applies the limit to every view and was not changed after the result; the run
    log records all three findings (these two and the shape probe) as fired.
-3. **Gold v2 `to` and `not`.** The WordSense class set of gold v2 has no particle class, so it labels `not` as Adverb
+3. **Gold v2 `to` and `not`.** The class set of gold v2 has no particle class, so it labels `not` as Adverb
    and the infinitive `to` as Preposition or Other, while this library tags `not` and the infinitive marker `to` as
    PART. Half of the eight targets fall outside the candidates for that reason. They are reported separately and are not
    in the gold v2 headline row, as in the development evaluation.
@@ -198,8 +198,8 @@ These are findings of the run. They are reported and the model was not changed i
 7. **Tokens that a glossary constrains** are not measured here. A hard glossary entry gives confidence 1.0 whether or
    not the entry is right.
 
-The earlier model was also compared with earlier WordSense taggers outside this repository; that comparison is not part
-of this record, was not repeated for the embedded model and no figure of it is published here.
+The earlier model was also compared with earlier DEMA Consulting taggers outside this repository; that comparison is not
+part of this record, was not repeated for the embedded model and no figure of it is published here.
 
 ## Owner Decision (2026-11-13)
 
@@ -353,7 +353,7 @@ so a figure from it is optimistic by construction and is never reported as a hel
   PartOfSpeech output) has its own shipped-model baseline and headroom in the
   [run log](../../tools/DemaConsulting.PartOfSpeech.Trainer/RUN-LOG.md) (section "Shapes development set: hard tranche
   baseline of the shipped model"). It is for development only, like the standard tranche. Selection used numeric output
-  of the WordSense Basic classifier (the same owner; nothing copied).
+  of an earlier DEMA Consulting Basic tagger (nothing copied).
 - **Three single-shape tranches** (`compound-head.tsv`, `headings.tsv`, `named-state.tsv`,
   [README](../../data/eval/shapes-dev/README.md#new-tranches)) measure shapes that the first two files do not: the
   head of a noun compound outside the frame of `n-compound-head`, Title Case heading lines (scored by exact tag) and

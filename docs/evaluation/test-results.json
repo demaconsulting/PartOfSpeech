@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "modelImageSha256": "42352bed32845de78380dcda387aac3915468ed9cf4929e8571b95486f7e245b",
-  "selectionSha256": "07b961017501ef54db083285375ce749f4580d5d3993cc4e4044f8ba8f0b273f",
+  "selectionSha256": "d89fe0d51e543442977bfb1b11072c6019ee276767241826d9f2d907aab4c064",
   "ruleId": "nv-pooled-dev-v1",
   "resamples": 1000,
   "seed": 1,
@@ -10,7 +10,7 @@
   "inputs": [
     {
       "name": "open-test",
-      "sha256": "4ace975398873515febee48cb841c2738c48d1cc83c0b7a81704372cedda6476"
+      "sha256": "180081b6569c457e50ea67aa07fe53b3d6f4c4d3fdca799e224bc5b4825b5f3b"
     },
     {
       "name": "gold-v2-test",
@@ -22,7 +22,7 @@
     },
     {
       "name": "challenge-set",
-      "sha256": "7593d2ca261984c7c347f130d1d1f639b85515a4d74f39ece3fc60577a2e3aaf"
+      "sha256": "5d079162a8ac53aeef043e259875bf9652bc6530bf16312fb318e1f1a092a32e"
     },
     {
       "name": "ud-test-source",

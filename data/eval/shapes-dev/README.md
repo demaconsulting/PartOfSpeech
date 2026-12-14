@@ -311,10 +311,10 @@ Inputs of the selection:
 
 - Text: 123 federal documents, 60,297 sentences (63 documents of the standard tranche's work folder without the two
   excluded NIST handbooks, plus 60 newly sourced documents)
-- Classifier of the selection signal: the WordSense Basic classifier (HMM tagger plus cue model), a different model
-  family from another project
-- WordSense commit: `6530de1928baf30f9a14446a54bfb5dd5f67b41c` (read only; never modified)
-- `DemaConsulting.WordSense.dll` SHA-256: `b96e0055664896983e311f626d41e5251a2dcf1a236d86f6ec50beaae6a746bf`
+- Classifier of the selection signal: an earlier DEMA Consulting Basic tagger (HMM tagger plus cue model), a different
+  model family, produced outside this repository
+- DEMA Consulting source commit: `6530de1928baf30f9a14446a54bfb5dd5f67b41c` (read only; never modified)
+- SHA-256 of the DLL of that tagger: `b96e0055664896983e311f626d41e5251a2dcf1a236d86f6ec50beaae6a746bf`
 - `hmm.tsv` SHA-256 (the classifier's noun and verb mass for every token of the text):
   `3014efd2044702c82c02c3557bb47f56ed985537f0d3154393455b110b176a8c`
 - `tokens.tsv` SHA-256 (the harness input): `197d68f161bb1e05357caa74ed0a53a85c38a675e491c82f2365450b9294c328`
@@ -331,9 +331,10 @@ The rule (`python tools/data/shapes_dev.py --tranche hard`; the docstring of the
    words does not have 80% or more of its word 6-grams in the standard sentences of the same document.
 3. **Frame.** The unchanged `shape_hits` position and lexicon frame of each shape (`n-compound-head` always strict). The
    lexicon ambiguity of the target word (listed as noun and verb, not a function word) is part of the frame.
-4. **Contested band.** q is the mass that the WordSense Basic classifier gives the shape's class (Noun for `n-*`, Verb
-   for `v-*`) at the target. A candidate is eligible if 0.10 <= q < 0.97. The part with q < 0.5 is pure disagreement
-   with the shape's class and is reported separately. Candidates are ordered by q ascending (hardest first), ties by the
+4. **Contested band.** q is the mass that the earlier DEMA Consulting Basic tagger gives the shape's class (Noun for
+   `n-*`, Verb for `v-*`) at the target. A candidate is eligible if 0.10 <= q < 0.97. The part with q < 0.5 is pure
+   disagreement with the shape's class and is reported separately. Candidates are ordered by q ascending (hardest
+   first), ties by the
    seeded rank, at most 4 per lemma. Budgets of written candidates: `n-compound-head` 400, `v-after-modal` 300,
    `v-imperative-initial` and `n-subject-initial` all. A second round (`h2`) takes the next block only for a shape that
    ends below its floor.
@@ -424,9 +425,9 @@ usbm 6, phs 5, fcda 4, usbr 4, noaa 2, nist 1; `phs`, `fcda`, `usbr`, `noaa` and
 standard tranche. The license basis of every document is quoted in `hard-sources.tsv`; the two excluded NIST handbooks
 are not used.
 
-**Selection harness:** the WordSense Basic classifier numbers come from the harness `tools/data/hmm-tags` (a standalone
-program outside the solution) run on the pinned DLL: WordSense commit `6530de1928baf30f9a14446a54bfb5dd5f67b41c`,
-`DemaConsulting.WordSense.dll` SHA-256 `b96e0055664896983e311f626d41e5251a2dcf1a236d86f6ec50beaae6a746bf`, `hmm.tsv`
+**Selection harness:** the numbers of the earlier DEMA Consulting Basic tagger were produced outside this repository
+with the pinned DLL: source commit `6530de1928baf30f9a14446a54bfb5dd5f67b41c`,
+DLL SHA-256 `b96e0055664896983e311f626d41e5251a2dcf1a236d86f6ec50beaae6a746bf`, `hmm.tsv`
 SHA-256 `3014efd2044702c82c02c3557bb47f56ed985537f0d3154393455b110b176a8c` (inputs table above). The voters are not run
 (no diagnostic). q is in no committed file.
 
@@ -456,8 +457,8 @@ the figures are kept there only.
   rule 5.
 - **No `n-measure`:** zero items; the Basic classifier is confident on 154 of 171 measure frames, so there are no hard
   cases.
-- **Another model family, not independent of the conventions:** the WordSense Basic classifier is a different model
-  family from the PartOfSpeech perceptron, but both follow public part-of-speech conventions, so the tranche is
+- **Another model family, not independent of the conventions:** the earlier DEMA Consulting Basic tagger is a different
+  model family from the PartOfSpeech perceptron, but both follow public part-of-speech conventions, so the tranche is
   "contested for the Basic classifier", not "intrinsically hard".
 - **Selection and labels interact:** the band keeps a sentence only if both labelers also agree on its class, and the
   large class-mismatch drops show how many contested candidates are not true instances of the shape.
@@ -554,10 +555,10 @@ relabeled):
   evaluation set other than these tranches (`dev.tsv`, `hard.tsv` and `imperative.tsv` included), and none by id, URL or
   archive.org identifier in the source table of any of those; the documents that the three new tranches use come from
   this pool and may be shared among those tranches (see "Documents")
-- Selection signal of `compound-head`: the WordSense Basic classifier (HMM tagger plus cue model), as in the hard
-  tranche; no signal for the other two tranches
-- WordSense commit: `6530de1928baf30f9a14446a54bfb5dd5f67b41c` (read only)
-- `DemaConsulting.WordSense.dll` SHA-256: `b96e0055664896983e311f626d41e5251a2dcf1a236d86f6ec50beaae6a746bf`
+- Selection signal of `compound-head`: the earlier DEMA Consulting Basic tagger (HMM tagger plus cue model), as in the
+  hard tranche; no signal for the other two tranches
+- DEMA Consulting source commit: `6530de1928baf30f9a14446a54bfb5dd5f67b41c` (read only)
+- SHA-256 of the DLL of that tagger: `b96e0055664896983e311f626d41e5251a2dcf1a236d86f6ec50beaae6a746bf`
 - `hmm.tsv` SHA-256: `f20d0952ab09b838c32fa56d4c14f45743db60d74db0fefaabea5150499ed6f1`
 - `tokens.tsv` SHA-256 (harness input, 289,335 units):
   `5b800937b439b53a54c76d270c23ca510a26967716c45f748aa31cd658a8b055`
@@ -735,7 +736,7 @@ labeler's, status `disputed`).
   targets over 157 head lemmas in 79 documents; 26 of the targets have an `-ing` head (36 of the 310 targets of both
   files, 11.6 percent; the registered limit is 25 percent). The controls are 45 sentences over 32 lemmas of the targets
   in which the same spelling is a verb.
-- **Selection signal:** the contested band of the pinned WordSense Basic classifier, `0.10 <= q < 0.97` of the
+- **Selection signal:** the contested band of the pinned earlier DEMA Consulting Basic tagger, `0.10 <= q < 0.97` of the
   noun-versus-verb mass of the head (computed once from a fixed table, `hmm.tsv`; no PartOfSpeech model), taken with the
   smallest `q` first. The development side of the pool had 17,502 frame hits (6,229 in the band) in 104,010 clean
   sentences; 800 target candidates over 431 lemmas and 80 control candidates were labeled; 265 targets were kept by the
@@ -810,7 +811,7 @@ non-federal creator, publisher or co-author.
   `77e6a5250877694ae67e36a5a133d6cff6f8e245864ed1434f9fab6114d2f2c2`
 - `tokens.tsv` SHA-256 (the units of the draft: 767,460):
   `4387679a975ee8ca005f8d9267ab38e2bc414ee888d907701e25cff2cd406e98`
-- WordSense commit and `DemaConsulting.WordSense.dll` SHA-256: `6530de1928baf30f9a14446a54bfb5dd5f67b41c`,
+- Source commit and DLL SHA-256 of the earlier DEMA Consulting Basic tagger: `6530de1928baf30f9a14446a54bfb5dd5f67b41c`,
   `b96e0055664896983e311f626d41e5251a2dcf1a236d86f6ec50beaae6a746bf`
 - `hmm.tsv` SHA-256 (the Basic classifier's noun and verb mass for every token of the text; `compound-head-2` only):
   `42c7588b9c01632a96749a1a14248e8bdf2cb1be64999e177bd657f288276edb`
@@ -920,9 +921,9 @@ exact tag.
 
 ### Selection Signal
 
-- **`deverbal-heads` and `step-lines`:** the contested band of the pinned WordSense Basic classifier, `0.10 <= q < 0.97`
-  of the noun-versus-verb mass of the judged word (class Noun for `deverbal-heads`, class Verb for `step-lines`; read
-  from a fixed table, `hmm.tsv`; no PartOfSpeech model), taken with the smallest `q` first.
+- **`deverbal-heads` and `step-lines`:** the contested band of the pinned earlier DEMA Consulting Basic tagger,
+  `0.10 <= q < 0.97` of the noun-versus-verb mass of the judged word (class Noun for `deverbal-heads`, class Verb for
+  `step-lines`; read from a fixed table, `hmm.tsv`; no PartOfSpeech model), taken with the smallest `q` first.
 - **`clause-verbs`:** the same mass for class Verb with the lower bound only, `0.10 <= q`, smallest `q` first.
 - **`defined-terms` and every control:** position and lexicon only; no band and no model.
 
@@ -970,12 +971,13 @@ and never a sentence.
   `b48d463364275182f4e704625d069b9c9ef06f48ca068405925c06ab0be142ae`; the tranches use 217 of the development documents
 - `tokens.tsv` SHA-256 (the units of the draft: 459,396, with the step units):
   `dfe0ba191496d53727c1dcea8d2d5e0841a7885a4ad9c489e7f8b81f6f7ef4aa`
-- WordSense commit and `DemaConsulting.WordSense.dll` SHA-256: `6530de1928baf30f9a14446a54bfb5dd5f67b41c`,
+- Source commit and DLL SHA-256 of the earlier DEMA Consulting Basic tagger: `6530de1928baf30f9a14446a54bfb5dd5f67b41c`,
   `b96e0055664896983e311f626d41e5251a2dcf1a236d86f6ec50beaae6a746bf`
 - `hmm.tsv` SHA-256 (the Basic classifier's noun and verb mass for every token of the text; `deverbal-heads`,
   `step-lines`, `clause-verbs`): `43432b1a2522bf6e85b7a6e380dfaa4d94a5b26a066e94fa0b8c127c9bf602f7`
-- `data/CONVENTIONS.md` SHA-256 as the labelers read it:
-  `42da154c60272dc9a105c5496fa3c8797cffa81cfb55d34505497b33520e5bb2`
+- `data/CONVENTIONS.md` SHA-256 (pinned by the tool; the file that the labelers read had SHA-256
+  `42da154c60272dc9a105c5496fa3c8797cffa81cfb55d34505497b33520e5bb2`, and only wording that names the corpus guideline
+  and the earlier tagger changed afterwards): `82314f02a6b35c18d31944780e713706f33c7b23fff26a204bd37683f2c43e96`
 
 ### Hand Check of the Technical Tranches
 

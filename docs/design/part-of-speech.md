@@ -122,8 +122,9 @@ package embeds as well (the *Embedded Model* system requirements cover it).
   after it (a mixture is an error, and a second application is refused). The corpora, the lexicon and the weights are
   built from the corrected files, and the tables stay as the provenance of the change; the generator check reverses the
   applied rows in a temporary copy to prove that the tables are still its output.
-- **Package license and third-party notice**: `PACKAGE-LICENSE.md` (the license of the package: the MIT code and the
-  CC BY data) and `THIRD-PARTY-NOTICES.md` (attribution and change statements, also for the weights), both packed at
+- **Package license and third-party notice**: the nuspec names `PACKAGE-LICENSE.md` as the license (it states the
+  expression `MIT AND CC-BY-4.0 AND CC-BY-3.0-US` and which license covers which part: the MIT code and the CC BY data);
+  `THIRD-PARTY-NOTICES.md` (attribution and change statements, also for the weights) is packed next to it; both are at
   the package root
 - **Build-time tools**: the Python scripts that import, check and regenerate the data, including the conventions
   linter (`check_conventions.py`), the generator of the mechanical part of the corrections overlay
@@ -198,7 +199,7 @@ counts):
   the weights are derived in part from them
 - **Open English WordNet** (CC BY 4.0, carrying the Princeton WordNet notice): word forms reduced to the lexicon
 - **Moby Part-of-Speech List** (public domain): word forms of the lexicon
-- **Open part-of-speech corpus of the WordSense project** (CC0 1.0 annotations; public-domain or CC0 sentences): the
+- **Open part-of-speech corpus authored by DEMA Consulting** (CC0 1.0 annotations; public-domain or CC0 sentences): the
   open training and evaluation data
 - **Tatoeba** (CC0 export) and **Project Gutenberg** (public domain in the United States): sentences of the silver data
 - **US federal-government instructional documents** (17 U.S.C. 105; Army, Navy, Agriculture, Forest Service, Bureau of
@@ -248,9 +249,9 @@ The data assets are protected by two release gates, which the data tests of the 
 
 - **License gate**: only CC0, CC BY, public-domain and project-licensed data is committed. Share-alike,
   non-commercial and no-derivatives data, UD English-EWT and CoNLL-U files are rejected. The package license
-  `PACKAGE-LICENSE.md` names every license that covers part of the package, because nuget.org accepts only license
-  expressions of licenses that the OSI or the FSF approve and `CC-BY-3.0-US` (MASC, which the weights and the lexicon
-  tags derive from) is neither.
+  `PACKAGE-LICENSE.md` states the expression `MIT AND CC-BY-4.0 AND CC-BY-3.0-US` and names every license that covers
+  part of the package, because nuget.org rejects a license expression that contains a license that is neither OSI
+  approved nor FSF libre, and `CC-BY-3.0-US` (MASC, which the weights and the lexicon tags derive from) is neither.
 - **Isolation gate**: no training document and no training sentence, of any length, appears in an evaluation set, so
   that measured accuracy is not inflated by training data. The data tools enforce it on the training side: a long match
   (a key of 25 or more letters and numbers) shows shared source text and excludes the whole training document; a shorter
@@ -313,7 +314,8 @@ workspace as tagging is used.
    retrains and compares in the build
 7. **Checks**: the tools write the leakage report and the checksum manifest
 8. **Notices**: `THIRD-PARTY-NOTICES.md` carries the attributions of the sources (the weights included), and
-   `PACKAGE-LICENSE.md` is the license of the package; the NuGet package includes both
+   `PACKAGE-LICENSE.md` is the license of the package (it states the expression and says which license covers which
+   part); the NuGet package includes both
 
 **Glossary support**: a `Glossary` is an immutable set of domain terms that a caller passes to a `Tag` call. The tagger
 finds the terms and gives their tokens hard (`TokenConstraint.Only`) or soft (`TokenConstraint.Prefer`) constraints, so

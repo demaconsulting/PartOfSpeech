@@ -5,13 +5,13 @@ development measure had 100 targets, and the real Title Case imperative headings
 follow-up, four products from NEW US federal public-domain documents, none of them used before, and a pilot that decides whether the imperative-heading work is
 worth scaling:
 
-  compound-head-2    development tranche (files data/eval/shapes-dev/compound-head-2*.tsv): shape n-compound-head-ambiguous, the contested band of the pinned WordSense Basic mass
+  compound-head-2    development tranche (files data/eval/shapes-dev/compound-head-2*.tsv): shape n-compound-head-ambiguous, the contested band of the pinned earlier DEMA Consulting Basic tagger mass
   headings-2         development tranche (data/eval/shapes-dev/headings-2*.tsv): shape heading-titlecase, kinds imperative | noun | proper (controls)
   compound-2         training source `compound2` (data/compound/compound-2*.tsv): every frame hit, a seeded order, no band
   headings-2-train   training source `headings2` (data/headings/headings-2*.tsv): strata imperative and the contrast stratum initial-noun
 
 No model of this project is used: the tool never calls a tagger, reads no weights and no prediction, and a data test scans its source for that (the only
-non-frame input is the Basic mass of the WordSense library, the pinned `hmm.tsv`, for the development band of compound-head-2, as in PR #18). It reuses the
+non-frame input is the Basic mass of the earlier DEMA Consulting Basic tagger, the pinned `hmm.tsv`, for the development band of compound-head-2, as in PR #18). It reuses the
 frozen blind-labeling commands of shapes_dev.py (`export`, `check-batches`, `validate-output`, `status`, `decide` with `--round`).
 
 THE PRE-REGISTERED RULE (committed before any document of this follow-up is fetched; the normative text is this docstring, the short form is in the trainer RUN-LOG.md,
@@ -134,8 +134,8 @@ MODEL_FREE = "no PartOfSpeech model, prediction or score is read"
 # R1 (stream H pilot stage): sources-draft.tsv (70 documents), tokens.tsv. HMM_SHA256 stays None until R3: hmm.tsv exists only for the compound-head-2 documents (stream C,
 # not yet sourced) and no pilot or heading command reads it. R3 re-pins the draft and tokens files for the extended document list (the stream H documents and their partition
 # are unchanged by it); the DEV share of stream H below is frozen at R1 and never changed.
-# R3 (this commit; stream C documents added, hmm-tags run, before any label other than the pilot): the pins name the extended document list (416 documents: stream H 103, stream C 313),
-# its tokens and the pinned WordSense Basic mass (`hmm.tsv`, WordSense commit 6530de19..., DLL b96e0055...). The pilot rows of R2 are byte-identical in the extended inputs (see the RUN-LOG).
+# R3 (this commit; stream C documents added, hmm.tsv produced, before any label other than the pilot): the pins name the extended document list (416 documents: stream H 103, stream C 313),
+# its tokens and the pinned earlier DEMA Consulting Basic tagger mass (`hmm.tsv`, DEMA Consulting source commit 6530de19..., DLL b96e0055...). The pilot rows of R2 are byte-identical in the extended inputs (see the RUN-LOG).
 # The DEV share of stream H (0.30) is frozen at R1; stream C 0.35 is frozen at R3.
 DRAFT_SHA256 = "77e6a5250877694ae67e36a5a133d6cff6f8e245864ed1434f9fab6114d2f2c2"
 TOKENS_SHA256 = "4387679a975ee8ca005f8d9267ab38e2bc414ee888d907701e25cff2cd406e98"
@@ -1033,7 +1033,7 @@ def select_headings_dev(items, candidates, seed=SEED):
 def header_lines(product):
     folder, corpus, sources = OUTPUT[product]
     if SIDE[product] == "dev":
-        selection = {"compound-head-2": "the contested band of the WordSense Basic classifier, hardest first",
+        selection = {"compound-head-2": "the contested band of the earlier DEMA Consulting Basic tagger, hardest first",
                      "headings-2": "Title Case heading, table-of-contents and step-title lines of federal documents, by position and lexicon only"}[product]
         shape = {"compound-head-2": COMPOUND_SHAPE, "headings-2": "heading-titlecase"}[product]
         return ["# corpus = DemaConsulting.PartOfSpeech shapes development set, %s tranche (UPOS), dev split" % product,

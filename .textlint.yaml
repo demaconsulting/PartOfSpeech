@@ -43,7 +43,9 @@ enableGlobDot: true
 
 # Project-specific technical terms and tool names
 words:
+  - cyclonedx
   - distinguishability
+  - sbommark
   - Sensmetry
   - Syside
   - ADJP
@@ -76,6 +78,7 @@ words:
   - Garay
   - guillemets
   - hashlib
+  - partofspeech
   - hconcat
   - HYPH
   - Intj
@@ -158,8 +161,6 @@ words:
   - WHADVP
   - WHNP
   - WNDB
-  - WORDSENSE
-  - wordsense
   - yamlfix
 
 # Exclude common build artifacts, dependencies, and vendored third-party code

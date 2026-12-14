@@ -62,6 +62,7 @@ never ship with it (the library has no runtime OTS items); they are the parts of
 - **ReqStream** — requirements traceability tool
 - **ReviewMark** — file review enforcement tool
 - **SarifMark** — SARIF report conversion tool
+- **SbomMark** — SBOM generation, verification, and conformance-check tool
 - **SonarMark** — SonarCloud quality report tool
 - **SonarScanner** — SonarCloud static analysis scanner
 - **SysML2Tools** — architecture model lint and diagram rendering tool
@@ -209,7 +210,7 @@ data/                           — Training corpora, evaluation sets, lexicon, 
 docs/evaluation/                — The evaluation record: thresholds, held-out results, how to read and reproduce them
 tools/data/                     — Build-time Python tools and their tests that produce, lint and check the data
 tools/LexiconCompiler/          — Build-time C# tool that compiles the lexicon and analyses tables into Resources/lexicon.bin
-PACKAGE-LICENSE.md              — The license of the NuGet package (MIT code and CC BY data), packed at the package root
+PACKAGE-LICENSE.md              — The license of the NuGet package (states the expression; MIT code and CC BY data), packed at the root
 THIRD-PARTY-NOTICES.md          — Third-party attribution and license notices, packed in the NuGet package
 ```
 

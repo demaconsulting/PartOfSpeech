@@ -5,7 +5,7 @@
 US federal public-domain text. They are TRAINING sources (use = training), written for one purpose: a consumer reported confident errors on exactly these
 shapes, and the shapes development set measures them (`n-compound-head-ambiguous` and `heading-titlecase`). Everything around the labeling is done by this
 tool; it never calls a model, reads no weights and no prediction: the tool imports no tagger, decoder, weights file or score, and a data test scans its
-source for that (test_compound_heading_data.py). No score of the WordSense Basic classifier is used either (the development tranche of the compound shape
+source for that (test_compound_heading_data.py). No score of the earlier DEMA Consulting Basic tagger is used either (the development tranche of the compound shape
 selected by that "contested band"; this source does not: the pool is every frame hit, in a seeded order).
 
 THE PRE-REGISTERED RULE (committed before any label of these sources exists; the commit is recorded in data/compound/README.md and data/headings/README.md)

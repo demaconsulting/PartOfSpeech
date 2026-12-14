@@ -18,9 +18,8 @@ TOOLS = os.path.join(ROOT, "tools", "data")
 PINS = os.path.join(TOOLS, "pins")
 CACHE = os.path.join(TOOLS, "cache")
 
-# The WordSense commit every WordSense-derived input is pinned to.
-WORDSENSE_COMMIT = "6530de1928baf30f9a14446a54bfb5dd5f67b41c"
-WORDSENSE_RAW = "https://raw.githubusercontent.com/demaconsulting/WordSense/" + WORDSENSE_COMMIT + "/"
+# The DEMA Consulting source commit every input of the pinned source files comes from.
+SOURCE_COMMIT = "6530de1928baf30f9a14446a54bfb5dd5f67b41c"
 
 UPOS = ("ADJ", "ADP", "ADV", "AUX", "CCONJ", "DET", "INTJ", "NOUN", "NUM", "PART", "PRON", "PROPN", "PUNCT",
         "SCONJ", "SYM", "VERB", "X")
@@ -100,16 +99,24 @@ def read_pins(name):
     return pins
 
 
-def wordsense_file(relpath, source_dir, sha256):
-    """Path of a pinned WordSense file: from a local checkout (hash verified) or downloaded into the cache."""
-    if source_dir:
-        path = os.path.join(source_dir, *relpath.split("/"))
-        actual = sha256_file(path)
-        if actual != sha256:
-            raise RuntimeError(relpath + ": SHA-256 " + actual + " does not match the pin " + sha256
-                               + " (is the checkout at commit " + WORDSENSE_COMMIT + "?)")
-        return path
-    return fetch(WORDSENSE_RAW + relpath, os.path.join(CACHE, "wordsense", *relpath.split("/")), sha256)
+def source_file(relpath, source_dir, sha256):
+    """Path of a pinned DEMA Consulting source file in a local directory (hash verified).
+
+    The pinned inputs are kept outside this repository: the directory is required (--source-dir).
+    """
+    if not source_dir:
+        raise RuntimeError("--source-dir is required: pass the directory that holds the pinned input files"
+                           " (DEMA Consulting source commit " + SOURCE_COMMIT + "), needed for " + relpath)
+    path = os.path.join(source_dir, *relpath.split("/"))
+    if not os.path.isfile(path):
+        raise RuntimeError(relpath + ": not found in " + source_dir
+                           + " (pass the directory that holds the pinned input files, source commit "
+                           + SOURCE_COMMIT + ")")
+    actual = sha256_file(path)
+    if actual != sha256:
+        raise RuntimeError(relpath + ": SHA-256 " + actual + " does not match the pin " + sha256
+                           + " (is the directory at source commit " + SOURCE_COMMIT + "?)")
+    return path
 
 
 # ---------------------------------------------------------------- sentence keys (leakage check)

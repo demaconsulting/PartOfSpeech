@@ -82,16 +82,16 @@ harder development file data/eval/shapes-dev/hard.tsv (with hard-sources.tsv and
 the contested cases of four shapes (n-compound-head, n-subject-initial, v-imperative-initial, v-after-modal; n-measure has no hard cases
 and stays valid with zero items). It has its own work folder W (for example W/hard) with the same layout as above, plus
 
-  W/hmm.tsv                    written by the harness tools/data/hmm-tags (see its README): the part-of-speech probability mass of every
-                               token from the WordSense Basic classifier (HMM tagger plus cue model), with the WordSense commit and the SHA-256 of
+  W/hmm.tsv                    produced outside this repository (numbers of an earlier DEMA Consulting Basic tagger): the part-of-speech probability
+                               mass of every token from that tagger (HMM tagger plus cue model), with the source commit and the SHA-256 of
                                the DLL that ran in its header; a sentence is found by its token sequence, a missing sentence is an error.
                                `read_hmm` refuses a file whose SHA-256 is not the pinned one (3014efd2..., the value in the README and RUN-LOG:
                                edited pNoun or pVerb cells are refused), whose commit or DLL SHA-256 is not the pinned one (6530de19..., b96e0055...), whose
                                input_sha256 is not the SHA-256 of the current W/tokens.tsv (exact: a tokens.tsv that gained rows needs a new
-                               hmm-tags run), or whose sentence count is not that of the single-sentence rows of tokens.tsv; no override
+                               tagger run), or whose sentence count is not that of the single-sentence rows of tokens.tsv; no override
 
 Selection rule (pre-registered; it is model-independent: no PartOfSpeech model file, decoder, prediction, error or score is read by this
-tool or by the harness, only the lexicon, the text and the WordSense Basic numbers). A sentence is a candidate when it passes the unchanged
+tool, only the lexicon, the text and the Basic tagger numbers). A sentence is a candidate when it passes the unchanged
 candidate filters (cleanliness, length, duplicates, document key hits, the held-out filter through `leakage.held_out_overlap_keys` only, the
 excluded sources) and is not a standard-tranche sentence: its sentence key is not one of data/eval/shapes-dev/dev.tsv (drop reason
 `equals-standard-tranche`) and, for a sentence of at least 10 words, less than 80% of its word 6-grams are contained in the standard
@@ -99,7 +99,7 @@ sentences of the same document (`near-standard-tranche`). For every shape:
 
   1. frame: `shape_hits` (the unchanged position and lexicon pre-selection; n-compound-head always with `--compound-strict`; the
      lexicon ambiguity of the target word, NOUN and VERB listed, is part of every frame);
-  2. contested band: q = the WordSense Basic mass of the shape's class (Noun for `n-*`, Verb for `v-*`) at the target;
+  2. contested band: q = the Basic tagger mass of the shape's class (Noun for `n-*`, Verb for `v-*`) at the target;
      eligible iff 0.10 <= q < 0.97 (BAND_MIN, BAND_MAX). q < 0.5 is the pure-disagreement part of the band. The floor spares labeling on
      candidates the model is nearly sure are the other class (mostly no instance of the shape); the ceiling drops near-certain easy cases;
   3. order: q ascending (hardest first), ties by `rank_of(seed, "hard", shape, sentence key)`; at most `--lemma-cap` (4) candidates per
@@ -253,8 +253,8 @@ TRANCHE_FILES = {"standard": ("dev.tsv", "sources.tsv"), "hard": ("hard.tsv", "h
 TRANCHE_ID = {"standard": "shapes-dev-%04d", "hard": "shapes-dev-hard-%04d"}
 HMM_FILE = "hmm.tsv"
 HMM_MAGIC = "# hmm-tags 1"
-HARD_WORDSENSE_COMMIT = "6530de1928baf30f9a14446a54bfb5dd5f67b41c"    # the classifier the hard-tranche rule is pre-registered on (README)
-HARD_WORDSENSE_DLL_SHA256 = "b96e0055664896983e311f626d41e5251a2dcf1a236d86f6ec50beaae6a746bf"
+HARD_SOURCE_COMMIT = "6530de1928baf30f9a14446a54bfb5dd5f67b41c"    # the source commit of the tagger the hard-tranche rule is pre-registered on (README)
+HARD_SOURCE_DLL_SHA256 = "b96e0055664896983e311f626d41e5251a2dcf1a236d86f6ec50beaae6a746bf"
 HARD_HMM_SHA256 = "3014efd2044702c82c02c3557bb47f56ed985537f0d3154393455b110b176a8c"   # the bytes of the hard profile's hmm.tsv (README, RUN-LOG)
 HARD_SHAPES = ("n-compound-head", "n-subject-initial", "v-imperative-initial", "v-after-modal")   # n-measure has no hard cases
 BAND_MIN, BAND_MAX = 0.10, 0.97                  # eligible iff BAND_MIN <= q < BAND_MAX (q = Basic model mass of the shape's class)
@@ -283,7 +283,7 @@ ROW_COLUMNS = ("sent_key", "index", "form", "tag", "status")
 SAMPLE_KEY_COLUMNS = ("item", "kind", "cand_id", "shape", "target", "shown_tag", "agreed_tag")
 USED_SOURCE_TABLES = ("open/sources.tsv", "eval/gold-v2/sources.tsv", "silver/sources.tsv", "masc/sources.tsv",
                       "masc/excluded-documents.tsv", "silver/excluded-documents.tsv")
-EXTRA_DOCUMENTS = ("wordsense-ste-probe",)
+EXTRA_DOCUMENTS = ("dema-ste-probe",)
 HEADER = [
     "# corpus = DemaConsulting.PartOfSpeech hard-shape development set (UPOS), dev split",
     "# license = CC0-1.0 for annotations and selection; sentences are US federal government works, US public domain or CC0, see sources.tsv",
@@ -300,7 +300,7 @@ HARD_HEADER = [
     "# status = unanimous | disputed (two blind model labelers; disputed = they differ, the tag is the first labeler's)",
     "# judged word = per sentence: shape (one of the hard shapes), role (target | control), target (zero-based token index), "
     "lemma, origin (real); the judged word is never disputed",
-    "# selection = the contested band of the WordSense Basic classifier, hardest first (see README.md); the gold is the agreement of two blind labelers",
+    "# selection = the contested band of the earlier DEMA Consulting Basic tagger, hardest first (see README.md); the gold is the agreement of two blind labelers",
     "# use = development only: select settings here, never train on it, never report it as a held-out figure",
 ]
 HEADERS = {"standard": HEADER, "hard": HARD_HEADER}
@@ -776,8 +776,8 @@ def _command_tokenize(args):
 # ---------------------------------------------------------------- hard tranche: Basic-model numbers and the standard tranche
 
 class HmmTable:
-    """The part-of-speech mass of the tokens of W/hmm.tsv (written by tools/data/hmm-tags): `meta` is its header, `rows` maps a token
-    sequence to [(POS, p_noun, p_verb)] per token. Only these numbers of the WordSense Basic classifier are read; no PartOfSpeech model."""
+    """The part-of-speech mass of the tokens of W/hmm.tsv (produced outside this repository): `meta` is its header, `rows` maps a token
+    sequence to [(POS, p_noun, p_verb)] per token. Only these numbers of the earlier DEMA Consulting Basic tagger are read; no PartOfSpeech model."""
 
     def __init__(self, meta, rows):
         self.meta = meta
@@ -787,7 +787,7 @@ class HmmTable:
         """[(POS, p_noun, p_verb)] of a token sequence; a sequence the harness did not tag is an error (never a default)."""
         found = self.rows.get(tuple(tokens))
         if found is None:
-            raise ValueError("hmm.tsv has no tags for a sentence of %d tokens (starting %r): run tools/data/hmm-tags again on tokens.tsv"
+            raise ValueError("hmm.tsv has no tags for a sentence of %d tokens (starting %r): produce hmm.tsv again with the pinned earlier Basic tagger on tokens.tsv"
                              % (len(tokens), " ".join(tokens[:6])))
         return found
 
@@ -812,16 +812,16 @@ def read_hmm(work, expected_sha256=None):
       the value recorded in the README and RUN-LOG pre-registration, when None): the header names the classifier and the input, but only the
       bytes pin the pNoun and pVerb cells that the band and the order of the candidates are computed from, so an edited file is refused first,
       before it is parsed. The parameter is for tests with a fixture file; the pin of the hard profile has no override on the command line;
-    - `# hmm-tags 1` magic; `wordsense_commit` == HARD_WORDSENSE_COMMIT (6530de1928baf30f9a14446a54bfb5dd5f67b41c) and
-      `wordsense_dll_sha256` == HARD_WORDSENSE_DLL_SHA256 (b96e0055664896983e311f626d41e5251a2dcf1a236d86f6ec50beaae6a746bf): a different
+    - `# hmm-tags 1` magic; `source_commit` == HARD_SOURCE_COMMIT (6530de1928baf30f9a14446a54bfb5dd5f67b41c) and
+      `dll_sha256` == HARD_SOURCE_DLL_SHA256 (b96e0055664896983e311f626d41e5251a2dcf1a236d86f6ec50beaae6a746bf): a different
       classifier build can give a different tranche and is refused (there is no override);
-    - `input_sha256` == SHA-256 of the bytes of the current W/tokens.tsv, which is exactly what tools/data/hmm-tags hashes (its --in file). The
-      check is exact on purpose: when tokenize adds rows to tokens.tsv, hmm-tags has to run again on the new file, so the tags and the tokens
+    - `input_sha256` == SHA-256 of the bytes of the current W/tokens.tsv, which is exactly what the run that produced hmm.tsv hashed (its input file). The
+      check is exact on purpose: when tokenize adds rows to tokens.tsv, the tagger has to run again on the new file, so the tags and the tokens
       the selector reads are always of one input;
-    - `sentences` == the number of lines of the file == the number of single-sentence rows with tokens in tokens.tsv (what hmm-tags tags)."""
+    - `sentences` == the number of lines of the file == the number of single-sentence rows with tokens in tokens.tsv (what the tagger tagged)."""
     path = shared_path(work, HMM_FILE)
     if not os.path.exists(path):
-        raise ValueError("%s is missing: run tools/data/hmm-tags on tokens.tsv (see its README)" % path)
+        raise ValueError("%s is missing: produce it outside this repository with the pinned earlier Basic tagger on tokens.tsv (see the README)" % path)
     pinned_bytes = HARD_HMM_SHA256 if expected_sha256 is None else expected_sha256
     with open(path, "rb") as handle:
         actual_bytes = hashlib.sha256(handle.read()).hexdigest()
@@ -842,14 +842,14 @@ def read_hmm(work, expected_sha256=None):
             cells = [parse_hmm_cell(cell) for cell in line.split("\t")]
             rows[tuple(c[0] for c in cells)] = [(c[1], c[2], c[3]) for c in cells]
             count += 1
-    for needed in ("wordsense_commit", "wordsense_dll_sha256", "input_sha256", "sentences"):
+    for needed in ("source_commit", "dll_sha256", "input_sha256", "sentences"):
         if needed not in meta:
             raise ValueError("%s: the header has no %s" % (path, needed))
     if meta["sentences"] != str(count):
         raise ValueError("%s: the header says %s sentences, the file has %d" % (path, meta["sentences"], count))
-    for name, pinned in (("wordsense_commit", HARD_WORDSENSE_COMMIT), ("wordsense_dll_sha256", HARD_WORDSENSE_DLL_SHA256)):
+    for name, pinned in (("source_commit", HARD_SOURCE_COMMIT), ("dll_sha256", HARD_SOURCE_DLL_SHA256)):
         if meta[name] != pinned:
-            raise ValueError("%s: %s is %s, the hard tranche is pre-registered on %s: run tools/data/hmm-tags with the pinned WordSense build"
+            raise ValueError("%s: %s is %s, the hard tranche is pre-registered on %s: produce hmm.tsv with the pinned earlier Basic tagger build"
                              % (path, name, meta[name], pinned))
     tokens_path = shared_path(work, "tokens.tsv")
     if not os.path.exists(tokens_path):
@@ -858,7 +858,7 @@ def read_hmm(work, expected_sha256=None):
         raw = handle.read()
     digest = hashlib.sha256(raw).hexdigest()
     if meta["input_sha256"] != digest:
-        raise ValueError("%s: input_sha256 %s is not the SHA-256 of the current tokens.tsv (%s): run tools/data/hmm-tags again on tokens.tsv"
+        raise ValueError("%s: input_sha256 %s is not the SHA-256 of the current tokens.tsv (%s): produce hmm.tsv again with the pinned earlier Basic tagger on tokens.tsv"
                          % (path, meta["input_sha256"], digest))
     tokenized = tagged_sentence_count(raw)
     if tokenized != count:
@@ -867,7 +867,7 @@ def read_hmm(work, expected_sha256=None):
 
 
 def tagged_sentence_count(raw):
-    """The number of sentences tools/data/hmm-tags tags from the bytes of a tokens.tsv: rows with a sentence count of 1 and at least one token."""
+    """The number of sentences that the earlier Basic tagger tags from the bytes of a tokens.tsv: rows with a sentence count of 1 and at least one token."""
     lines = re.split(r"\r\n|\r|\n", raw.decode("utf-8"))
     if lines and lines[-1] == "":
         lines.pop()                                  # File.ReadAllLines has no empty last line
@@ -1514,8 +1514,8 @@ def preference(shape, row, lex):
 def hard_candidate_report(rows, drops, rejected, problems, limits, draft, documents, considered, clean, frame_sizes, band_sizes, shapes, hard):
     """The report lines of the hard-tranche candidates: counts only (no text of any evaluation set), the Basic-model provenance, the band."""
     lines = ["# Candidates (hard tranche)", "", "Counts only; no text of any evaluation set.", "",
-             "Basic model numbers: WordSense commit %s, DLL sha256 %s, %s sentences tagged" % (
-                 hard.hmm.meta["wordsense_commit"], hard.hmm.meta["wordsense_dll_sha256"], hard.hmm.meta["sentences"]),
+             "Basic model numbers: source commit %s, DLL sha256 %s, %s sentences tagged" % (
+                 hard.hmm.meta["source_commit"], hard.hmm.meta["dll_sha256"], hard.hmm.meta["sentences"]),
              "contested band: %.2f <= q < %.2f (q = Basic model mass of the shape's class); q < %.1f is the pure-disagreement part"
              % (BAND_MIN, BAND_MAX, DISAGREE_Q), ""]
     lines += ["documents with text: %d, listed in the draft: %d, rejected: %d" % (len(documents), len(draft), len(rejected))]

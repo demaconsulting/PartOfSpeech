@@ -3,6 +3,7 @@ import contextlib
 import io
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -97,7 +98,7 @@ class CommittedAnalysesTests(unittest.TestCase):
     def test_header_counts_and_pinned_commit_match_the_table(self):
         self.assertEqual((len(self.analyses), sum(len(items) for items in self.analyses.values())), self.declared)
         header = [line for line in common.read_lines(os.path.join(common.DATA, "lexicon", "analyses.tsv")) if line.startswith("# ")]
-        self.assertTrue(any("pinned WordSense commit " + common.WORDSENSE_COMMIT in line for line in header))
+        self.assertTrue(any("pinned source commit " + common.SOURCE_COMMIT in line for line in header))
 
     def test_rows_ascend_by_utf8_bytes(self):
         spellings = [s.encode("utf-8") for s in self.analyses]
@@ -125,18 +126,32 @@ class CommittedAnalysesTests(unittest.TestCase):
         self.assertEqual(self.analyses["went"], [("VERB", "go", "Tense=Past")])
         self.assertEqual(self.analyses["'hood"], [("NOUN", "'hood", "Number=Sing")])
 
-    def test_rebuild_from_the_form_tables_equals_the_committed_table_when_the_cache_exists(self):
-        # Arrange: the form tables are pinned by hash and cached by the build; without the cache this test is skipped
-        pins = common.read_pins("wordsense-form.manifest.tsv")
-        cache = os.path.join(common.CACHE, "wordsense", "data", "form")
-        if not all(os.path.exists(os.path.join(cache, name)) for name in pins):
-            self.skipTest("the form table cache is not populated (python tools/data/build_lexicon.py --analyses-only fills it)")
+    def test_rebuild_from_the_form_tables_equals_the_committed_table_when_the_source_directory_is_given(self):
+        # Arrange: the form tables are pinned by hash and kept outside the repository; without the directory this test is skipped
+        source_dir = os.environ.get("PARTOFSPEECH_SOURCE_DIR")
+        if not source_dir:
+            self.skipTest("set PARTOFSPEECH_SOURCE_DIR to the directory that holds the pinned input files to run this rebuild")
         # Act
-        analyses = build_lexicon.build_analyses(build_lexicon.form_files(None), self.lexicon, build_lexicon.read_closed_class())
+        analyses = build_lexicon.build_analyses(build_lexicon.form_files(source_dir), self.lexicon, build_lexicon.read_closed_class())
         # Assert
         differences = build_lexicon.analyses_differences(build_lexicon.analyses_lines(analyses),
                                                          common.read_lines(os.path.join(common.DATA, "lexicon", "analyses.tsv")))
         self.assertEqual([], differences)
+
+    def test_tools_that_read_the_pinned_inputs_refuse_to_run_without_the_source_directory(self):
+        # Arrange: every mode of build_lexicon.py (the pin writer included) and the sweep of check_lexicon.py read or pin
+        # the form tables of the source directory, so each must stop at the argument parser with a usage message
+        tools = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        commands = (["build_lexicon.py", "--write-pins"], ["build_lexicon.py", "--analyses-only"],
+                    ["build_lexicon.py", "--check-analyses"], ["build_lexicon.py"], ["check_lexicon.py", "--sweep"])
+        for command in commands:
+            # Act
+            result = subprocess.run([sys.executable, os.path.join(tools, command[0])] + command[1:],
+                                    capture_output=True, text=True, timeout=120)
+            # Assert: exit code 2 of the argument parser, a message that names the option, and no traceback
+            self.assertEqual(2, result.returncode, command)
+            self.assertIn("--source-dir", result.stderr, command)
+            self.assertNotIn("Traceback", result.stderr, command)
 
     def test_license_check_accepts_the_committed_corrections(self):
         # Arrange and Act: run the license check of the staged corrections on the committed folder

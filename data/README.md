@@ -97,7 +97,7 @@ lexicon sources is in `masc/ATTRIBUTION.md` and in `THIRD-PARTY-NOTICES.md` at t
   sources and tranches have tags that language models wrote; no human reviewed them. Each README says so and gives the
   owner's CC0 dedication of labels and selection (not a claim on the underlying sentences). Nothing here is legal
   advice.
-- **Every file is reproducible.** Inputs are pinned by SHA-256 (WordSense commit
+- **Every file is reproducible.** Inputs are pinned by SHA-256 (DEMA Consulting source commit
   `6530de1928baf30f9a14446a54bfb5dd5f67b41c`, the MASC archive, UD files); outputs are sorted, UTF-8 without BOM, LF,
   NFC. `MANIFEST.tsv` lists the size, SHA-256 and record counts of every data file (Markdown files excluded).
 - **US English; evaluation data is never trained on.** The shapes development set is the one evaluation file that may be
@@ -112,11 +112,11 @@ lexicon sources is in `masc/ATTRIBUTION.md` and in `THIRD-PARTY-NOTICES.md` at t
 From the repository root, with the latest Python (standard library only):
 
 ```text
-python tools/data/import_open.py   --source-dir <WordSense checkout at the pinned commit>   # open/
-python tools/data/import_eval.py   --source-dir <WordSense checkout at the pinned commit>   # eval/ (not eval/shapes-dev/: see its README; built by tools/data/shapes_dev.py)
+python tools/data/import_open.py   --source-dir <directory of the pinned input files>        # open/
+python tools/data/import_eval.py   --source-dir <directory of the pinned input files>        # eval/ (not eval/shapes-dev/: see its README; built by tools/data/shapes_dev.py)
 python tools/data/fetch_ud_ewt.py fetch                                                     # cache for the leakage filter and the local UD evaluation (docs/evaluation/README.md)
 python tools/data/import_masc.py   [--archive penn-treebank.tgz]                            # masc/
-python tools/data/build_lexicon.py [--wordsense-dir <checkout>]                             # lexicon/lexicon.tsv (the silver derivation reads it; rebuilt after the corrections)
+python tools/data/build_lexicon.py --source-dir <directory of the pinned input files>        # lexicon/lexicon.tsv (the silver derivation reads it; rebuilt after the corrections)
 python tools/data/import_silver.py derive                                                   # silver/silver.tsv (the derivation; the corrections come after it)
 python tools/data/make_corrections.py                                                       # corrections/{mechanical,candidates,exceptions}.tsv; regenerates only in the pending state (--check is state-aware)
 python tools/data/corrections.py validate                                                   # the correction tables (adjudicated.tsv included) against the corpora (pending or applied)
@@ -125,16 +125,17 @@ python tools/data/imperative_data.py --work <work-folder> build                 
 python tools/data/compound_heading_data.py --work <work-folder> build --source compound|headings   # compound/ and headings/ (the work folder of the labeling: see their READMEs for the options; not part of the corrections)
 python tools/data/followup_data.py --work <work-folder> build --product compound-head-2|headings-2|compound-2|headings-2-train   # the second sources and the two follow-up tranches (work folder of the labeling; see the READMEs of compound/, headings/ and eval/shapes-dev/)
 python tools/data/technical_data.py --work <work-folder> build --product deverbal-heads|defined-terms|step-lines|clause-verbs|deverbal|terms|steps|clauses   # the four technical tranches and the four technical sources (work folder of the labeling; see the READMEs of technical/ and eval/shapes-dev/)
-python tools/data/build_lexicon.py [--wordsense-dir <checkout>]                             # lexicon/lexicon.tsv again, from the corrected corpora
+python tools/data/build_lexicon.py --source-dir <directory of the pinned input files>        # lexicon/lexicon.tsv again, from the corrected corpora
 python tools/data/check_lexicon.py                                                          # lexicon/coverage.tsv, COVERAGE.md
 python tools/data/check_leakage.py --write-report                                           # leakage-report.tsv, training-leakage-report.tsv
 python tools/data/check_conventions.py                                                      # linter, report only (--tier fix --enforce: fail on any fix-tier violation, as lint.ps1 does)
 python tools/data/make_manifest.py                                                          # MANIFEST.tsv
 ```
 
-`--source-dir` and `--wordsense-dir` are optional: without them the pinned files are downloaded into the git-ignored
-`tools/data/cache/`. The silver labeling itself (`import_silver.py export-spike`) is a documented one-off that needs the
-WordSense experiment's model output (`silver/README.md`). The importers write the uncorrected files (the pending state);
+`--source-dir` is required: the pinned input files are DEMA Consulting source files kept outside this repository, and
+the tools verify each one against its pinned SHA-256 (they never download them). The silver labeling itself
+(`import_silver.py export-spike`) is a documented one-off that needs the earlier DEMA Consulting model output
+(`silver/README.md`). The importers write the uncorrected files (the pending state);
 the corrections are applied after them, and every artifact that depends on the labels (the lexicon, then the weights) is
 built from the corrected files.
 
@@ -180,8 +181,8 @@ train, dev and test when the git-ignored cache is present.
    standard and the hard tranche with no shared document allowed; among themselves a shared document is reported, not
    gated, within one generation (first: three tranches, follow-up: two, technical: four) and gated across generations.
    The selection of the hard tranche, of `compound-head`, of `compound-head-2`, of `deverbal-heads`, of `step-lines` and
-   of `clause-verbs` used numeric output of the WordSense Basic classifier (same owner, run unmodified); nothing of
-   WordSense text, labels or data is copied.
+   of `clause-verbs` used numeric output of an earlier DEMA Consulting Basic tagger (run unmodified); nothing of
+   its text, labels or data is copied.
 
 **Result** (`python tools/data/check_leakage.py`; the committed `leakage-report.tsv` has every pair; UD English-EWT was
 fetched and included in this run): **0 document overlaps and 0 exact sentence overlaps** for every pair of training and
@@ -201,7 +202,7 @@ characters, such as `Thank you .`; 36 equal to a UD English-EWT dev sentence, 36
 `What should I do ?`), listed in `masc/dropped-sentences.tsv` (392 tokens); silver 27 Tatoeba sentences whose id is the
 id of an open dev or test sentence (found by the document rule), listed in `silver/excluded-documents.tsv`, 2 short
 Gutenberg sentences equal to UD English-EWT dev and train sentences (11 tokens), listed in
-`silver/dropped-sentences.tsv`, plus 1,840 documents that are removed against the WordSense evaluation sets
+`silver/dropped-sentences.tsv`, plus 1,840 documents that are removed against the DEMA Consulting evaluation sets
 (informational); imperative no document and 5 candidate sentences before labeling (1 equal to a set sentence and 4 near
 duplicates of shapes development sentences, counted in `imperative/dropped-sentences.tsv`); compound no document and 5
 candidate sentences before labeling (3 equal to and 2 near duplicates of shapes development sentences,

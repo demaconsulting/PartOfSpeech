@@ -1538,7 +1538,7 @@ class RegisteredConstantsTests(unittest.TestCase):
         frozen = {"DRAFT_SHA256": "b48d463364275182f4e704625d069b9c9ef06f48ca068405925c06ab0be142ae",
                   "TOKENS_SHA256": "dfe0ba191496d53727c1dcea8d2d5e0841a7885a4ad9c489e7f8b81f6f7ef4aa",
                   "HMM_SHA256": "43432b1a2522bf6e85b7a6e380dfaa4d94a5b26a066e94fa0b8c127c9bf602f7",
-                  "CONVENTIONS_SHA256": "42da154c60272dc9a105c5496fa3c8797cffa81cfb55d34505497b33520e5bb2"}
+                  "CONVENTIONS_SHA256": "82314f02a6b35c18d31944780e713706f33c7b23fff26a204bd37683f2c43e96"}
         for name, value in frozen.items():
             self.assertEqual(value, getattr(td, name), name)                                  # C6 re-froze the three inputs of the real work (RUN-LOG, "amendment A1 and DEV top-up")
             self.assertRegex(getattr(td, name), r"^[0-9a-f]{64}$")
@@ -1554,7 +1554,7 @@ class RegisteredConstantsTests(unittest.TestCase):
 # ================================================================ no model, and the rule in the docstring
 
 class NoModelTests(unittest.TestCase):
-    """The tool decides nothing with a PartOfSpeech model: it imports no tagger, weights or decoder. The only non-frame input is the Basic mass of the WordSense library (hmm.tsv)."""
+    """The tool decides nothing with a PartOfSpeech model: it imports no tagger, weights or decoder. The only non-frame input is the Basic mass of the earlier DEMA Consulting Basic tagger (hmm.tsv)."""
 
     def parsed(self):
         with open(td.__file__, encoding="utf-8") as handle:

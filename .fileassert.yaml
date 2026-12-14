@@ -264,6 +264,48 @@ tests:
               text:
                 - contains: 'type="file">PACKAGE-LICENSE.md</license>'
 
+  # --- SBOM GENERATION ---
+  # SbomMark embeds a CycloneDX 1.6 and an SPDX 2.3 SBOM in the package during `dotnet pack`. This
+  # test provides OTS evidence for SbomMark (docs/reqstream/ots/tools/sbommark.yaml) and runs with
+  # the package assertions in the build job, right after `dotnet sbommark verify` and
+  # `dotnet sbommark check` have passed on the package. The SBOMs also describe the third-party data
+  # that the embedded lexicon and weights are derived from (sbom-decoration.yaml in the project).
+
+  - name: SbomMark_NuGetPackageContainsSbom
+    description: "The DemaConsulting.PartOfSpeech package contains the SBOMs embedded by SbomMark, with the embedded data"
+    tags: [package-docs]
+    files:
+      - pattern: "src/DemaConsulting.PartOfSpeech/bin/Release/DemaConsulting.PartOfSpeech.*.nupkg"
+        count: 1
+        zip:
+          files:
+            - pattern: "_manifest/cyclonedx_1.6/manifest.cdx.json"
+              min: 1
+              max: 1
+              text:
+                - contains: "CycloneDX"
+                - contains: "pkg:nuget/DemaConsulting.PartOfSpeech@"
+                - contains: "Open English WordNet"
+                - contains: "Manually Annotated Sub-Corpus"
+                - contains: "Princeton WordNet"
+                - contains: "Moby Part-of-Speech List"
+                - contains: "PartOfSpeech embedded lexicon (lexicon.bin)"
+                - contains: "PartOfSpeech embedded tagger weights (weights.bin)"
+            - pattern: "_manifest/spdx_2.3/manifest.spdx.json"
+              min: 1
+              max: 1
+              text:
+                - contains: "SPDX-2.3"
+                - contains: "DemaConsulting.PartOfSpeech"
+                - contains: "Open English WordNet"
+                - contains: "Manually Annotated Sub-Corpus"
+                - contains: "Princeton WordNet"
+                - contains: "Moby Part-of-Speech List"
+                - contains: "PartOfSpeech embedded lexicon (lexicon.bin)"
+                - contains: "PartOfSpeech embedded tagger weights (weights.bin)"
+                - contains: "licenseConcluded"
+                - contains: "MIT AND CC-BY-4.0 AND CC-BY-3.0-US"
+
   # --- SONARSCANNER ANALYSIS ---
   # SonarScanner has no self-validation: after its 'end' step it must have written the report-task file that names
   # the analysis task it submitted to SonarCloud.

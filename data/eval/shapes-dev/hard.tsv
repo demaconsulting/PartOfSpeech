@@ -4,7 +4,7 @@
 # status = unanimous | disputed (two blind model labelers; disputed = they differ, the tag is the first labeler's)
 # status flags = a status may be followed by +foreign (word of another language) and +mentioned (word talked about, not used), in that order; a flag never changes the tag (data/CONVENTIONS.md)
 # judged word = per sentence: shape (one of the hard shapes), role (target | control), target (zero-based token index), lemma, origin (real); the judged word is never disputed
-# selection = the contested band of the WordSense Basic classifier, hardest first (see README.md); the gold is the agreement of two blind labelers
+# selection = the contested band of the earlier DEMA Consulting Basic tagger, hardest first (see README.md); the gold is the agreement of two blind labelers
 # use = development only: select settings here, never train on it, never report it as a held-out figure
 
 # sent_id = shapes-dev-hard-0001

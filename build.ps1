@@ -87,8 +87,7 @@ $RuntimeReads = [ordered]@{
 }
 
 # [PROJECT-SPECIFIC] The projects the scoped build knows: the library, the test project, the benchmarks (built, never
-# run), and the two build-time tools. tools/data/hmm-tags is a standalone harness outside the solution that no script
-# builds, so it is left out of the scan.
+# run), and the two build-time tools.
 $ProjectRoots = @('src', 'test', 'benchmarks', 'tools/DemaConsulting.PartOfSpeech.Trainer', 'tools/LexiconCompiler')
 
 # Test platform: global.json selects Microsoft.Testing.Platform with "test": { "runner": "Microsoft.Testing.Platform" };

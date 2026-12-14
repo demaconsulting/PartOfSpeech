@@ -158,7 +158,7 @@ jobs:
           JOB_ID="build-${OS_SHORT}"
           dotnet versionmark --capture --job-id "${JOB_ID}" \
             --output "artifacts/versionmark-${JOB_ID}.json" -- \
-            dotnet git dotnet-sonarscanner versionmark
+            dotnet git dotnet-sonarscanner versionmark sbommark
           echo "✓ Tool versions captured"
 
       # === CAPTURE OTS SELF-VALIDATION RESULTS ===
@@ -171,6 +171,12 @@ jobs:
           dotnet versionmark
           --validate
           --results artifacts/versionmark-self-validation-${{ matrix.os }}.trx
+
+      - name: Run SbomMark self-validation
+        run: >
+          dotnet sbommark
+          --validate
+          --results artifacts/sbommark-self-validation-${{ matrix.os }}.trx
 
       # === BUILD AND TEST ===
       # This section builds and tests the project.
@@ -264,6 +270,25 @@ jobs:
           --no-restore
           --configuration Release
           --property:PackageVersion="$VERSION"
+
+      - name: Verify and Check Library Package with SbomMark
+        shell: bash
+        run: |
+          # The SBOMs embedded by `dotnet pack` must still describe the package files (verify)
+          # and satisfy the NTIA 2021 minimum elements (check); either failing fails the build.
+          for nupkg in src/DemaConsulting.PartOfSpeech/bin/Release/*.nupkg; do
+            dotnet sbommark verify "$nupkg"
+            dotnet sbommark check "$nupkg" --profile ntia-2021
+          done
+
+      - name: Report BSI TR-03183-2 Status of Library Package with SbomMark
+        shell: bash
+        # Informational: BSI TR-03183-2 status stays visible in the log but never fails the job.
+        continue-on-error: true
+        run: |
+          for nupkg in src/DemaConsulting.PartOfSpeech/bin/Release/*.nupkg; do
+            dotnet sbommark check "$nupkg" --profile bsi-tr-03183-2
+          done
 
       # The package must carry the generated API reference (api/ inside the .nupkg).
       - name: Assert package contents

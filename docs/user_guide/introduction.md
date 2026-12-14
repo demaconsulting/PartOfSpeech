@@ -57,7 +57,9 @@ dotnet add package DemaConsulting.PartOfSpeech
 The package targets .NET Standard 2.0 (and so runs on every .NET version that implements it; on .NET Framework it is
 tested through the `net481` test target), .NET 8, .NET 9, .NET 10 and .NET 11. It has no package dependencies. The
 package also contains a Markdown API reference of the public API under its `api/` folder, generated from the XML
-documentation of the library.
+documentation of the library, and its software bills of materials (CycloneDX and SPDX) under `_manifest/`. Building
+and packing the library from source needs the .NET 10 SDK or later: the SbomMark generator that embeds the SBOMs
+runs on .NET 10 or later, even though the library itself supports the targets above.
 
 **The trained model is part of the package.** The package contains the tokenizer, the tagger, the file formats, the
 compiled word lexicon with the analyses of its spellings (762,836 bytes compressed) and the trained averaged-perceptron
@@ -913,9 +915,11 @@ An immutable set of tags: `Empty`, `All`, `Of(params Upos[])`, `Count`, `IsEmpty
 The code is MIT licensed. The package also embeds a lexicon and trained weights that are derived from third-party data,
 so its license is the file
 [PACKAGE-LICENSE.md](https://github.com/demaconsulting/PartOfSpeech/blob/main/PACKAGE-LICENSE.md), which is packed at
-the root of the NuGet package. It starts with the SPDX expression `MIT AND CC-BY-4.0 AND CC-BY-3.0-US`, states which
-license covers which part, and is used instead of a license expression because nuget.org accepts only expressions of
-licenses that the Open Source Initiative or the Free Software Foundation approve, which CC BY 3.0 US is not. The
+the root of the NuGet package. It states the expression `MIT AND CC-BY-4.0 AND CC-BY-3.0-US` and which license covers
+which part, and is used instead of a license expression because nuget.org rejects an expression with a license that is
+neither approved by the Open Source Initiative nor libre according to the Free Software Foundation, which CC BY 3.0 US
+is. The two Creative Commons licenses require attribution, so keep it and `THIRD-PARTY-NOTICES.md` with every copy of
+the package that you redistribute. The
 repository also holds open data for the 17 Universal POS tags: training corpora, a part-of-speech lexicon and evaluation
 sets, described in the [data folder](https://github.com/demaconsulting/PartOfSpeech/blob/main/data/README.md), each
 source with its origin, license and recipe, verified against checksums. The parts of the data that the library uses at
@@ -926,7 +930,10 @@ compound sources and the technical-text sources and which are embedded as a bina
 `tools/DemaConsulting.PartOfSpeech.Trainer` reproduces the weights from the committed data. The corpora and the
 evaluation sets are not shipped in the package. The attribution and license notices of the third-party data are in
 [THIRD-PARTY-NOTICES.md](https://github.com/demaconsulting/PartOfSpeech/blob/main/THIRD-PARTY-NOTICES.md), which is also
-packed at the root of the NuGet package.
+packed at the root of the NuGet package. The software bills of materials of the package (CycloneDX and SPDX, under
+`_manifest/`) list the embedded lexicon and weights as components with the third-party works that they are derived
+from (Open English WordNet, Princeton WordNet, MASC and the Moby Part-of-Speech List), each
+with its license; the description is in `src/DemaConsulting.PartOfSpeech/sbom-decoration.yaml`.
 
 ## Credits
 
@@ -938,11 +945,10 @@ packed at the root of the NuGet package.
   Princeton WordNet notice. Its word forms were reduced to a lexicon of spellings and the Universal POS tags they may
   carry, and to the base word, tag and features of each form (the analyses); the lexicon is embedded in the package in a
   compiled form.
-- **The open part-of-speech corpus** of the WordSense project (<https://github.com/demaconsulting/WordSense>), a related
-  project with taggers of its own: the annotations and the selection are CC0 1.0, and the sentences are public domain in
-  the United States or come from the Tatoeba CC0 export. The silver data (Tatoeba and Project Gutenberg text), the
-  imperative, compound, headings and technical-text training sources (text of US federal government documents;
-  17 U.S.C. 105) and the evaluation sets follow the same terms.
+- **The open part-of-speech corpus** authored by DEMA Consulting: the annotations and the selection are CC0 1.0, and the
+  sentences are public domain in the United States or come from the Tatoeba CC0 export. The silver data (Tatoeba and
+  Project Gutenberg text), the imperative, compound, headings and technical-text training sources (text of US federal
+  government documents; 17 U.S.C. 105) and the evaluation sets follow the same terms.
 
 **AI-generated annotations:** language models wrote the tags of the open corpus, of the silver data and of the
 imperative, compound, headings and technical-text sources, and no human has reviewed them.

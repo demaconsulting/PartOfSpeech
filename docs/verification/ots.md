@@ -26,6 +26,7 @@ scenarios.
 | ReqStream | Self-validation CLI suite plus pipeline evidence via --enforce traceability |
 | ReviewMark | Self-validation CLI suite plus pipeline evidence via review plan/report |
 | SarifMark | Self-validation CLI suite plus pipeline evidence via SARIF markdown report |
+| SbomMark | `sbommark verify` and `check` on the package plus a FileAssert assertion on the SBOMs embedded in it |
 | SonarMark | Self-validation CLI suite plus pipeline evidence via SonarCloud report |
 | SonarScanner | Pipeline evidence: FileAssert assertion on the submitted analysis task (no self-validation) |
 | SysML2Tools | Self-validation CLI suite plus pipeline evidence via lint and rendered SVGs |

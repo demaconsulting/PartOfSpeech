@@ -330,18 +330,20 @@ sections:
         title: >-
           The package shall name a combined license file instead of a license expression; the file shall start with the
           SPDX expression of the package, contain the MIT license text for the code, cover the embedded lexicon and
-          weights with their Creative Commons licenses, point to the third-party notice, and be packed at the package
-          root.
+          weights with their Creative Commons licenses and point to the third-party notice, and the file and the
+          third-party notice shall be packed at the package root.
         tags: [system]
         justification: |
           The package embeds data under CC BY 4.0 (the lexicon) and CC BY 3.0 US (the weights and the lexicon tags),
-          next to the MIT code. nuget.org accepts only license expressions of licenses that the Open Source Initiative
-          or the Free Software Foundation approve, and CC BY 3.0 US is neither (checked against the SPDX license list
-          data), so the expression "MIT AND CC-BY-4.0 AND CC-BY-3.0-US" would be rejected and plain "MIT" would
-          under-declare the embedded data. A package has either a license expression or a license file, so the file
-          names all licenses and keeps the SPDX expression on its first line for scanners.
+          next to the MIT code. nuget.org rejects a license expression that contains a license which is neither approved
+          by the Open Source Initiative nor libre according to the Free Software Foundation, and CC BY 3.0 US is neither
+          (SPDX license list), so the expression "MIT AND CC-BY-4.0 AND CC-BY-3.0-US" would fail the push and plain
+          "MIT" would under-declare the embedded data. A package has either a license expression or a license file, so
+          the file names all licenses and keeps the SPDX expression on its first line, and the SBOM concludes the same
+          expression for the package. The two Creative Commons licenses require attribution, so the notice with the
+          attribution is packed at the root and travels with every copy of the package.
         tests:
-          - PartOfSpeech_PackageLicense_ProjectFile_NamesLicenseFileAtPackageRoot
+          - PartOfSpeech_PackageLicense_ProjectFile_NamesLicenseFileAndPacksNotices
           - PartOfSpeech_PackageLicense_File_CoversCodeAndEmbeddedData
           - Package_LicenseFilesPackaged
 
@@ -849,17 +851,18 @@ sections:
       - id: PartOfSpeech-Data-ShapesDevHardSelectionIndependent
         title: >-
           The selection of the hard tranche of the hard-shape development set shall use no part of the PartOfSpeech
-          model: the builder and the harness that supplies the numbers of another model family shall name no weights
-          file, decoder, tagger or shapes evaluation, the harness shall have no reference to this library and shall not
-          be part of the solution, and the gold of the tranche shall come only from two blind labelers.
+          model: the builder shall name no weights file, decoder, tagger or shapes evaluation, the numbers of another
+          model family shall be produced outside the repository and the solution, and the gold of the tranche shall
+          come only from two blind labelers.
         tags: [system]
         justification: |
           A development tranche that was chosen where the tagger errs would measure the tagger against its own mistakes
           and make every later comparison with it optimistic or circular. The hard tranche is chosen by the contested
-          band of the WordSense Basic classifier (HMM tagger plus cue model), which is a different model family, so the
-          selection must be provably free of this library's model. The harness needs a binary that is not committed, so
-          it stays out of the solution, and no build, lint or CI step needs it. The data test scans the sources of the
-          pipeline; the rule itself is recorded in the README of the data set before any label of the tranche exists.
+          band of an earlier DEMA Consulting Basic tagger (HMM tagger plus cue model), which is a different model family,
+          so the selection must be provably free of this library's model. The numbers need a binary that is not
+          committed, so they are produced outside the repository, and no build, lint or CI step needs it. The data test
+          scans the source of the pipeline; the rule itself is recorded in the README of the data set before any label of
+          the tranche exists.
         tests:
           - PartOfSpeech_ShapesDevHard_Selection_UsesNoPartOfSpeechModel
 
@@ -873,7 +876,7 @@ sections:
         tags: [system]
         justification: |
           A development tranche that was chosen where the tagger errs would measure the tagger against its own mistakes.
-          The `compound-head` tranche uses the numbers of another model family (the pinned WordSense Basic mass), the
+          The `compound-head` tranche uses the numbers of another model family (the pinned earlier DEMA Consulting Basic tagger mass), the
           other two use position and lexicon only, and the rule, the pins and the quota gates were written before any
           label existed. The data test scans the source of the builder; the rule is recorded in its docstring, in the
           README of the data set and in the run log.
@@ -944,7 +947,7 @@ sections:
           The selection of the two follow-up development tranches and of the two follow-up training sources shall use no
           part of the PartOfSpeech model and shall not read a held-out set: the builder (`followup_data.py`) shall
           name no weights file, decoder, tagger or shapes evaluation and no probe file, the numbers of the contested
-          band of `compound-head-2` shall come from the pinned WordSense Basic classifier, and the gold shall come only
+          band of `compound-head-2` shall come from the pinned earlier DEMA Consulting Basic tagger, and the gold shall come only
           from two blind labelers.
         tags: [system]
         justification: |
@@ -1036,7 +1039,7 @@ sections:
           The selection of the four technical development tranches and of the four technical training sources shall use
           no part of the PartOfSpeech model and shall not read a held-out set: the tool (`technical_data.py`) and its
           frames (`technical_frames.py`) shall name no weights file, decoder, tagger or shapes evaluation and no probe
-          file, the numbers of the contested band shall come from the pinned WordSense Basic classifier, and the gold
+          file, the numbers of the contested band shall come from the pinned earlier DEMA Consulting Basic tagger, and the gold
           shall come only from two blind labelers.
         tags: [system]
         justification: |

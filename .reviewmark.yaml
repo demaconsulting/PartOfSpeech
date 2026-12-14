@@ -8,7 +8,7 @@
 needs-review:
   - "README.md"                   # Root README file
   - "THIRD-PARTY-NOTICES.md"      # Third-party attribution and license notices (packed in the NuGet package)
-  - "PACKAGE-LICENSE.md"          # License of the NuGet package: MIT code and CC BY data (packed in the package)
+  - "PACKAGE-LICENSE.md"          # Which license covers which part of the NuGet package (packed in the package)
   - "requirements.yaml"           # Root requirements file
   - "**/*.cs"                     # All C# source and test files
   - "tools/DemaConsulting.PartOfSpeech.Trainer/**/*.md"    # Trainer documentation and run log
@@ -31,7 +31,6 @@ needs-review:
   - "tools/DemaConsulting.PartOfSpeech.Trainer/beta3-tech-audit/audit_runs.py"
   - "tools/data/**/*.py"         # Build-time Python tools of the data assets, and their tests
   - "tools/data/README.md"       # Documentation of the data tools
-  - "tools/data/hmm-tags/README.md"  # Standalone WordSense Basic tagging harness (not in the solution)
   - "tools/data/tests/status-cases.tsv"  # Shared parity cases of the corpus status cell (Python and C# tests)
   - "tools/data/tests/sentence-key-cases.tsv"  # Shared parity cases of the sentence key (Python and C# tests)
   - "tools/data/tests/corrections-cases.tsv"  # Shared row cases of the corrections overlay (Python and C# tests)
@@ -452,8 +451,6 @@ reviews:
       - "tools/data/technical_frames.py"                            # frames of the technical-text shapes S1 to S4
       - "tools/data/technical_data.py"                              # technical-text builder and S2 pilot
       - "tools/data/term_divergence.py"                             # defined-terms detector and its count commands
-      - "tools/data/hmm-tags/README.md"                             # hard tranche harness: usage, format, pinned build
-      - "tools/data/hmm-tags/Program.cs"                            # hard tranche harness: WordSense Basic tags
       - "tools/data/tests/test_common.py"                           # tests of the shared helpers
       - "tools/data/tests/test_shapes_dev.py"                       # tests of the development set builder
       - "tools/data/tests/test_shapes_dev_hard.py"                  # tests of the hard tranche
@@ -590,6 +587,14 @@ reviews:
       - "docs/reqstream/ots/tools/sarifmark.yaml"                                # OTS requirements
       - "docs/design/ots/tools/sarifmark.md"                                     # OTS integration design
       - "docs/verification/ots/tools/sarifmark.md"                              # OTS verification
+
+  # OTS-SbomMark Review (one per OTS item)
+  - id: OTS-SbomMark
+    title: Review that SbomMark Provides Required Functionality
+    paths:
+      - "docs/reqstream/ots/tools/sbommark.yaml"                                 # OTS requirements
+      - "docs/design/ots/tools/sbommark.md"                                      # OTS integration design
+      - "docs/verification/ots/tools/sbommark.md"                                # OTS verification
 
   # OTS-SonarMark Review (one per OTS item)
   - id: OTS-SonarMark

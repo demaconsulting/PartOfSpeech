@@ -9,7 +9,7 @@
   "devFiles": [
     {
       "path": "open/dev.tsv",
-      "sha256": "8caa822515cee179093f068ff4ea7fa62714830d4c50de696bd4403037fc05c7"
+      "sha256": "490b45c2b868ecb685b82addefb181c54214e0981f6d4d92513072df00f1943f"
     },
     {
       "path": "eval/gold-v2/dev.tsv",

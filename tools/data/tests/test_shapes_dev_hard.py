@@ -106,8 +106,8 @@ class HardFolder(base.MiniFolder):
             if input_sha is None:
                 with open(os.path.join(self.root, "tokens.tsv"), "rb") as handle:
                     input_sha = hashlib.sha256(handle.read()).hexdigest()
-            lines = [sd.HMM_MAGIC + ": fixture", "# wordsense_commit = " + (commit or sd.HARD_WORDSENSE_COMMIT),
-                     "# wordsense_dll_sha256 = " + (dll or sd.HARD_WORDSENSE_DLL_SHA256), "# input_sha256 = " + input_sha,
+            lines = [sd.HMM_MAGIC + ": fixture", "# source_commit = " + (commit or sd.HARD_SOURCE_COMMIT),
+                     "# dll_sha256 = " + (dll or sd.HARD_SOURCE_DLL_SHA256), "# input_sha256 = " + input_sha,
                      "# sentences = %d" % len(sentences if sentences is not None else texts)]
         for text in (sentences if sentences is not None else texts):
             cells = []
@@ -136,7 +136,7 @@ class HardFolder(base.MiniFolder):
 class HmmFileTests(HardFolder):
     def test_the_header_and_the_cells_are_read_and_a_token_may_contain_a_pipe(self):
         table = sd.read_hmm(self.work)
-        self.assertEqual(sd.HARD_WORDSENSE_COMMIT, table.meta["wordsense_commit"])
+        self.assertEqual(sd.HARD_SOURCE_COMMIT, table.meta["source_commit"])
         tokens = base.simple_tokens(FRAME_DOC[0])
         self.assertAlmostEqual(0.6, table.q(tokens, 2, "Noun"))
         self.assertAlmostEqual(0.4, table.q(tokens, 2, "Verb"))
@@ -199,7 +199,7 @@ class HmmFileTests(HardFolder):
         os.remove(path)
         with self.assertRaises(ValueError) as caught:
             sd.read_hmm(self.work)
-        self.assertIn("hmm-tags", str(caught.exception))
+        self.assertIn("outside this repository", str(caught.exception))
 
     def test_a_sentence_without_tags_is_an_error_and_never_a_default(self):
         with self.assertRaises(ValueError) as caught:
@@ -217,8 +217,8 @@ class HmmFileTests(HardFolder):
         self.assertEqual(0.0, table.q(["#", "2", "."], 0, "Noun"))
 
     def test_the_pinned_classifier_is_required_and_there_is_no_override(self):
-        for options, name in (({"commit": "c" * 40}, "wordsense_commit"), ({"dll": "d" * 64}, "wordsense_dll_sha256"),
-                              ({"commit": sd.HARD_WORDSENSE_COMMIT[:-1] + "0"}, "wordsense_commit")):
+        for options, name in (({"commit": "c" * 40}, "source_commit"), ({"dll": "d" * 64}, "dll_sha256"),
+                              ({"commit": sd.HARD_SOURCE_COMMIT[:-1] + "0"}, "source_commit")):
             self.write_hmm(self.texts, **options)
             with self.assertRaises(ValueError) as caught:
                 sd.read_hmm(self.work)
@@ -227,7 +227,7 @@ class HmmFileTests(HardFolder):
             with self.assertRaises(ValueError):
                 self.collect()
         self.write_hmm(self.texts)
-        self.assertEqual(sd.HARD_WORDSENSE_DLL_SHA256, sd.read_hmm(self.work).meta["wordsense_dll_sha256"])
+        self.assertEqual(sd.HARD_SOURCE_DLL_SHA256, sd.read_hmm(self.work).meta["dll_sha256"])
 
     def test_the_input_hash_must_be_that_of_the_current_tokens_file(self):
         self.write_hmm(self.texts, input_sha="0" * 64)
@@ -236,7 +236,7 @@ class HmmFileTests(HardFolder):
         self.assertIn("input_sha256", str(caught.exception))
         self.write_hmm(self.texts)
         sd.read_hmm(self.work)                                                      # the matching hash is accepted
-        self.write_tokens(self.texts + ["Extra words here ."])                       # tokens.tsv grew after hmm-tags ran: tag again
+        self.write_tokens(self.texts + ["Extra words here ."])                       # tokens.tsv grew after the tagger ran: tag again
         with self.assertRaises(ValueError) as caught:
             sd.read_hmm(self.work)
         self.assertIn("input_sha256", str(caught.exception))
@@ -316,8 +316,8 @@ class SelectionRuleTests(HardFolder):
     def test_the_report_lists_the_provenance_and_the_band_table(self):
         _, report = self.collect(lemma_cap=9)
         text = "\n".join(report)
-        self.assertIn("WordSense commit " + sd.HARD_WORDSENSE_COMMIT, text)
-        self.assertIn("DLL sha256 " + sd.HARD_WORDSENSE_DLL_SHA256, text)
+        self.assertIn("source commit " + sd.HARD_SOURCE_COMMIT, text)
+        self.assertIn("DLL sha256 " + sd.HARD_SOURCE_DLL_SHA256, text)
         self.assertRegex(text, r"\| v-after-modal \| \d+ \| \d+ \| 300 \| ")
         self.assertRegex(text, r"\| n-subject-initial \| \d+ \| \d+ \| all \| ")
 
@@ -993,24 +993,18 @@ class IndependenceTests(unittest.TestCase):
 
     def sources(self):
         tools = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        paths = [os.path.join(tools, "shapes_dev.py")]
-        harness = os.path.join(tools, "hmm-tags")
-        paths += [os.path.join(harness, name) for name in sorted(os.listdir(harness)) if name.endswith((".cs", ".csproj"))]
-        return paths
+        return [os.path.join(tools, "shapes_dev.py")]
 
-    def test_the_builder_and_the_harness_never_name_a_model_file_decoder_or_the_evaluator(self):
+    def test_the_builder_never_names_a_model_file_decoder_or_the_evaluator(self):
         for path in self.sources():
             with open(path, encoding="utf-8") as handle:
                 text = handle.read()
             for word in self.FORBIDDEN:
                 self.assertNotIn(word, text, "%s mentions %s" % (os.path.basename(path), word))
 
-    def test_the_harness_has_no_reference_to_the_partofspeech_library_and_is_not_in_the_solution(self):
+    def test_the_basic_tagger_numbers_are_made_outside_the_repository_and_the_solution_has_no_harness(self):
         tools = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        with open(os.path.join(tools, "hmm-tags", "WordSenseBasicTags.csproj"), encoding="utf-8") as handle:
-            project = handle.read()
-        self.assertNotIn("ProjectReference", project)
-        self.assertNotIn("DemaConsulting.PartOfSpeech", project)
+        self.assertFalse(os.path.exists(os.path.join(tools, "hmm-tags")))
         with open(os.path.join(common.ROOT, "PartOfSpeech.slnx"), encoding="utf-8") as handle:
             self.assertNotIn("hmm-tags", handle.read())
 

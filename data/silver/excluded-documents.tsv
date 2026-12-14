@@ -1,5 +1,5 @@
 # Silver documents left out because a sentence of the document is also in an evaluation set or in the open training split
-# (only ids, never text). Part 1: the selection run of the spike (sets of the WordSense corpus folder, informational);
+# (only ids, never text). Part 1: the selection run of the spike (sets of the DEMA Consulting corpus folder, informational);
 # part 2: this repository's own check (evaluation sets of data/eval, open dev/test, UD English-EWT when fetched, open train).
 # columns = document_id, set, matching_sentences, part
 gutenberg-7194	open-build	-	spike-selection

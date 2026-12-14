@@ -81,6 +81,21 @@ sections:
           - PartOfSpeech-OTS-CanvasNet-PandocFilter
           - PartOfSpeech-OTS-CanvasNet-Render
 
+      - id: Quality-SupplyChainTransparency
+        title: >-
+          The package shall embed accurate, verifiable CycloneDX and SPDX software bills of materials
+          that meet the NTIA minimum elements and name the third-party data embedded in it.
+        tags: [quality]
+        justification: |
+          Consumers of the library scan its package for the components it contains, so the
+          software bills of materials embedded in the NuGet package must describe its files,
+          dependencies and embedded third-party data accurately, can be verified against the
+          package, and carry the NTIA 2021 minimum elements. This grouping requirement links the
+          OTS requirement that provides that to the quality root so it participates in orphan
+          detection without being falsely reported as disconnected from library functionality.
+        children:
+          - PartOfSpeech-OTS-SbomMark
+
       - id: Quality-RequirementsTraceability
         title: >-
           The repository shall rely on ReqStream and FileAssert to validate
