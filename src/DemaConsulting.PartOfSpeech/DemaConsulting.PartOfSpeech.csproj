@@ -60,20 +60,49 @@
     <PolyArgumentExceptions>true</PolyArgumentExceptions>
 
     <!-- SBOM Configuration -->
-    <GenerateSBOM>true</GenerateSBOM>
-    <SBOMPackageName>$(PackageId)</SBOMPackageName>
-    <SBOMPackageVersion>$(Version)</SBOMPackageVersion>
-    <SBOMPackageSupplier>Organization: $(Company)</SBOMPackageSupplier>
+    <!-- SbomMark embeds a CycloneDX 1.6 and an SPDX 2.3 SBOM under _manifest/ in the package during
+         `dotnet pack`. The package id and version come from the nuspec and the supplier defaults to
+         the authors, so no SBOM property is needed here.
+         - SbomMarkConformance selects the conformance profile evaluated while packing; it matches the
+           NTIA 2021 profile that the build workflow gates on, which keeps the pack free of the noisier
+           default BSI TR-03183-2 findings (the workflow still reports that status, informationally). -->
+    <SbomMarkConformance>ntia-2021</SbomMarkConformance>
+
+    <!-- sbom-decoration.yaml describes the third-party data that the embedded lexicon and weights are derived from
+         (Open English WordNet, Princeton WordNet, MASC, the Moby list and the WordSense form tables): it is not in the
+         restore graph, because the data is compiled into the assembly. -->
+    <SbomMarkDecorationFile>sbom-decoration.yaml</SbomMarkDecorationFile>
+
+    <!-- A stale license review (SBM3046, SBM3049) is a visible warning, not a failed build or dependency bump. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);SBM3046;SBM3049</WarningsNotAsErrors>
   </PropertyGroup>
 
   <!-- Build Tool Dependencies -->
   <ItemGroup>
-    <PackageReference Include="Microsoft.Sbom.Targets" Version="4.1.13" PrivateAssets="All" />
+    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.1.0-beta.4" PrivateAssets="All" />
     <PackageReference Include="Polyfill" Version="11.4.5" PrivateAssets="All" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.403" PrivateAssets="All" />
     <!-- Build-time only: PrivateAssets="All" keeps the documentation generator out of any
          package that consumes this library. -->
     <PackageReference Include="DemaConsulting.ApiMark.MSBuild" Version="0.5.12" PrivateAssets="All" />
+  </ItemGroup>
+
+  <!-- Reviewed license conclusions (license register 2026-12-13) -->
+  <!-- A package that ships in the SBOM needs a concluded license (BSI TR-03183-2); SbomMark never invents one, so
+       each third-party package that this project ships has an SbomMarkConclude item with the result of its review.
+       Version is the reviewed major range, and Declared is the license that the package declared at review: the item
+       is applied only while the package still declares it. Polyfill is the only third-party package that
+       PartOfSpeech ships (it is source only, compiled into the netstandard2.0 assembly; no package dependency reaches
+       consumers). The third-party data in the embedded resources is not a package: sbom-decoration.yaml states it.
+       Remove the item if the package is removed. -->
+  <ItemGroup Label="Reviewed license conclusions (license register 2026-12-13)">
+    <SbomMarkConclude Include="Polyfill" Version="[11.0.0, 12.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream license.txt at 11.4.5 (MIT text); source-only reviewed 2026-12-13" />
+  </ItemGroup>
+
+  <!-- The embedded data components of sbom-decoration.yaml carry the version of the package. -->
+  <ItemGroup>
+    <SbomMarkDecorationVariable Include="package-version" Value="$([MSBuild]::ValueOrDefault('$(PackageVersion)', '$(Version)'))" />
   </ItemGroup>
 
   <!-- Code Analysis Dependencies -->
