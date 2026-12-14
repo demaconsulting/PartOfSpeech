@@ -806,7 +806,7 @@ class NoModelTests(unittest.TestCase):
         docstring = ast.get_docstring(tree, clean=False)
         strings = [node.value for node in ast.walk(tree) if isinstance(node, ast.Constant) and isinstance(node.value, str) and node.value != docstring]
         joined = "\n".join(strings).lower()
-        for forbidden in ("weights.bin", "dotnet", "partofspeech.trainer", "partofspeech.dll", "hmm", "eval-arm", ".dll", "wordsense", "probe.tsv", "decoder",
+        for forbidden in ("weights.bin", "dotnet", "partofspeech.trainer", "partofspeech.dll", "hmm", "eval-arm", ".dll", "probe.tsv", "decoder",
                           "eval-shapes", "shapes-tokenize"):
             self.assertNotIn(forbidden, joined, forbidden)
 

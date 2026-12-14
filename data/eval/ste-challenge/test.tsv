@@ -2,11 +2,11 @@
 # license = CC0-1.0 (project-written sentences dedicated to the public domain by the project owner)
 # columns = form, upos, status
 # status = unanimous | disputed | unchecked
-# origin = WordSense commit 6530de1928baf30f9a14446a54bfb5dd5f67b41c, corpus/open/targeted/data/test.tsv, sha256 3f551971491dfa494d2d2a65dd0370fd2a92825ad42a471c428ea9e9c8650d45
+# origin = DEMA Consulting source commit 6530de1928baf30f9a14446a54bfb5dd5f67b41c, corpus/open/targeted/data/test.tsv, sha256 3f551971491dfa494d2d2a65dd0370fd2a92825ad42a471c428ea9e9c8650d45
 # use = evaluation only; report separately, never merge into a headline number
 
-# sent_id = wordsense-ste-probe-s1
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s1
+# source_id = dema-ste-probe
 # text = Mount the Theta Arm to the Gantry Robot.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -20,8 +20,8 @@ Gantry	NOUN	unanimous
 Robot	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s2
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s2
+# source_id = dema-ste-probe
 # text = Install the seal (P/N 4471-20) in the Hydraulic Pump Assembly.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -41,8 +41,8 @@ Pump	NOUN	unanimous
 Assembly	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s3
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s3
+# source_id = dema-ste-probe
 # text = Remove the Main Control Panel from the frame.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -56,8 +56,8 @@ the	DET	unanimous
 frame	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s4
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s4
+# source_id = dema-ste-probe
 # text = Check the oil level.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -67,8 +67,8 @@ oil	NOUN	unanimous
 level	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s5
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s5
+# source_id = dema-ste-probe
 # text = Torque the bolts to 25 N·m.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -82,8 +82,8 @@ N	NOUN	unanimous
 m	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s6
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s6
+# source_id = dema-ste-probe
 # text = Clean the surface with a dry cloth.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -96,8 +96,8 @@ dry	ADJ	unanimous
 cloth	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s7
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s7
+# source_id = dema-ste-probe
 # text = Lift the Z-Axis Carriage with a hoist.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -110,8 +110,8 @@ a	DET	unanimous
 hoist	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s8
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s8
+# source_id = dema-ste-probe
 # text = Turn the knob clockwise until it stops.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -124,8 +124,8 @@ it	PRON	unanimous
 stops	VERB	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s9
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s9
+# source_id = dema-ste-probe
 # text = Set the pressure to 3000 psi.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -137,8 +137,8 @@ to	ADP	unanimous
 psi	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s10
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s10
+# source_id = dema-ste-probe
 # text = Lock the Theta Arm in position.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -150,8 +150,8 @@ in	ADP	unanimous
 position	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s11
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s11
+# source_id = dema-ste-probe
 # text = Support the load with a jack.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -163,8 +163,8 @@ a	DET	unanimous
 jack	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s12
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s12
+# source_id = dema-ste-probe
 # text = Position the bearing in the housing.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -176,8 +176,8 @@ the	DET	unanimous
 housing	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s13
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s13
+# source_id = dema-ste-probe
 # text = Attach the cable to the Gantry Robot.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -190,8 +190,8 @@ Gantry	NOUN	unanimous
 Robot	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s14
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s14
+# source_id = dema-ste-probe
 # text = Record the readings in the log.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -203,8 +203,8 @@ the	DET	unanimous
 log	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s15
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s15
+# source_id = dema-ste-probe
 # text = Do not touch the hot surface.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -216,8 +216,8 @@ hot	ADJ	unanimous
 surface	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s16
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s16
+# source_id = dema-ste-probe
 # text = WARNING: Do not operate the motor without the guard.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -233,8 +233,8 @@ the	DET	unanimous
 guard	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s17
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s17
+# source_id = dema-ste-probe
 # text = Make sure that the valve is closed.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -247,8 +247,8 @@ is	VERB	unanimous
 closed	ADJ	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s18
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s18
+# source_id = dema-ste-probe
 # text = Make sure that the arm does not touch the frame.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -264,8 +264,8 @@ the	DET	unanimous
 frame	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s19
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s19
+# source_id = dema-ste-probe
 # text = If the indicator light comes on, stop the motor.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -281,8 +281,8 @@ the	DET	unanimous
 motor	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s20
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s20
+# source_id = dema-ste-probe
 # text = Flush the system with clean fluid.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -294,8 +294,8 @@ clean	ADJ	unanimous
 fluid	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s21
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s21
+# source_id = dema-ste-probe
 # text = Bleed the air from the brake line.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -308,8 +308,8 @@ brake	NOUN	unanimous
 line	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s22
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s22
+# source_id = dema-ste-probe
 # text = Tap the housing lightly to seat the bearing.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -323,8 +323,8 @@ the	DET	unanimous
 bearing	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s23
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s23
+# source_id = dema-ste-probe
 # text = Run the pump for 5 minutes.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -336,8 +336,8 @@ for	ADP	unanimous
 minutes	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s24
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s24
+# source_id = dema-ste-probe
 # text = Connect the lead to the terminal.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -349,8 +349,8 @@ the	DET	unanimous
 terminal	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s25
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s25
+# source_id = dema-ste-probe
 # text = Do not use a damaged seal.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -362,8 +362,8 @@ damaged	ADJ	unanimous
 seal	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s26
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s26
+# source_id = dema-ste-probe
 # text = Tighten the nut by hand, then torque it to 12 N·m.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -383,8 +383,8 @@ N	NOUN	unanimous
 m	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s27
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s27
+# source_id = dema-ste-probe
 # text = Apply grease to the mount.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -395,8 +395,8 @@ the	DET	unanimous
 mount	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s28
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s28
+# source_id = dema-ste-probe
 # text = Remove the mount from the Theta Arm.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -409,8 +409,8 @@ Theta	NOUN	unanimous
 Arm	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s29
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s29
+# source_id = dema-ste-probe
 # text = Check that the seal is not cracked.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -423,8 +423,8 @@ not	PART	unanimous
 cracked	ADJ	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s30
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s30
+# source_id = dema-ste-probe
 # text = Set the Hydraulic Pump Assembly to the OFF position.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -439,8 +439,8 @@ OFF	ADJ	unanimous
 position	NOUN	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s31
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s31
+# source_id = dema-ste-probe
 # text = Mount the robot arm and slide it home.
 # selection = genre=technical-instructions
 # query = written:ste-probe
@@ -454,8 +454,8 @@ it	PRON	unanimous
 home	ADV	unanimous
 .	PUNCT	unanimous
 
-# sent_id = wordsense-ste-probe-s32
-# source_id = wordsense-ste-probe
+# sent_id = dema-ste-probe-s32
+# source_id = dema-ste-probe
 # text = Mount the wild horse and ride it home.
 # selection = genre=technical-instructions
 # query = written:ste-probe

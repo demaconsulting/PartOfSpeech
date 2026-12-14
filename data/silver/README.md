@@ -22,9 +22,9 @@ signal; the tag is `_`). Tokens are counted after the contraction split of the c
 - **Sentences:** CC0 (Tatoeba) or public domain in the United States (Gutenberg) per `sources.tsv`. The Gutenberg
   selection rule: English, a single named author born 1790 or later and dead by 1930, no translator, a landing page that
   states "Public domain in the USA", no year after 1930 in the front matter, header, footer and every paragraph that
-  mentions Gutenberg, an e-book or a transcriber removed, and a book that no other part of the WordSense repository
-  uses. Only the book text is used, with no Project Gutenberg license text or trademark. Public-domain status is a US
-  statement only.
+  mentions Gutenberg, an e-book or a transcriber removed, and a book that no other part of the DEMA Consulting source
+  set uses. Only the book text is used, with no Project Gutenberg license text or trademark. Public-domain status is a
+  US statement only.
 - **Labels and selection:** CC0 1.0 (project owner). The labels are model output; the owner's position on the rights in
   model outputs is stated in the repository README and is not legal advice.
 - **No** FAA, NASA or NOS text, no CC BY or CC BY-SA text, no UD text. The spike that selected the text also drew FAA
@@ -47,13 +47,14 @@ signal; the tag is `_`). Tokens are counted after the contraction split of the c
 1. **Text selection (one-off, done in the spike):** Tatoeba sentences from the CC0 export (seed 20261102) and 94
    Gutenberg books of up to 130 sentences each, filtered to 4 to 40 tokens, a capitalized start, a sentence-final mark,
    at most 20 percent digits, no URLs or markup, and no abbreviation periods inside the sentence. Duplicates and
-   sentences that match the evaluation data of the WordSense repository were removed (1,840 documents; listed as
+   sentences that match the evaluation data of the DEMA Consulting source set were removed (1,840 documents; listed as
    `spike-selection` in `excluded-documents.tsv`, informational).
-2. **Model labels (one-off, not reproducible here):** every token was labeled by the `BertBaseCased` model of the
-   WordSense project (BERT base cased, Apache-2.0, int8 ONNX export, model file SHA-256
-   `dcc10a647f1520c00e07fd2ee2b3ad383db94657bc97cba3e1915d27e98a962d`, with a frozen part-of-speech head fused with the
-   Basic tagger; WordSense commit `6530de1928baf30f9a14446a54bfb5dd5f67b41c`). The model assigns one of the 13 WordSense
-   classes and a probability. The labeling stage needs WordSense and its model, so it cannot be rerun in this
+2. **Silver labels (one-off, not reproducible here):** every token was labeled by DEMA Consulting with a BERT-base-cased
+   model (Apache-2.0, int8 ONNX export, model file SHA-256
+   `dcc10a647f1520c00e07fd2ee2b3ad383db94657bc97cba3e1915d27e98a962d`, with a frozen part-of-speech head fused with a
+   Basic tagger; DEMA Consulting source commit `6530de1928baf30f9a14446a54bfb5dd5f67b41c`). The model itself is not
+   shipped. The model assigns one of the 13 classes and a probability. The labeling stage needs that model, so it cannot
+   be rerun in this
    repository; the committed `source_tag` column (class letter and probability) makes everything after it reproducible.
    The model labels were read from the committed per-token output of the earlier spike; BERT was not rerun.
 3. **Contraction split and UPOS derivation:** `python tools/data/import_silver.py export-spike --spike-dir SPIKE_DIR`

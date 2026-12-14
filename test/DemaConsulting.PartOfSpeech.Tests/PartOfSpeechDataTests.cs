@@ -594,7 +594,7 @@ public class PartOfSpeechDataTests
         },
         ["eval/shapes"] = new[]
         {
-            "## Source and Provenance", "**Source:**", "**How produced (by the WordSense project):**", "**License:**"
+            "## Source and Provenance", "**Source:**", "**How produced:**", "**License:**"
         },
         [ShapesDevFolder] = new[]
         {
@@ -1925,32 +1925,25 @@ public class PartOfSpeechDataTests
 
     /// <summary>
     ///     Proves that the selection of the hard tranche of the hard-shape development set is independent of the PartOfSpeech
-    ///     model: neither the builder (<c>shapes_dev.py</c>) nor the harness of the other model's numbers (<c>tools/data/hmm-tags</c>)
-    ///     names a weights file, a decoder, a tagger or the shapes evaluation, the harness has no reference to this library, and
-    ///     the harness is not part of the solution (so no build or CI step needs its binary).
+    ///     model: the builder (<c>shapes_dev.py</c>) names no weights file, decoder, tagger or the shapes evaluation, and the other
+    ///     model's numbers are made outside this repository (no harness project exists in the repository or the solution, so no
+    ///     build or CI step needs a binary of it).
     /// </summary>
     [Fact]
     public void PartOfSpeech_ShapesDevHard_Selection_UsesNoPartOfSpeechModel()
     {
-        // Arrange: the sources of the selection pipeline
+        // Arrange: the source of the selection pipeline
         var forbidden = new[] { "weights.bin", "Resources/weights", "PerceptronModel", "FeatureExtractor", "PartOfSpeechTagger", "ITagger", "eval-shapes", "ShapesDevEvaluator" };
-        var folder = DataFiles.Repository("tools/data/hmm-tags");
-        var sources = new List<string> { DataFiles.Repository("tools/data/shapes_dev.py") };
-        sources.AddRange(Directory.GetFiles(folder).Where(file => file.EndsWith(".cs", StringComparison.Ordinal) || file.EndsWith(".csproj", StringComparison.Ordinal)));
+        var builder = File.ReadAllText(DataFiles.Repository("tools/data/shapes_dev.py"));
 
         // Act
-        var found = sources
-            .SelectMany(file => forbidden.Where(word => File.ReadAllText(file).Contains(word, StringComparison.Ordinal)).Select(word => $"{Path.GetFileName(file)}: {word}"))
-            .ToList();
-        var project = File.ReadAllText(Directory.GetFiles(folder, "*.csproj").Single());
+        var found = forbidden.Where(word => builder.Contains(word, StringComparison.Ordinal)).ToList();
         var solution = File.ReadAllText(DataFiles.Repository("PartOfSpeech.slnx"));
 
         // Assert
         Assert.Empty(found);
-        Assert.DoesNotContain("ProjectReference", project, StringComparison.Ordinal);
-        Assert.DoesNotContain("DemaConsulting.PartOfSpeech", project, StringComparison.Ordinal);
+        Assert.False(Directory.Exists(DataFiles.Repository("tools/data/hmm-tags")));
         Assert.DoesNotContain("hmm-tags", solution, StringComparison.Ordinal);
-        Assert.DoesNotContain("DemaConsulting.PartOfSpeech", File.ReadAllText(Path.Join(folder, "Program.cs")), StringComparison.Ordinal);
     }
 
     /// <summary>
@@ -3566,7 +3559,7 @@ public class PartOfSpeechDataTests
     /// <summary>
     ///     Proves that the selection of the four follow-up products (the two development tranches and the two training sources) is independent of
     ///     the PartOfSpeech model: the builder (<c>followup_data.py</c>) names no weights file, decoder, tagger or shapes evaluation, and it names no
-    ///     probe file and uses no probe reader. The pinned WordSense Basic classifier mass of the <c>compound-head-2</c> band is read from a file
+    ///     probe file and uses no probe reader. The pinned earlier DEMA Consulting Basic tagger mass of the <c>compound-head-2</c> band is read from a file
     ///     (<c>hmm.tsv</c>) that the data tool does not make.
     /// </summary>
     [Fact]
@@ -5185,7 +5178,7 @@ public class PartOfSpeechDataTests
     ///     Proves that the selection of the technical tranches and training sources is independent of the PartOfSpeech model: the tool
     ///     (<c>technical_data.py</c>) and its frames (<c>technical_frames.py</c>) name no weights file, decoder, tagger or shapes evaluation and no
     ///     probe file, and use no probe reader (the held-out sets reach them only through the opaque exclusion keys of the shared filter). The pinned
-    ///     WordSense Basic classifier mass of the band is read from a file that the data tool does not make.
+    ///     earlier DEMA Consulting Basic tagger mass of the band is read from a file that the data tool does not make.
     /// </summary>
     [Fact]
     public void PartOfSpeech_Technical_Selection_UsesNoPartOfSpeechModel()

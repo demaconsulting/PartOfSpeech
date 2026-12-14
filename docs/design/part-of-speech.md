@@ -198,7 +198,7 @@ counts):
   the weights are derived in part from them
 - **Open English WordNet** (CC BY 4.0, carrying the Princeton WordNet notice): word forms reduced to the lexicon
 - **Moby Part-of-Speech List** (public domain): word forms of the lexicon
-- **Open part-of-speech corpus of the WordSense project** (CC0 1.0 annotations; public-domain or CC0 sentences): the
+- **Open part-of-speech corpus authored by DEMA Consulting** (CC0 1.0 annotations; public-domain or CC0 sentences): the
   open training and evaluation data
 - **Tatoeba** (CC0 export) and **Project Gutenberg** (public domain in the United States): sentences of the silver data
 - **US federal-government instructional documents** (17 U.S.C. 105; Army, Navy, Agriculture, Forest Service, Bureau of

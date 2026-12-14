@@ -69,7 +69,7 @@
     <SbomMarkConformance>ntia-2021</SbomMarkConformance>
 
     <!-- sbom-decoration.yaml describes the third-party data that the embedded lexicon and weights are derived from
-         (Open English WordNet, Princeton WordNet, MASC, the Moby list and the WordSense form tables): it is not in the
+         (Open English WordNet, Princeton WordNet, MASC and the Moby list): it is not in the
          restore graph, because the data is compiled into the assembly. -->
     <SbomMarkDecorationFile>sbom-decoration.yaml</SbomMarkDecorationFile>
 

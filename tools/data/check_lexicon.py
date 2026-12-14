@@ -1,7 +1,7 @@
 """Lexicon coverage check: is the gold tag of a token allowed by the lexicon and the token-shape rules?
 
   python tools/data/check_lexicon.py [--lexicon data/lexicon/lexicon.tsv]            # check, write coverage.tsv and COVERAGE.md
-  python tools/data/check_lexicon.py --sweep [--wordsense-dir DIR]                    # K sweep on train and dev (writes sweep.tsv)
+  python tools/data/check_lexicon.py --sweep [--source-dir DIR]                      # K sweep on train and dev (writes sweep.tsv)
 
 A token is covered when its gold UPOS is in allowed_tags(token, lexicon) (common.py): unknown spellings allow all
 17 tags (so they are always covered), known spellings allow their lexicon tags plus the token-shape additions.
@@ -158,10 +158,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--lexicon", default=os.path.join(common.DATA, "lexicon", "lexicon.tsv"))
     parser.add_argument("--sweep", action="store_true", help="evaluate several attestation thresholds (train and dev only)")
-    parser.add_argument("--wordsense-dir", help="local WordSense checkout at the pinned commit (for --sweep)")
+    parser.add_argument("--source-dir", help="directory that holds the pinned input files (for --sweep)")
     args = parser.parse_args()
     if args.sweep:
-        sweep(args.wordsense_dir)
+        sweep(args.source_dir)
         return
     lexicon = common.read_lexicon(args.lexicon)
     results = report(lexicon, args.lexicon)

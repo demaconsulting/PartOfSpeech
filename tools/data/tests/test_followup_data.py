@@ -1188,7 +1188,7 @@ class PromptTests(unittest.TestCase):
 # ================================================================ no model, and the rule in the docstring
 
 class NoModelTests(unittest.TestCase):
-    """The tool decides nothing with a PartOfSpeech model: it imports no tagger, weights or decoder. The only non-frame input is the Basic mass of the WordSense library (hmm.tsv)."""
+    """The tool decides nothing with a PartOfSpeech model: it imports no tagger, weights or decoder. The only non-frame input is the Basic mass of the earlier DEMA Consulting Basic tagger (hmm.tsv)."""
 
     def parsed(self):
         with open(fd.__file__, encoding="utf-8") as handle:

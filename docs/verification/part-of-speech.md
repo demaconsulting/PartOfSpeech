@@ -600,21 +600,21 @@ near-duplicate overlap, no shared probe word 5-gram and no document overlap exce
 `Sentences_AreDisjointFromTheOtherEvaluationSets` asserts, by reading the files, that no sentence is shared with any
 other evaluation set (the standard tranche included) and no document except with the standard tranche (and that the
 tranches do share documents, which is allowed); the standard `Sentences_AreDisjointFromTheOtherEvaluationSets` treats
-both tranches as one family. `PartOfSpeech_ShapesDevHard_Selection_UsesNoPartOfSpeechModel` scans `shapes_dev.py` and
-the harness `tools/data/hmm-tags` for a weights file, a decoder, a tagger or the shapes evaluation, asserts that the
-harness has no project reference and no reference to this library, and that the solution does not contain it. The
-developer-run Python tests `tools/data/tests/test_shapes_dev_hard.py` cover the pipeline on a miniature folder: the
-`hmm.tsv` reader (header, count, a `|` in a token, a `#` token that is data), the contested band (the lower edge inside,
-the upper edge outside), the order (hardest first), the lemma cap and the budget, the standard-tranche exclusion (an
-exact key and a same-document near duplicate, with their reasons), controls without a band, the quota gate (floors,
-caps, authored items), the build (`hard.tsv`, `hard-sources.tsv`, ids, no rewrite of the exclusion record, refusal of an
-excluded source), the exclusions (every command, both profiles and every round, honors a document listed by URL under
-another source id and refuses one id with two different URLs in the committed and work-folder tables, leaving the work
-folder unchanged), the hand-check sample (at least half from q below 0.5), the q-band table, rounds, and
-`check_leakage.py` and `check_licenses.py` on a hard tranche (a shared document with the standard tranche is allowed, an
-exact or near duplicate of it fails). One regression test builds the standard profile on a fixture and compares the
-bytes with hashes taken before the hard profile existed; an optional one rebuilds the committed standard files from
-their work folder (`SHAPES_DEV_STANDARD_WORK`).
+both tranches as one family. `PartOfSpeech_ShapesDevHard_Selection_UsesNoPartOfSpeechModel` scans `shapes_dev.py` for a
+weights file, a decoder, a tagger or the shapes evaluation, and asserts that no harness directory `tools/data/hmm-tags`
+exists and that the solution does not contain one (the numbers of the earlier Basic tagger are produced outside this
+repository). The developer-run Python tests `tools/data/tests/test_shapes_dev_hard.py` cover the pipeline on a miniature
+folder: the `hmm.tsv` reader (header, count, a `|` in a token, a `#` token that is data), the contested band (the lower
+edge inside, the upper edge outside), the order (hardest first), the lemma cap and the budget, the standard-tranche
+exclusion (an exact key and a same-document near duplicate, with their reasons), controls without a band, the quota gate
+(floors, caps, authored items), the build (`hard.tsv`, `hard-sources.tsv`, ids, no rewrite of the exclusion record,
+refusal of an excluded source), the exclusions (every command, both profiles and every round, honors a document listed
+by URL under another source id and refuses one id with two different URLs in the committed and work-folder tables,
+leaving the work folder unchanged), the hand-check sample (at least half from q below 0.5), the q-band table, rounds,
+and `check_leakage.py` and `check_licenses.py` on a hard tranche (a shared document with the standard tranche is
+allowed, an exact or near duplicate of it fails). One regression test builds the standard profile on a fixture and
+compares the bytes with hashes taken before the hard profile existed; an optional one rebuilds the committed standard
+files from their work folder (`SHAPES_DEV_STANDARD_WORK`).
 
 The three single-shape tranches (`compound-head.tsv`, `headings.tsv`, `named-state.tsv`) are covered by the same
 existing tests (their source tables are among the source tables and their corpora among the evaluation corpora) and

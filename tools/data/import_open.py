@@ -1,13 +1,14 @@
-"""Import the CC0 open English POS corpus (WordSense) as UPOS-only training and evaluation files.
+"""Import the CC0 open English POS corpus (authored by DEMA Consulting) as UPOS-only training and evaluation files.
 
 The open corpus already carries UPOS. The import is a lossless projection of the columns
 `id form lemma upos collapsed feats consensus` to `form upos status` (status = the consensus column, kept as written, so a `+mentioned` or `+foreign` flag survives), written in
-the shared corpus block format of tools/data/common.py. `sources.tsv` and `LICENSE` are copied unchanged.
+the shared corpus block format of tools/data/common.py. `sources.tsv` and `LICENSE` are copied (the row of the
+simplified-technical-English probe sentences of `sources.tsv` is rewritten to this repository's naming, see rewrite_sources).
 
-Inputs are pinned (tools/data/pins/wordsense-inputs.tsv, WordSense commit 6530de19...). Give a local WordSense
-checkout at that commit with --source-dir, or omit it to download the pinned files into the git-ignored cache.
+Inputs are the DEMA Consulting source files pinned in tools/data/pins/source-inputs.tsv (source commit 6530de19...). They are
+kept outside this repository: give the directory that holds them with --source-dir.
 
-  python tools/data/import_open.py [--source-dir PATH_TO_WORDSENSE_CHECKOUT]
+  python tools/data/import_open.py --source-dir PATH_TO_PINNED_INPUT_FILES
 
 Output (deterministic, bit-identical on a re-run): data/open/{train,dev,test}.tsv, data/open/sources.tsv, data/open/LICENSE
 """
@@ -21,6 +22,28 @@ import common
 
 SPLITS = {"train": (11990, 209224), "dev": (1489, 26232), "test": (1501, 26185)}
 STATUSES = ("unanimous", "disputed", "unchecked")
+
+# The simplified-technical-English probe sentences are named for this repository: the id, the title and the author of
+# the sources.tsv row that carries this text hash are rewritten on import (and the ids of its sentences, see import_eval.py).
+STE_SOURCE_ID = "dema-ste-probe"
+STE_TEXT_SHA256 = "50656f7016b005958b25b28d47d797aee1f3343adf38a28c4169e6a679e48c03"
+STE_TITLE = "DEMA Consulting simplified-technical-English probe sentences"
+STE_AUTHOR = "DEMA Consulting (written by the project, annotated by LLM annotators)"
+
+
+def rewrite_sources(text):
+    """Text of sources.tsv with the id, title and author of the probe-sentence row set to this repository's naming."""
+    lines = text.split("\n")
+    found = 0
+    for index, line in enumerate(lines):
+        cells = line.split("\t")
+        if len(cells) == 12 and cells[10] == STE_TEXT_SHA256:
+            cells[0], cells[2], cells[4] = STE_SOURCE_ID, STE_TITLE, STE_AUTHOR
+            lines[index] = "\t".join(cells)
+            found += 1
+    if found != 1:
+        raise ValueError("sources.tsv: expected one row of the simplified-technical-English probe sentences, got " + str(found))
+    return "\n".join(lines)
 
 
 def read_projected(path):
@@ -59,11 +82,11 @@ def project(path, split, sha):
         raise ValueError("%s: expected %d sentences and %d tokens, got %d and %d"
                          % (split, sentences_expected, tokens_expected, len(out), tokens))
     head = [
-        "# corpus = DemaConsulting.PartOfSpeech open corpus, %s split (UPOS projection of the WordSense open English POS corpus)" % split,
+        "# corpus = DemaConsulting.PartOfSpeech open corpus, %s split (UPOS projection of the open English POS corpus authored by DEMA Consulting)" % split,
         "# license = CC0-1.0 for annotations and selection; sentences are public domain or CC0 per source, see sources.tsv",
         "# columns = form, upos, status",
         "# status = unanimous | disputed | unchecked (consensus of the two annotators; unchecked = no second annotator)",
-        "# origin = WordSense commit %s, corpus/open/representative/data/%s.tsv, sha256 %s" % (common.WORDSENSE_COMMIT, split, sha),
+        "# origin = DEMA Consulting source commit %s, corpus/open/representative/data/%s.tsv, sha256 %s" % (common.SOURCE_COMMIT, split, sha),
     ]
     common.write_corpus(os.path.join(common.DATA, "open", split + ".tsv"), common.with_flag_documentation(head, out), out)
     return len(out), tokens
@@ -71,20 +94,26 @@ def project(path, split, sha):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--source-dir", help="local WordSense checkout at the pinned commit (default: download into the cache)")
+    parser.add_argument("--source-dir", required=True, help="directory that holds the pinned input files (DEMA Consulting source commit)")
     args = parser.parse_args()
-    pins = common.read_pins("wordsense-inputs.tsv")
+    pins = common.read_pins("source-inputs.tsv")
     for split in SPLITS:
         relpath = "corpus/open/representative/data/%s.tsv" % split
         sha = pins[relpath][0]
-        path = common.wordsense_file(relpath, args.source_dir, sha)
+        path = common.source_file(relpath, args.source_dir, sha)
         sentences, tokens = project(path, split, sha)
         print("%s: %d sentences, %d tokens" % (split, sentences, tokens))
-    for name in ("sources.tsv", "LICENSE"):
-        relpath = "corpus/open/" + name
-        path = common.wordsense_file(relpath, args.source_dir, pins[relpath][0])
-        shutil.copyfile(path, os.path.join(common.DATA, "open", name))
-        print("copied", name)
+    relpath = "corpus/open/sources.tsv"
+    path = common.source_file(relpath, args.source_dir, pins[relpath][0])
+    with open(path, "rb") as handle:
+        text = handle.read().decode("utf-8")
+    with open(os.path.join(common.DATA, "open", "sources.tsv"), "wb") as handle:
+        handle.write(rewrite_sources(text).encode("utf-8"))
+    print("copied sources.tsv")
+    relpath = "corpus/open/LICENSE"
+    path = common.source_file(relpath, args.source_dir, pins[relpath][0])
+    shutil.copyfile(path, os.path.join(common.DATA, "open", "LICENSE"))
+    print("copied LICENSE")
 
 
 if __name__ == "__main__":

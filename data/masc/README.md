@@ -20,8 +20,8 @@ attribution and the statement of changes are in [ATTRIBUTION.md](ATTRIBUTION.md)
 - **How produced:** `python tools/data/import_masc.py [--archive PATH_TO_penn-treebank.tgz]` reads the archive in place,
   skips the macOS resource-fork files (`._*`) and the spoken genre, maps every pre-terminal of every tree to UPOS with
   the table in [../CONVENTIONS.md](../CONVENTIONS.md) (a new function, `ptb_to_upos`; the tree walker is an adaptation
-  of the one used for the earlier WordSense experiments, and the clitics stay split), keeps sentences of 3 to 70 tokens
-  and writes the files below (including the source inventory `sources.tsv`). The re-run is bit-identical.
+  of the one used for the earlier DEMA Consulting experiments, and the clitics stay split), keeps sentences of 3 to 70
+  tokens and writes the files below (including the source inventory `sources.tsv`). The re-run is bit-identical.
 
 ## Files
 

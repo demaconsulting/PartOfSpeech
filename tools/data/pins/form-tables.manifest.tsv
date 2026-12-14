@@ -1,5 +1,5 @@
-# SHA-256 of every WordSense data/form/*.tsv file (Open English WordNet forms and derived inflections).
-# Pinned to WordSense commit 6530de1928baf30f9a14446a54bfb5dd5f67b41c.
+# SHA-256 of every DEMA Consulting data/form/*.tsv form table (Open English WordNet forms and derived inflections).
+# Pinned to DEMA Consulting source commit 6530de1928baf30f9a14446a54bfb5dd5f67b41c.
 # Columns: file name <TAB> SHA-256
 _.tsv	08a9553698da822cd71c6cfda1da3839dff038829a7859fe2ce91c4aa3a43114
 a_.tsv	9b8513f7445d2bdef522b89fd1701e843bd685d822f1c85541ee43523b855fa3

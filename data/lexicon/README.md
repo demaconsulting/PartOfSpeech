@@ -12,7 +12,7 @@ word. The lexicon is built reproducibly from open dictionary tables, a short lis
 attested in the training corpora; the analyses come from the same dictionary tables and the closed-class list. The files
 carry attribution obligations (CC BY 4.0 for the Open English WordNet derived tables, CC BY 3.0 US for the MASC
 attestation); see [../../THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md). The other inputs are public domain (Moby
-Part-of-Speech II), MIT (project additions to the WordSense tables) or CC0 1.0 (the closed-class list and the open
+Part-of-Speech II), MIT (DEMA Consulting additions to the form tables) or CC0 1.0 (the closed-class list and the open
 corpus annotations).
 
 ## Files
@@ -33,10 +33,11 @@ corpus annotations).
 
 ## Sources
 
-- WordSense `data/form/*.tsv` (151 files) at commit `6530de1928baf30f9a14446a54bfb5dd5f67b41c`: Open English WordNet
-  2025 forms and rule-generated inflections, Moby Part-of-Speech II reverse forms, project additions: **License**: Open
-  English WordNet CC BY 4.0 (with the Princeton WordNet notice), Moby public domain (Grady Ward), project additions MIT,
-  authored inflections CC0 1.0; **Used for**: open-class spellings
+- DEMA Consulting `data/form/*.tsv` form tables (151 files) at source commit `6530de1928baf30f9a14446a54bfb5dd5f67b41c`:
+  Open English WordNet 2025 forms and rule-generated inflections, Moby Part-of-Speech II reverse forms, DEMA Consulting
+  additions: **License**: Open English WordNet CC BY 4.0 (with the Princeton WordNet notice), Moby public domain (Grady
+  Ward), DEMA Consulting additions MIT (this repository's license), authored inflections CC0 1.0; **Used for**:
+  open-class spellings
 - `closed-class.tsv` (project-authored from general knowledge of English): **License**: CC0 1.0; **Used for**: function
   words, auxiliaries, numbers, interjections
 - `../open/train.tsv` tokens whose status is not `disputed`: **License**: CC0 1.0 annotations; **Used for**: tags the
@@ -44,16 +45,16 @@ corpus annotations).
 - `../masc/masc.tsv`: **License**: CC BY 3.0 US (derived); **Used for**: tags the dictionaries lack, attested at least
   twice
 
-The SHA-256 of each form table is pinned in `tools/data/pins/wordsense-form.manifest.tsv`. The analyses use the same
+The SHA-256 of each form table is pinned in `tools/data/pins/form-tables.manifest.tsv`. The analyses use the same
 form tables, the closed-class list and the committed `lexicon.tsv` (the tags of each spelling) and no other input, so
-they carry the licenses of those inputs. The tables contain no UD, SemCor, Brown or Wiktionary data: the WordSense
-provenance values are `oewn_form`, `rule`, `rule_variant`, `moby_reverse`, `carried` (rows of the project's earlier
-reviewed table, frozen once before the generator existed), `llm`, `hand`, `irregular_list` and `contraction`, and
-WordSense used UD English-EWT only to measure the precision of a model, never as lexicon data.
+they carry the licenses of those inputs. The tables contain no UD, SemCor, Brown or Wiktionary data: the
+provenance values are `oewn_form`, `rule`, `rule_variant`, `moby_reverse`, `hand`, `irregular_list` and `contraction`,
+plus `carried` and `llm` for DEMA-authored or model-assisted DEMA additions (first-party, MIT), and
+UD English-EWT was used only to measure the precision of a model, never as lexicon data.
 
 ## How It Is Built
 
-`python tools/data/build_lexicon.py [--wordsense-dir PATH_TO_WORDSENSE_CHECKOUT] [--k 1] [--masc-k 2]`
+`python tools/data/build_lexicon.py --source-dir PATH_TO_PINNED_INPUT_FILES [--k 1] [--masc-k 2]`
 
 1. Read every form row. The key is the lower-case NFC spelling; spellings with a space (multiword terms), spellings
    without a letter and contraction rows (`don't`; contractions are split by the tokenization) are skipped.

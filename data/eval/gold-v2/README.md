@@ -8,15 +8,15 @@ tagger accuracy on real text. **Evaluation only**; the test split is reported, n
 
 ## Source and Provenance
 
-- **Source:** the second all-words gold set of the WordSense project (`corpus/allwords/v2`, commit
+- **Source:** the second all-words gold set authored by DEMA Consulting (`corpus/allwords/v2`, source commit
   `6530de1928baf30f9a14446a54bfb5dd5f67b41c`), files `dev.tsv`, `test.tsv` and `sources.tsv` copied unchanged by
-  `python tools/data/import_eval.py`, with the SHA-256 of each input pinned in `tools/data/pins/wordsense-inputs.tsv`.
+  `python tools/data/import_eval.py`, with the SHA-256 of each input pinned in `tools/data/pins/source-inputs.tsv`.
   The raw labeler answers (`labels.tsv`) and the sampling manifest are not imported.
 - **Labels:** written by two language models, with a third adjudicating every disagreement. **No human reviewed a
   label** and no token was dropped. The project owner dedicates the labels and the selection to the public domain under
   CC0 1.0.
-- **Sentences:** public domain in the United States only. They come from documents that appear nowhere else in the
-  WordSense repository: VOA Learning English, USGS, National Park Service and NOAA National Weather Service pages (US
+- **Sentences:** public domain in the United States only. They come from documents that appear nowhere else in the DEMA
+  Consulting source set: VOA Learning English, USGS, National Park Service and NOAA National Weather Service pages (US
   federal works or explicit public-domain statements, quoted per document in `sources.tsv`) and 97 Project Gutenberg
   books (author dead by 1930, landing page "Public domain in the USA"). There is no FAA, NASA or NOS text, no Tatoeba,
   no CC BY or CC BY-SA text and no Universal Dependencies text (a scan of `sources.tsv` finds no such license row).
@@ -37,6 +37,6 @@ and `agreement` is `full`, `analysis`, `pos` or `none` (use them to report on th
 ## Evaluation
 
 Tag the sentence, take the tag of the token at `target` and map it with the UPOS-to-class table in
-[../../CONVENTIONS.md](../../CONVENTIONS.md). The WordSense class set has no particle class: targets that are `to` or
+[../../CONVENTIONS.md](../../CONVENTIONS.md). The class set of gold v2 has no particle class: targets that are `to` or
 `not` are convention differences and must be reported separately. The sentence column holds the words separated by
 single spaces, as a tagger receives them.

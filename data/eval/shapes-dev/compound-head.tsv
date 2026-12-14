@@ -3,7 +3,7 @@
 # columns = form, upos, status
 # status = unanimous | disputed (two blind model labelers; disputed = they differ, the tag is the first labeler's)
 # judged word = per sentence: shape (n-compound-head-ambiguous), role (target | control), target (zero-based token index), lemma, origin (real); the judged word is never disputed
-# selection = the contested band of the WordSense Basic classifier, hardest first; the gold is the agreement of two blind labelers (see README.md)
+# selection = the contested band of the earlier DEMA Consulting Basic tagger, hardest first; the gold is the agreement of two blind labelers (see README.md)
 # use = development only: select settings here, never train on it, never report it as a held-out figure
 # file = compound-head.tsv
 

@@ -161,8 +161,6 @@ words:
   - WHADVP
   - WHNP
   - WNDB
-  - WORDSENSE
-  - wordsense
   - yamlfix
 
 # Exclude common build artifacts, dependencies, and vendored third-party code

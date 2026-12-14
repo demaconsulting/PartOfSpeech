@@ -22,9 +22,9 @@ the model label was not trustworthy, so the token carries no training signal). A
 
 ## Annotation Conventions
 
-All training data follows the conventions of the open English POS corpus (the guideline is
-[GUIDELINE.md, version 4](https://github.com/demaconsulting/WordSense/blob/6530de1928baf30f9a14446a54bfb5dd5f67b41c/corpus/open/GUIDELINE.md),
-section 4), extended by the sections below the table. They differ from Universal Dependencies in documented ways,
+All training data follows the conventions of the open English POS corpus (the DEMA Consulting guideline of that corpus,
+version 4, at source commit `6530de1928baf30f9a14446a54bfb5dd5f67b41c`, section 4; it is kept outside this repository),
+extended by the sections below the table. They differ from Universal Dependencies in documented ways,
 which is why UD English-EWT is mapped before it is scored (see below).
 
 **Precedence.** Where these conventions are silent, UD English practice decides: the
@@ -353,7 +353,7 @@ text and a rule disagree, this document governs and the rule is changed.
 The convention of the open corpus (UD-like): contractions are split (`do` + `n't`, `ca` + `n't`, `I` + `'ve`,
 `John` + `'s`, `can` + `not`), punctuation is separate, hyphenated compounds stay whole (`well-known`), `o'clock` stays
 whole. MASC (Penn Treebank tokenization) follows it already. The data is **not** rejoined (the spike for the earlier
-WordSense tagger rejoined clitics; do not). A tokenizer for this library must emit this convention.
+earlier DEMA Consulting tagger rejoined clitics; do not). A tokenizer for this library must emit this convention.
 
 ### Tokenizer Rules
 
@@ -515,7 +515,7 @@ set is compared with the library's tags, and how to run the treebank evaluation 
 
 ### Gold v2: UPOS to the Gold Classes
 
-Gold v2 labels one target word per sentence with one of 11 values (the ten word classes of the WordSense lexicon and
+Gold v2 labels one target word per sentence with one of 11 values (the ten word classes of the earlier DEMA Consulting lexicon and
 `Other`). An evaluation maps a predicted UPOS tag to the class:
 
 | UPOS | Gold v2 class |
@@ -532,7 +532,7 @@ Gold v2 labels one target word per sentence with one of 11 values (the ten word 
 | INTJ | Interjection |
 | PART, NUM, PUNCT, SYM, X | Other |
 
-The WordSense class set has no particle class, so gold v2 labels `not` as Adverb (8 of 8 targets) and the infinitive
+The class set of gold v2 has no particle class, so gold v2 labels `not` as Adverb (8 of 8 targets) and the infinitive
 `to` as Preposition (5 targets) or Other (3 targets). Evaluation code must report targets whose form is `to` or `not`
 separately from the headline number; they are convention differences, not tagger errors. The held-out report does so
 (see [docs/evaluation/README.md](../docs/evaluation/README.md)).

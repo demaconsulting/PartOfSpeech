@@ -6,8 +6,8 @@
   python tools/data/import_silver.py verify-sources    # optional, needs network: Tatoeba ids against the CC0 export, Gutenberg landing pages
 
 `export-spike` is a ONE-OFF step that reads the committed per-token labels of the perceptron spike (silver text plus the
-per-token class and class probability of the BertBaseCased model, WordSense commit 6530de19, model file SHA-256 dcc10a64...),
-which cannot be reproduced without WordSense and its model; everything after it (`derive`, `verify`) is deterministic.
+per-token class and class probability of the BERT-base-cased model, DEMA Consulting source commit 6530de19, model file SHA-256 dcc10a64...),
+which cannot be reproduced without that model (not shipped); everything after it (`derive`, `verify`) is deterministic.
 Leakage rule (leakage.py): a sentence whose normalized key equals an evaluation sentence key of at least 25 characters, or a
 document whose id is an evaluation document id, excludes the whole document (excluded-documents.tsv); a shorter equal
 sentence ("Thank you.") is dropped alone (dropped-sentences.tsv): the sentences of a book are independent, and a
@@ -279,7 +279,7 @@ def write_sources(spike_dir, sentences, removed, duplicates, dropped):
     common.write_text(os.path.join(common.DATA, "silver", "sources.tsv"), lines)
     stats = json.load(open(os.path.join(spike_dir, "data", "silver", "silver-text-stats.json"), encoding="utf-8"))["stats"]
     excl = ["# Silver documents left out because a sentence of the document is also in an evaluation set or in the open training split",
-            "# (only ids, never text). Part 1: the selection run of the spike (sets of the WordSense corpus folder, informational);",
+            "# (only ids, never text). Part 1: the selection run of the spike (sets of the DEMA Consulting corpus folder, informational);",
             "# part 2: this repository's own check (evaluation sets of data/eval, open dev/test, UD English-EWT when fetched, open train).",
             "# columns = document_id, set, matching_sentences, part"]
     for name in sorted(stats["excluded_docs_by_leakage"]):

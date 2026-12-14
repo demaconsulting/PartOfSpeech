@@ -165,7 +165,7 @@ class ExclusionTests(MiniFolder):
         self.assertIsNotNone(sd.document_rejection(index, "x", "https://www.gutenberg.org/cache/epub/1023/pg1023.txt?x=1#y"))
         self.assertIsNotNone(sd.document_rejection(index, "gutenberg-7194"))                                     # an excluded document
         self.assertIsNotNone(sd.document_rejection(index, "masc:written/x"))
-        self.assertIsNotNone(sd.document_rejection(index, "wordsense-ste-probe"))
+        self.assertIsNotNone(sd.document_rejection(index, "dema-ste-probe"))
         self.assertIsNone(sd.document_rejection(index, "army-fm-21-76", "https://armypubs.army.mil/x/fm21-76.pdf"))
 
     def test_normalize_url_drops_scheme_www_query_fragment_and_trailing_slash(self):

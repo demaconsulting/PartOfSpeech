@@ -2,8 +2,8 @@
 
 License: CC0-1.0
 
-A UPOS-only copy of the **open English POS corpus** of the
-[WordSense project](https://github.com/demaconsulting/WordSense/tree/6530de1928baf30f9a14446a54bfb5dd5f67b41c/corpus/open):
+A UPOS-only copy of the **open English POS corpus** authored by DEMA Consulting (source commit
+`6530de1928baf30f9a14446a54bfb5dd5f67b41c`, folder `corpus/open`):
 14,980 sentences from 5,310 public-domain or CC0 documents, split by document into train, dev and test. It is the
 primary training and evaluation corpus of this library.
 
@@ -13,19 +13,20 @@ primary training and evaluation corpus of this library.
 - **Sentences: public domain in the United States or CC0 per source.** The statement used for every document is in
   `sources.tsv` (column `license_basis`, with the quoted statement and the terms URL). The corpus as a whole is not CC0;
   no claim is made on the sentences.
-- **Source:** WordSense commit `6530de1928baf30f9a14446a54bfb5dd5f67b41c`, folder `corpus/open/`, files
+- **Source:** DEMA Consulting source commit `6530de1928baf30f9a14446a54bfb5dd5f67b41c`, folder `corpus/open/`, files
   `representative/data/{train,dev,test}.tsv`, `sources.tsv`, `LICENSE`. The SHA-256 of every input is pinned in
-  `tools/data/pins/wordsense-inputs.tsv` and recorded in the header of each file.
-- **How produced:** `python tools/data/import_open.py [--source-dir PATH_TO_WORDSENSE_CHECKOUT]` projects the columns
+  `tools/data/pins/source-inputs.tsv` and recorded in the header of each file.
+- **How produced:** `python tools/data/import_open.py --source-dir PATH_TO_PINNED_INPUT_FILES` projects the columns
   `id form lemma upos collapsed feats consensus` to `form upos status` (the consensus column) in the shared corpus
-  format (`../CONVENTIONS.md`) and copies `sources.tsv` and `LICENSE` unchanged. The re-run is bit-identical.
+  format (`../CONVENTIONS.md`) and copies `sources.tsv` (with the row of the simplified-technical-English probe
+  sentences named `dema-ste-probe`) and `LICENSE`. The re-run is bit-identical.
 - **Who annotated:** the tags were written by language models (gpt-6.1-sol on every token), not by people, and no tag
   was edited by hand. For 10,449 of the 14,980 sentences a second annotator (gemma4:26b) was asked to flag disagreement.
   Nobody human reviewed the tags. About 95 to 96 percent of the tags agree with UD English-EWT after the convention
   mapping of `../CONVENTIONS.md`.
 - **Independence from UD:** no UD sentence, tag or guideline text was used as annotation input; the sentence texts of
   UD English-EWT train and dev served only as a negative filter and the UD dev file only to measure accuracy
-  (see the corpus README in the WordSense repository, section 2).
+  (see the corpus README of the DEMA Consulting source files, section 2).
 
 ## Files
 

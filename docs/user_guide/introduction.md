@@ -930,7 +930,7 @@ evaluation sets are not shipped in the package. The attribution and license noti
 [THIRD-PARTY-NOTICES.md](https://github.com/demaconsulting/PartOfSpeech/blob/main/THIRD-PARTY-NOTICES.md), which is also
 packed at the root of the NuGet package. The software bills of materials of the package (CycloneDX and SPDX, under
 `_manifest/`) list the embedded lexicon and weights as components with the third-party works that they are derived
-from (Open English WordNet, Princeton WordNet, MASC, the Moby Part-of-Speech List and the WordSense form tables), each
+from (Open English WordNet, Princeton WordNet, MASC and the Moby Part-of-Speech List), each
 with its license; the description is in `src/DemaConsulting.PartOfSpeech/sbom-decoration.yaml`.
 
 ## Credits
@@ -943,11 +943,10 @@ with its license; the description is in `src/DemaConsulting.PartOfSpeech/sbom-de
   Princeton WordNet notice. Its word forms were reduced to a lexicon of spellings and the Universal POS tags they may
   carry, and to the base word, tag and features of each form (the analyses); the lexicon is embedded in the package in a
   compiled form.
-- **The open part-of-speech corpus** of the WordSense project (<https://github.com/demaconsulting/WordSense>), a related
-  project with taggers of its own: the annotations and the selection are CC0 1.0, and the sentences are public domain in
-  the United States or come from the Tatoeba CC0 export. The silver data (Tatoeba and Project Gutenberg text), the
-  imperative, compound, headings and technical-text training sources (text of US federal government documents;
-  17 U.S.C. 105) and the evaluation sets follow the same terms.
+- **The open part-of-speech corpus** authored by DEMA Consulting: the annotations and the selection are CC0 1.0, and the
+  sentences are public domain in the United States or come from the Tatoeba CC0 export. The silver data (Tatoeba and
+  Project Gutenberg text), the imperative, compound, headings and technical-text training sources (text of US federal
+  government documents; 17 U.S.C. 105) and the evaluation sets follow the same terms.
 
 **AI-generated annotations:** language models wrote the tags of the open corpus, of the silver data and of the
 imperative, compound, headings and technical-text sources, and no human has reviewed them.

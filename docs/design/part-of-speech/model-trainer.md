@@ -263,10 +263,10 @@ them (by id and normalized URL, through the URL of the draft row), and every com
 it: a document listed by URL under another source id is not collected by `candidates`, its decided items are dropped,
 and one id with two different URLs in the two tables is an error (exit code 1, nothing written) for every command, not
 only for `build`. The committed record alone drops the decided items of a source. The hard tranche
-(`shapes_dev.py --tranche hard`) is selected by a rule that is independent of the PartOfSpeech model: the numbers of the
-WordSense Basic classifier (HMM tagger plus cue model) from the standalone harness `tools/data/hmm-tags` (not in the
-solution, no reference to this library, a pinned DLL outside the repository), the lexicon and the text. Its quota gate
-is a set of floors and caps per shape instead of exact counts. The rule and its record are in
+(`shapes_dev.py --tranche hard`) is selected by a rule that is independent of the PartOfSpeech model: the numbers of an
+earlier DEMA Consulting Basic tagger (HMM tagger plus cue model), produced outside this repository with a pinned DLL
+(the file `hmm.tsv`, whose header records the source commit and the DLL SHA-256), the lexicon and the text. Its quota
+gate is a set of floors and caps per shape instead of exact counts. The rule and its record are in
 `data/eval/shapes-dev/README.md`. The three single-shape tranches (`tools/data/shapes_dev_extra.py`) follow the same
 discipline: the `compound-head` tranche uses the pinned numbers of the same classifier (the SHA-256 of `hmm.tsv` and
 `tokens.tsv` are constants of the tool, so edited mass cells are refused), the `headings` and `named-state` tranches use
@@ -278,18 +278,18 @@ tranches and the two follow-up training sources `compound2` and `headings2` come
 `tools/data/followup_data.py`. Its rule and every constant of it are in the tool, among them the SHA-256 pins of its
 inputs (`candidates` refuses an input whose bytes differ) and the caps and floors of the quota gates; it uses the same
 frozen blind-labeling commands of `shapes_dev.py` and obeys the same discipline (no PartOfSpeech model, no held-out set
-except through the opaque keys, the numbers of the contested band of `compound-head-2` from the pinned WordSense Basic
-classifier, a quota gate of floors and caps per group). The leakage helpers take an optional `skip_tranches` argument,
-which the builder uses to skip its own two tranches, so that a rebuild never sees its own output. The four technical
-tranches and the four technical training sources `deverbal`, `terms`, `steps` and `clauses` come from one more tool,
-`tools/data/technical_data.py` (its frames are in `technical_frames.py`, and `term_divergence.py` counts the runs that
-the convention of the capitalized defined terms changes in the other sources). It uses the same frozen blind-labeling
-commands of `shapes_dev.py`. The frames select by position and lexicon only, the contested band of the development
-products of the deverbal heads, step lines and clause verbs comes from the pinned WordSense Basic classifier, its inputs
-(the draft document list, the tokens, the classifier mass and `data/CONVENTIONS.md`) are pinned by SHA-256 constants of
-the tool, the tool names no PartOfSpeech weights, decoder or tagger and no probe file, and a build refuses below a floor
-unless `--allow-short` is given and never waives a cap. The rule and its record are in `data/technical/README.md` and
-the trainer run log.
+except through the opaque keys, the numbers of the contested band of `compound-head-2` from the pinned earlier DEMA
+Consulting Basic tagger, a quota gate of floors and caps per group). The leakage helpers take an optional
+`skip_tranches` argument, which the builder uses to skip its own two tranches, so that a rebuild never sees its own
+output. The four technical tranches and the four technical training sources `deverbal`, `terms`, `steps` and `clauses`
+come from one more tool, `tools/data/technical_data.py` (its frames are in `technical_frames.py`, and
+`term_divergence.py` counts the runs that the convention of the capitalized defined terms changes in the other sources).
+It uses the same frozen blind-labeling commands of `shapes_dev.py`. The frames select by position and lexicon only, the
+contested band of the development products of the deverbal heads, step lines and clause verbs comes from the pinned
+earlier DEMA Consulting Basic tagger, its inputs (the draft document list, the tokens, the classifier mass and
+`data/CONVENTIONS.md`) are pinned by SHA-256 constants of the tool, the tool names no PartOfSpeech weights, decoder or
+tagger and no probe file, and a build refuses below a floor unless `--allow-short` is given and never waives a cap. The
+rule and its record are in `data/technical/README.md` and the trainer run log.
 
 The training sources of `training.json` are the open corpus, MASC, the silver corpus, the imperative source
 (`data/imperative/imperative.tsv`, weight 1), the compound sources `compound` and `compound2`

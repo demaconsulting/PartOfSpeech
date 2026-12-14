@@ -7,7 +7,7 @@ This record belongs to the sixth held-out evaluation of the model family: the he
 ## Run
 
 - Model image SHA-256: `42352bed32845de78380dcda387aac3915468ed9cf4929e8571b95486f7e245b`
-- Selection artifact SHA-256: `07b961017501ef54db083285375ce749f4580d5d3993cc4e4044f8ba8f0b273f` (rule `nv-pooled-dev-v1`)
+- Selection artifact SHA-256: `d89fe0d51e543442977bfb1b11072c6019ee276767241826d9f2d907aab4c064` (rule `nv-pooled-dev-v1`)
 - Bootstrap: 1,000 resamples over documents, seed 1; 95% percentile intervals. Sets without documents resample rows or sentences.
 - Runtime: .NET 10.0.14 on Microsoft Windows 10.0.26100
 - Throughput of the default tagger on the open test split, one thread: 726,338 tokens per second.
@@ -16,10 +16,10 @@ Inputs:
 
 | Input | SHA-256 |
 | --- | ---: |
-| open-test | `4ace975398873515febee48cb841c2738c48d1cc83c0b7a81704372cedda6476` |
+| open-test | `180081b6569c457e50ea67aa07fe53b3d6f4c4d3fdca799e224bc5b4825b5f3b` |
 | gold-v2-test | `11b4a38e2cb1154d063d503b289c4a40ae1ba0c7009b92bf4a069a4dc3317cfb` |
 | shape-probe | `5d1ebe3a7fd64c20aeb1388c95c2fff2d97792f9761375bed8b52740e0d89105` |
-| challenge-set | `7593d2ca261984c7c347f130d1d1f639b85515a4d74f39ece3fc60577a2e3aaf` |
+| challenge-set | `5d079162a8ac53aeef043e259875bf9652bc6530bf16312fb318e1f1a092a32e` |
 | ud-test-source | `fa024f43dc5da3c5ac02563bc9bd0e974f46cbb1560823976a8f342a37dc494a` |
 | ud-test-mapped | `fdb535bdbbc4ece79826323e450fc30a686543358c0f0c958deb8289850f6695` |
 
@@ -110,38 +110,38 @@ The tokens that the model did not tag as the gold says (gold tag, chosen tag, co
 
 | Sentence | Tokens | Misses | Misses in detail |
 | --- | ---: | ---: | ---: |
-| wordsense-ste-probe-s1 | 9 | 3 | Theta NOUN/PROPN 0.99; Gantry NOUN/PROPN 0.94; Robot NOUN/PROPN 0.89 |
-| wordsense-ste-probe-s2 | 15 | 4 | P NOUN/PROPN 0.61; / PUNCT/SYM 0.49; N NOUN/PROPN 0.97; Assembly NOUN/PROPN 0.80 |
-| wordsense-ste-probe-s3 | 9 | 0 |  |
-| wordsense-ste-probe-s4 | 5 | 0 |  |
-| wordsense-ste-probe-s5 | 9 | 2 | N NOUN/PROPN 0.63; · SYM/X 0.47 |
-| wordsense-ste-probe-s6 | 8 | 0 |  |
-| wordsense-ste-probe-s7 | 8 | 2 | Z-Axis NOUN/PROPN 0.87; Carriage NOUN/PROPN 0.81 |
-| wordsense-ste-probe-s8 | 8 | 0 |  |
-| wordsense-ste-probe-s9 | 7 | 0 |  |
-| wordsense-ste-probe-s10 | 7 | 1 | Theta NOUN/PROPN 0.99 |
-| wordsense-ste-probe-s11 | 7 | 0 |  |
-| wordsense-ste-probe-s12 | 7 | 0 |  |
-| wordsense-ste-probe-s13 | 8 | 2 | Gantry NOUN/PROPN 0.94; Robot NOUN/PROPN 0.89 |
-| wordsense-ste-probe-s14 | 7 | 0 |  |
-| wordsense-ste-probe-s15 | 7 | 0 |  |
-| wordsense-ste-probe-s16 | 11 | 0 |  |
-| wordsense-ste-probe-s17 | 8 | 1 | is VERB/AUX 0.70 |
-| wordsense-ste-probe-s18 | 11 | 0 |  |
-| wordsense-ste-probe-s19 | 11 | 0 |  |
-| wordsense-ste-probe-s20 | 7 | 0 |  |
-| wordsense-ste-probe-s21 | 8 | 0 |  |
-| wordsense-ste-probe-s22 | 9 | 0 |  |
-| wordsense-ste-probe-s23 | 7 | 0 |  |
-| wordsense-ste-probe-s24 | 7 | 0 |  |
-| wordsense-ste-probe-s25 | 7 | 0 |  |
-| wordsense-ste-probe-s26 | 15 | 2 | N NOUN/PROPN 0.62; · SYM/X 0.52 |
-| wordsense-ste-probe-s27 | 6 | 0 |  |
-| wordsense-ste-probe-s28 | 8 | 1 | Theta NOUN/PROPN 0.99 |
-| wordsense-ste-probe-s29 | 8 | 1 | cracked ADJ/VERB 0.64 |
-| wordsense-ste-probe-s30 | 10 | 2 | Assembly NOUN/PROPN 0.66; OFF ADJ/NOUN 0.41 |
-| wordsense-ste-probe-s31 | 9 | 0 |  |
-| wordsense-ste-probe-s32 | 9 | 0 |  |
+| dema-ste-probe-s1 | 9 | 3 | Theta NOUN/PROPN 0.99; Gantry NOUN/PROPN 0.94; Robot NOUN/PROPN 0.89 |
+| dema-ste-probe-s2 | 15 | 4 | P NOUN/PROPN 0.61; / PUNCT/SYM 0.49; N NOUN/PROPN 0.97; Assembly NOUN/PROPN 0.80 |
+| dema-ste-probe-s3 | 9 | 0 |  |
+| dema-ste-probe-s4 | 5 | 0 |  |
+| dema-ste-probe-s5 | 9 | 2 | N NOUN/PROPN 0.63; · SYM/X 0.47 |
+| dema-ste-probe-s6 | 8 | 0 |  |
+| dema-ste-probe-s7 | 8 | 2 | Z-Axis NOUN/PROPN 0.87; Carriage NOUN/PROPN 0.81 |
+| dema-ste-probe-s8 | 8 | 0 |  |
+| dema-ste-probe-s9 | 7 | 0 |  |
+| dema-ste-probe-s10 | 7 | 1 | Theta NOUN/PROPN 0.99 |
+| dema-ste-probe-s11 | 7 | 0 |  |
+| dema-ste-probe-s12 | 7 | 0 |  |
+| dema-ste-probe-s13 | 8 | 2 | Gantry NOUN/PROPN 0.94; Robot NOUN/PROPN 0.89 |
+| dema-ste-probe-s14 | 7 | 0 |  |
+| dema-ste-probe-s15 | 7 | 0 |  |
+| dema-ste-probe-s16 | 11 | 0 |  |
+| dema-ste-probe-s17 | 8 | 1 | is VERB/AUX 0.70 |
+| dema-ste-probe-s18 | 11 | 0 |  |
+| dema-ste-probe-s19 | 11 | 0 |  |
+| dema-ste-probe-s20 | 7 | 0 |  |
+| dema-ste-probe-s21 | 8 | 0 |  |
+| dema-ste-probe-s22 | 9 | 0 |  |
+| dema-ste-probe-s23 | 7 | 0 |  |
+| dema-ste-probe-s24 | 7 | 0 |  |
+| dema-ste-probe-s25 | 7 | 0 |  |
+| dema-ste-probe-s26 | 15 | 2 | N NOUN/PROPN 0.62; · SYM/X 0.52 |
+| dema-ste-probe-s27 | 6 | 0 |  |
+| dema-ste-probe-s28 | 8 | 1 | Theta NOUN/PROPN 0.99 |
+| dema-ste-probe-s29 | 8 | 1 | cracked ADJ/VERB 0.64 |
+| dema-ste-probe-s30 | 10 | 2 | Assembly NOUN/PROPN 0.66; OFF ADJ/NOUN 0.41 |
+| dema-ste-probe-s31 | 9 | 0 |  |
+| dema-ste-probe-s32 | 9 | 0 |  |
 
 ## Precision and recall by tag: open-test
 

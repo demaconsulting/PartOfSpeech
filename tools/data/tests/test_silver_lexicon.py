@@ -271,7 +271,7 @@ class AnalysesBuildTests(unittest.TestCase):
         self.assertIn("tests\ttest NOUN Number=Plur\ttest VERB Person=3|Tense=Pres", lines)
         self.assertIn("the\tthe DET", lines)
         self.assertTrue(any("spellings=2, analyses=3" in line for line in lines))
-        self.assertTrue(any(common.WORDSENSE_COMMIT in line for line in lines))
+        self.assertTrue(any(common.SOURCE_COMMIT in line for line in lines))
         with tempfile.TemporaryDirectory() as folder:
             path = os.path.join(folder, "analyses.tsv")
             build_lexicon.write_analyses(analyses, path)

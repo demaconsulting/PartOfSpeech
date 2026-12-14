@@ -9,8 +9,8 @@ workflow runs (see *Tests* below); the importers and the other checks are not ru
 
 ## Why Python
 
-- **Precedent:** the WordSense project's `tools/open-corpus` and the experiments that produced the data are Python; the
-  importers here are mechanical ports of that code, which keeps the conversions auditable against their origin.
+- **Precedent:** the earlier DEMA Consulting open-corpus scripts and the experiments that produced the data are Python;
+  the importers here are mechanical ports of that code, which keeps the conversions auditable against their origin.
 - **Standard library only** (`re`, `csv`, `tarfile`, `urllib`, `hashlib`, `unittest`): no `pip install`, no
   requirements file, no version pin to maintain; the quality-checks job of the workflow provisions Python with
   GitHub Actions `setup-python` for these tools only (YAML is linted by the .NET YamlLint tool, not by Python).
@@ -36,7 +36,8 @@ Run from the repository root. Scripts take their input locations as arguments or
   (`parse_status`, `base_status`, `format_status`), LF/UTF-8 writer, SHA-256, pinned download, sentence keys, clitic
   splitter, lexicon reader and token-shape rules; **Notes**: unit tested
 - `import_open.py`: **Purpose**: open corpus to `data/open/` (UPOS projection, `sources.tsv`, `LICENSE`); **Notes**:
-  `--source-dir <WordSense checkout>` or download
+  `--source-dir <directory of the pinned input files>` (required; the pinned DEMA Consulting source files are kept
+  outside this repository and are never downloaded)
 - `import_eval.py`: **Purpose**: shape probe, gold v2 and the STE challenge set to `data/eval/`; **Notes**: same
 - `import_masc.py`: **Purpose**: MASC Penn trees to `data/masc/` (`ptb_to_upos`, leakage exclusion, mapping audit);
   **Notes**: `--archive`, `--exclude-genre`; writes `sources.tsv`, `excluded-documents.tsv` and `dropped-sentences.tsv`
@@ -50,7 +51,7 @@ Run from the repository root. Scripts take their input locations as arguments or
   and features of the form rows behind each spelling; the default run writes both, in that order); `--analyses-only`
   writes only `analyses.tsv` from the committed `lexicon.tsv`; `--check-analyses` rebuilds it from the pinned form
   tables and exits 1 if the committed file differs; `--write-pins` writes the form pin manifest; **Notes**:
-  `--wordsense-dir`, `--k`, `--masc-k`; after a change of `analyses.tsv` run `make_manifest.py` and
+  `--source-dir`, `--k`, `--masc-k`; after a change of `analyses.tsv` run `make_manifest.py` and
   `dotnet run --project tools/LexiconCompiler`
 - `check_lexicon.py`: **Purpose**: coverage report (`coverage.tsv`, `COVERAGE.md`), gate G1, `--sweep`; **Notes**: exit
   code 1 if the gate fails
@@ -133,17 +134,17 @@ Run from the repository root. Scripts take their input locations as arguments or
   `check-batches` / `validate-output` / `status` (blind batches, reusing the `adjudicate.py` batch format), `decide`
   (the decision rule), `sample` and `review-result` (the model review, stop below 95% precision), `build` (`dev.tsv`,
   `sources.tsv`, `excluded-sources.tsv`), `report` (counts for the README). `--tranche hard` (before the command) is the
-  profile of the hard tranche: `hard.tsv`, `hard-sources.tsv`; targets chosen by the contested band of the WordSense
-  Basic classifier (`hmm.tsv` of the harness below), hardest first, standard-tranche sentences excluded, floors and caps
-  instead of exact counts; **Notes**: needs a work folder outside the repository (`--work`, required and before the
-  command: `sources-draft.tsv`, `text/<source_id>.txt`, `authored/<shape>.tsv`, optional `excluded-sources.tsv` for
-  documents the owner dropped (optional only because the committed record is required by `exclusions`, `candidates`,
-  `decide`, `sample`, `build` and `report`; one function, `load_exclusions`, reads and validates both tables and every
-  command gets its exclusions only through it: a URL listed under another id is honored, one id with two URLs is
-  refused), `hmm.tsv` for the hard tranche; the layout and the pre-registered rule of the hard tranche are in the
-  script's docstring); stdlib only; never calls a model and reads no PartOfSpeech model file; sees the held-out sets
-  only through `leakage.held_out_overlap_keys()` (an opaque set of hashes, probe sentence column only) as an exclusion
-  filter and prints no probe text; `build` refuses a document listed in the committed
+  profile of the hard tranche: `hard.tsv`, `hard-sources.tsv`; targets chosen by the contested band of the earlier DEMA
+  Consulting Basic tagger (`hmm.tsv`, produced outside this repository, see below), hardest first, standard-tranche
+  sentences excluded, floors and caps instead of exact counts; **Notes**: needs a work folder outside the repository
+  (`--work`, required and before the command: `sources-draft.tsv`, `text/<source_id>.txt`, `authored/<shape>.tsv`,
+  optional `excluded-sources.tsv` for documents the owner dropped (optional only because the committed record is
+  required by `exclusions`, `candidates`, `decide`, `sample`, `build` and `report`; one function, `load_exclusions`,
+  reads and validates both tables and every command gets its exclusions only through it: a URL listed under another id
+  is honored, one id with two URLs is refused), `hmm.tsv` for the hard tranche; the layout and the pre-registered rule
+  of the hard tranche are in the script's docstring); stdlib only; never calls a model and reads no PartOfSpeech model
+  file; sees the held-out sets only through `leakage.held_out_overlap_keys()` (an opaque set of hashes, probe sentence
+  column only) as an exclusion filter and prints no probe text; `build` refuses a document listed in the committed
   `data/eval/shapes-dev/excluded-sources.tsv` and a missed quota (standard: 120 targets per shape, 100 controls, lemma
   caps, 30% authored share; hard: floors 80/40/70/0/80 and caps 100/100/100/0/100 per shape, controls 50 to 60) unless
   `--allow-short`; the trainer command `shapes-tokenize` needs the .NET SDK
@@ -188,10 +189,10 @@ Run from the repository root. Scripts take their input locations as arguments or
   140 lines is a scarcity stop): `exclusions` and `preflight` (the used-document index holds all earlier tables, counts
   only), `partition` (every document family goes to the DEV or the TRAIN side, seeded by the family key), `lines`
   (stand-alone heading, table-of-contents and labeled step-title lines), `tokenize`, `pilot` and `pilot-result`,
-  `candidates --product` (strength-0 imperative frame, `initial-noun` frame, the contested band of the pinned WordSense
-  mass for `compound-head-2`; refuses until the inputs are pinned), `build --product` (the quota gates, caps and floors
-  of the rule, `--allow-short`, `--omit-document`), `sample`, `review-result`, `report`, `prompt` (the frozen labeler
-  prompt of PR #19 with the appendix); the blind labeling is the unchanged
+  `candidates --product` (strength-0 imperative frame, `initial-noun` frame, the contested band of the pinned earlier
+  DEMA Consulting Basic tagger mass for `compound-head-2`; refuses until the inputs are pinned), `build --product` (the
+  quota gates, caps and floors of the rule, `--allow-short`, `--omit-document`), `sample`, `review-result`, `report`,
+  `prompt` (the frozen labeler prompt of PR #19 with the appendix); the blind labeling is the unchanged
   `shapes_dev.py export / check-batches / validate-output / status / decide --round <round>`; **Notes**: needs a work
   folder outside the repository (`--work`; the layout of `compound_heading_data.py` plus `streams.tsv`, `partition.tsv`
   and the rounds `hdg-pilot`, `chd2`, `chd2c`, `hdg2dev`, `cmp2`, `hdg2`); stdlib only; imports `shapes_dev.py`,
@@ -207,7 +208,8 @@ Run from the repository root. Scripts take their input locations as arguments or
   enumerated, bulleted and short stand-alone lines and the sentence units), `tokenize`, `pilot` and `pilot-result` (the
   S2 pilot of 100 candidates; the gate is at least 60 `noun` candidates and at least 40% confirmed as NOUN by both
   labelers; a failed gate refuses only the S2 commands), `candidates --product [--round]` (the frames of
-  `technical_frames.py`, the contested band of the pinned WordSense mass for the development targets of S1, S3 and S4,
+  `technical_frames.py`, the contested band of the pinned earlier DEMA Consulting Basic tagger mass for the development
+  targets of S1, S3 and S4,
   0.10 <= q < 0.97, and for S4 0.10 <= q without an upper bound (amendment A1), the S4 target frame also takes a verb
   followed by a direct object without a determiner, flag `np`, capped at 60% of the kept targets (amendment A2); `bands`
   prints counts only of the development target hits by band of that mass; refuses an input whose bytes differ from the
@@ -243,11 +245,13 @@ Run from the repository root. Scripts take their input locations as arguments or
   repository (`--work`, before the command; the layout of `shapes_dev.py`); stdlib only; imports `shapes_dev.py`
   read-only; never calls a model and reads no PartOfSpeech model file (a data test scans its source); the pre-registered
   rule is in the script's docstring
-- `hmm-tags/`: **Purpose**: standalone C# console tool (not in the solution, so `build.ps1`, `lint.ps1` and CI never
-  build it): `form|POS|pNoun|pVerb` per token of the WordSense Basic classifier (HMM tagger plus cue model) for the
-  selection of the hard tranche and of the `compound-head` tranche; see its [README](hmm-tags/README.md); **Notes**:
-  needs a pinned copy of `DemaConsulting.WordSense.dll` outside the repository (`-p:WordSenseDll=PATH`); the header of
-  its output records the WordSense commit and the DLL SHA-256; no reference to the PartOfSpeech library
+- `hmm.tsv` (not in the repository, no tool of this directory writes it): **Purpose**: the numbers of an earlier DEMA
+  Consulting Basic tagger (HMM tagger plus cue model), produced outside this repository, that select the hard tranche
+  and the `compound-head` tranche; **Notes**: the first line is `# hmm-tags 1: ...`, the header records `source_commit`,
+  `dll_sha256` (the DLL that ran), `input_sha256` (SHA-256 of the `tokens.tsv` that was tagged) and `sentences`, then
+  one line per sentence in input order with one tab-separated cell `form|POS|pNoun|pVerb` per token (POS `?` when the
+  tagger has no analysis, masses with three decimals; a reader splits a cell from the right because a token may contain
+  `|`); `shapes_dev.py` refuses a file whose SHA-256, commit or DLL SHA-256 is not the pinned one
 
 Technical-text additions to the shared tools (all additive; the outputs for the earlier data are unchanged):
 `leakage.py` lists the four tranches `shapes-dev-deverbal-heads`, `-defined-terms`, `-step-lines` and `-clause-verbs`
@@ -260,9 +264,9 @@ lint-only files (never corrected); `shapes_dev.py` knows the technical shapes (`
 `step-line`, `v-clause-ambiguous`) in its decision and its report; `shapes_dev_extra.py` `scan_units` takes the line
 folder, the noise rule and the token range of a caller and `tokenize` also reads `steps/`.
 
-Pins (`pins/`): `wordsense-inputs.tsv` (open corpus and evaluation inputs), `wordsense-form.manifest.tsv` (151 form
-tables), `masc.tsv` (the MASC archive), `ud-ewt.tsv` (the UD files). All WordSense inputs are at commit
-`6530de1928baf30f9a14446a54bfb5dd5f67b41c`.
+Pins (`pins/`): `source-inputs.tsv` (open corpus and evaluation inputs), `form-tables.manifest.tsv` (151 form tables),
+`masc.tsv` (the MASC archive), `ud-ewt.tsv` (the UD files). All DEMA Consulting source inputs are at source commit
+`6530de1928baf30f9a14446a54bfb5dd5f67b41c` and are kept outside this repository (`--source-dir`).
 
 ## Tests
 
@@ -274,15 +278,15 @@ python -m unittest discover -s tools/data/tests
 The unit tests cover the shared helpers, the Penn Treebank mapping, the silver derivation, the lexicon rules (including
 the homograph-number parse of entry ids, the analyses: lemma of an entry id with its escapes, feature notation and
 vocabulary guard, derived tags without analysis, ordering and the table round trip), sanity checks of the committed data
-(tag set, manifest, lexicon gate, `analyses.tsv` header, order, subset of the lexicon and the full rebuild when the form
-cache exists) and the correction tools: the overlay (`test_corrections_overlay.py`), the rules and their guards on the
-fixture sentences of `convention-cases.tsv` (`test_corrections_rules.py`), the linter (`test_corrections_linter.py`),
-the generator (`test_corrections_generator.py`, including the check that the committed tables are valid against the
-committed corpora) and the adjudication tool (`test_corrections_adjudication.py`: cell escaping, blind batches, bands
-and cap, the output validator, the decision rule, the table, the sample and the gate, on the miniature data folder).
-`corrections-cases.tsv` and `candidate-cases.tsv` hold the row cases that both this validator and the C# data tests are
-held to (as `status-cases.tsv` does for the status cell); `corrections_testdata.py` builds the miniature data folder of
-the tests.
+(tag set, manifest, lexicon gate, `analyses.tsv` header, order, subset of the lexicon and the full rebuild when
+`PARTOFSPEECH_SOURCE_DIR` names the directory of the pinned input files) and the correction tools: the overlay
+(`test_corrections_overlay.py`), the rules and their guards on the fixture sentences of `convention-cases.tsv`
+(`test_corrections_rules.py`), the linter (`test_corrections_linter.py`), the generator
+(`test_corrections_generator.py`, including the check that the committed tables are valid against the committed corpora)
+and the adjudication tool (`test_corrections_adjudication.py`: cell escaping, blind batches, bands and cap, the output
+validator, the decision rule, the table, the sample and the gate, on the miniature data folder). `corrections-cases.tsv`
+and `candidate-cases.tsv` hold the row cases that both this validator and the C# data tests are held to (as
+`status-cases.tsv` does for the status cell); `corrections_testdata.py` builds the miniature data folder of the tests.
 
 **Developer-run tests.** `test_shapes_dev.py` tests the development-set builder on a miniature data and work folder
 (exclusions, position heuristics, leakage and probe filters, blind export, the decision rule, selection caps, build, the

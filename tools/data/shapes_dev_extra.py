@@ -10,7 +10,7 @@ was fixed and amended (commits, pool sizes, rounds) is in the trainer RUN-LOG.md
 rule". This docstring does not repeat either. In short: the tranche ids are `compound-head`, `headings` and `named-state` (files `<id>.tsv`, `<id>-sources.tsv`,
 `<id>-leakage-report.tsv`; ids `shapes-dev-<id>-NNNN`), their shapes are `n-compound-head-ambiguous` (the head of a noun compound outside the frame of
 `n-compound-head`), `heading-titlecase` (words of Title Case heading lines, exact tags) and `n-named-state` (a state or position name after a preposition), and a
-candidate is chosen by position and lexicon only (`compound-head` also by the contested band of the WordSense Basic classifier), never by a PartOfSpeech model.
+candidate is chosen by position and lexicon only (`compound-head` also by the contested band of the earlier DEMA Consulting Basic tagger), never by a PartOfSpeech model.
 Constants of the rule (budgets, caps, floors, the band) are the module constants below.
 `build` writes a tranche only when its quota gate is met: `--allow-short` waives a floor or the cap of a stratum (the misses are listed as warnings), never a lemma cap.
 
@@ -63,7 +63,7 @@ HEADING_ROLE = {"heading-noun": "target", "heading-imperative": "target", "headi
 SAMPLE_KEY_COLUMNS = ("item", "kind", "cand_id", "shape", "target", "shown_tag", "agreed_tag", "tranche")
 
 # pre-registered pins (see data/eval/shapes-dev/README.md, "Inputs of the Selection"): the SHA-256 of the bytes of the work folder's tokens.tsv
-# (the harness input) and hmm.tsv (the WordSense Basic mass of every token; used by `compound-head` only)
+# (the harness input) and hmm.tsv (the Basic tagger mass of every token; used by `compound-head` only)
 TOKENS_SHA256 = "5b800937b439b53a54c76d270c23ca510a26967716c45f748aa31cd658a8b055"
 HMM_SHA256 = "f20d0952ab09b838c32fa56d4c14f45743db60d74db0fefaabea5150499ed6f1"
 
@@ -501,7 +501,7 @@ def candidate_rows(work, data_dir, tranche, hmm=None, seed=SEED, include_ud=True
                    exclude_keys=frozenset(), control_room=None):
     """(rows, report lines, stats): the candidates of one tranche (see the README, "The Rule").
 
-    `hmm` is the HmmTable of the pinned W/hmm.tsv (compound-head only: the contested band of the WordSense Basic classifier).
+    `hmm` is the HmmTable of the pinned W/hmm.tsv (compound-head only: the contested band of the earlier DEMA Consulting Basic tagger).
     `round_name` is a top-up round (the README rule, items 2 and 3): `h2` of the headings tranche writes only `heading-imperative`
     candidates, with the `verb_only` frame; `h3` of the compound-head tranche writes only controls, for the lemmas of `control_room`
     ({lemma: controls that the build still takes}); both use only units that are not in `exclude_keys` (the sentence keys of the earlier candidates)."""
@@ -892,7 +892,7 @@ def header_lines(tranche):
         "# judged word = per sentence: shape (%s), role (target | control), target (zero-based token index), lemma, origin (real)%s; "
         "the judged word is never disputed" % (SHAPE_OF[tranche], ", kind (noun | imperative | proper)" if tranche == "headings" else ""),
         "# selection = %s; the gold is the agreement of two blind labelers (see README.md)" % {
-            "compound-head": "the contested band of the WordSense Basic classifier, hardest first",
+            "compound-head": "the contested band of the earlier DEMA Consulting Basic tagger, hardest first",
             "headings": "Title Case heading lines of federal documents, by position and lexicon only",
             "named-state": "state, position and setting names after a preposition, by position and lexicon only"}[tranche],
         "# use = development only: select settings here, never train on it, never report it as a held-out figure",

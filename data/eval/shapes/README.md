@@ -9,11 +9,11 @@ it.
 
 ## Source and Provenance
 
-- **Source:** the shape probe of the WordSense project (`corpus/shapes/probe.tsv`, commit
+- **Source:** the shape probe authored by DEMA Consulting (`corpus/shapes/probe.tsv`, source commit
   `6530de1928baf30f9a14446a54bfb5dd5f67b41c`, SHA-256
   `5d1ebe3a7fd64c20aeb1388c95c2fff2d97792f9761375bed8b52740e0d89105`), copied unchanged by
   `python tools/data/import_eval.py`.
-- **How produced (by the WordSense project):** the sentences are project-authored: a language model (`gpt-5.6-luna`)
+- **How produced:** the sentences are project-authored: a language model (`gpt-5.6-luna`)
   wrote one sentence for a requested lemma, part of speech and shape. Two independent labelers (`gpt-6.1-sol` and
   `claude-sonnet-5.5`) labeled the part of speech of the braced word without seeing the intended one. A sentence was
   kept only when both gave the same part of speech with high confidence, and that is the gold of the row. The set was

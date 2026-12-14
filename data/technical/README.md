@@ -49,7 +49,9 @@ are what each source contains. The record of the builds is in the trainer run lo
   tokenized units `dfe0ba191496d53727c1dcea8d2d5e0841a7885a4ad9c489e7f8b81f6f7ef4aa`, the classifier mass of every
   sentence for the band of the development products (`hmm.tsv`)
   `43432b1a2522bf6e85b7a6e380dfaa4d94a5b26a066e94fa0b8c127c9bf602f7` and `data/CONVENTIONS.md`
-  `42da154c60272dc9a105c5496fa3c8797cffa81cfb55d34505497b33520e5bb2`.
+  `82314f02a6b35c18d31944780e713706f33c7b23fff26a204bd37683f2c43e96` (the file that the labelers read had SHA-256
+  `42da154c60272dc9a105c5496fa3c8797cffa81cfb55d34505497b33520e5bb2`; only wording that names the corpus guideline and
+  the earlier tagger changed afterwards).
 - **How produced:**
   `python tools/data/technical_data.py --work <work-folder> build --product deverbal|terms|steps|clauses --allow-short`
   (the builder and its rule are in `technical_data.py`; the normative text is its docstring and, for the frames, the

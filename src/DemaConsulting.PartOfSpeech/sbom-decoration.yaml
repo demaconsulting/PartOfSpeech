@@ -5,8 +5,8 @@ schema: sbommark-decoration/1
 # package of their own, and the data that they were derived from is not part of the package either. The licenses,
 # attribution and statement of changes that THIRD-PARTY-NOTICES.md and PACKAGE-LICENSE.md give are the evidence; this
 # file only records them in the SBOM. A "contains" edge below means "is adapted into", not "is copied into": the
-# lexicon holds spellings and tags adapted from Open English WordNet (derived from Princeton WordNet), MASC, the Moby
-# list and the WordSense form tables, and the weights were learned in part from MASC. The components have the kind
+# lexicon holds spellings and tags adapted from Open English WordNet (derived from Princeton WordNet), MASC and the Moby
+# list, and the weights were learned in part from MASC. The components have the kind
 # "other" because the kind "data" cannot be written to SPDX without the format-loss error SBM2018 under
 # TreatWarningsAsErrors.
 variables:
@@ -114,19 +114,6 @@ components:
     license: "LicenseRef-Public-Domain-Moby"
     concluded-license: "LicenseRef-Public-Domain-Moby"
     license-text: "The Moby Part-of-Speech List by Grady Ward is in the public domain (Project Gutenberg eBook 3203); no attribution is required."
-  - id: wordsense-forms
-    name: "WordSense form tables"
-    version: "6530de1928baf30f9a14446a54bfb5dd5f67b41c"
-    kind: other
-    purl: "pkg:github/demaconsulting/wordsense@6530de1928baf30f9a14446a54bfb5dd5f67b41c"
-    dependencies-complete: false
-    supplier: {organization: "DEMA Consulting", url: "https://github.com/demaconsulting/WordSense"}
-    homepage: "https://github.com/demaconsulting/WordSense"
-    source: "https://github.com/demaconsulting/WordSense/tree/6530de1928baf30f9a14446a54bfb5dd5f67b41c/data/form"
-    copyright: "Copyright (c) 2026 DEMA Consulting"
-    description: "The form tables (data/form) at this commit: the source of the Open English WordNet and Moby forms, plus the project additions (MIT License) and authored inflections (CC0 1.0)."
-    license: "MIT"
-    concluded-license: "MIT"
 relationships:
   - {from: subject, type: contains, to: lexicon-bin}
   - {from: subject, type: contains, to: weights-bin}
@@ -134,5 +121,4 @@ relationships:
   - {from: open-english-wordnet, type: contains, to: princeton-wordnet}
   - {from: lexicon-bin, type: contains, to: masc}
   - {from: lexicon-bin, type: contains, to: moby-pos}
-  - {from: lexicon-bin, type: contains, to: wordsense-forms}
   - {from: weights-bin, type: contains, to: masc}
