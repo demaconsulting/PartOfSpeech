@@ -4083,9 +4083,8 @@ public class PartOfSpeechDataTests
         // Assert: a license file and no expression (a package has one of them); both files are packed at the root
         Assert.Equal(new[] { PackageLicenseName }, licenseFile);
         Assert.Empty(expressions);
-        foreach (var items in packed)
+        foreach (var item in packed.Select(items => Assert.Single(items)))
         {
-            var item = Assert.Single(items);
             var include = ((string?)item.Attribute("Include"))!.Replace('\\', '/');
             Assert.True(File.Exists(Path.GetFullPath(Path.Join(Path.GetDirectoryName(projectFile)!, include))));
             Assert.Equal("true", (string?)item.Attribute("Pack"));

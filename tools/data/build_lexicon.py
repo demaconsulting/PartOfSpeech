@@ -376,7 +376,7 @@ def analyses_differences(expected_lines, actual_lines, limit=10):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--source-dir", help="directory that holds the pinned input files (DEMA Consulting source commit; required to read the form tables)")
+    parser.add_argument("--source-dir", required=True, help="directory that holds the pinned input files (DEMA Consulting source commit; every mode reads or pins the form tables there)")
     parser.add_argument("--k", type=int, default=1, help="minimum count of a (spelling, tag) in open/train.tsv (0 = no attestation)")
     parser.add_argument("--masc-k", type=int, default=2, help="minimum count of a (spelling, tag) in masc.tsv (0 = not used)")
     parser.add_argument("--write-pins", action="store_true", help="write the form pin manifest from --source-dir and exit")

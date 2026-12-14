@@ -6,6 +6,11 @@ analysis, it reads the same files the analyzer reads, and it changes no rule, no
 analyzer (beta3-tech/analyze_tech.py) validates some inputs only weakly; see README.md in this folder. A future harness must make these
 checks fail closed inside its own analyzer.
 
+HISTORICAL, NOT EXECUTED by any test, lint check or CI job. FROZEN_INPUTS below are the SHA-256 values of the development files as they were
+when the 48 runs were made; the header comments of `hard.tsv`, `compound-head.tsv`, `compound-head-2.tsv` and `open/dev.tsv` were rewritten
+afterwards (provenance cleanup), so the on-disk checks of this script no longer match them on a current checkout. Run it on commit c085e2b (see
+the section "Frozen analysis scripts" of the README.md in this folder).
+
 Checks (every check prints one PASS or FAIL line; any FAIL makes the exit code 1). Every check is fail closed: a missing field, series,
 row, block or file is an error, never a default, and a check with nothing to check fails.
 

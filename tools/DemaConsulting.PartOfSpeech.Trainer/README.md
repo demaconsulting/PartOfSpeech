@@ -396,6 +396,39 @@ Training is single-threaded. Peak memory is about 0.5 GB at `hashBits` 21 and 1 
 `2^hashBits * 17` cells; the shipped model uses 19 bits and needs about 0.2 to 0.6 GB); do not use 23 or 24. On a shared
 machine run it at below-normal priority with a restricted processor affinity, one process at a time.
 
+## Frozen analysis scripts (historical, not executed)
+
+The analysis scripts of the experiments (`context-features/analyze_arms.py`, `imperative-data/analyze_imperative.py`,
+`compound-heading/analyze_compound_heading.py`, `compound-heading-2/analyze_followup.py`, `beta3-tech/analyze_tech.py`)
+are pre-registered and frozen by the hashes in `RUN-LOG.md`, and `beta3-tech-audit/audit_runs.py` checks the same
+recorded values. They are a record of the experiments, which ran on the data as it was at the time: they read the result
+folders of those runs (kept outside this repository), compare the recorded input hashes with the frozen values, and
+check the frozen files on disk. No test, lint check or CI job runs them. Editing them would change the hashes that the
+run log pins, so their frozen values stay as they were.
+
+The data files below had only header comments, and the one id, rewritten in the provenance cleanup that took the
+earlier DEMA Consulting project out of the repository; their text rows and tags are unchanged, and the frozen runs and
+every weight are unaffected. Their bytes changed, so the on-disk checks of the scripts above no longer match them on a
+current checkout (the self-test of `beta3-tech/analyze_tech.py` passed on the commit before the cleanup,
+`c085e2b`; the self-tests of `compound-heading-2/analyze_followup.py` and
+`compound-heading/analyze_compound_heading.py` already failed there, because the data of their experiments was revised
+later). To re-run a script, check out `c085e2b`. The live pins of the repository (`data/MANIFEST.tsv`, the `# input`
+pins of `data/corrections/`, `CONVENTIONS_SHA256` of `tools/data/technical_data.py`, `selectionSha256` of
+`docs/evaluation`) were updated to the new bytes and are checked by the data tests.
+
+- `data/CONVENTIONS.md`: before `42da154c60272dc9a105c5496fa3c8797cffa81cfb55d34505497b33520e5bb2`, now
+  `82314f02a6b35c18d31944780e713706f33c7b23fff26a204bd37683f2c43e96`
+- `data/open/dev.tsv`: before `8caa822515cee179093f068ff4ea7fa62714830d4c50de696bd4403037fc05c7`, now
+  `490b45c2b868ecb685b82addefb181c54214e0981f6d4d92513072df00f1943f`
+- `data/eval/shapes-dev/hard.tsv`: before `c041ae3d8b4b948326d002176bdffa0e5eb2ac0a6fe7d12daed7c3d289db8b22`, now
+  `0a5a0d45d9005db0c615581cf7499eaf2174141cecab76d0db7a46bdc05c5d66`
+- `data/eval/shapes-dev/compound-head.tsv`: before `537e0be3923f585b8f084de4e88f4064624e4f5dc484f84ccd303fed3db924f5`,
+  now `3b57bcc9c0e37206c40f42f77df2bce57b9e95f6213ef1ac4f91f60d88e26004`
+- `data/eval/shapes-dev/compound-head-2.tsv`: before `ffa7e5aef0cff05e6ef9227bce3544e4372109768685fcff8c0395e18220c527`,
+  now `a14b987ab2d16d016972a0e147e13f5a33f771ed51d71bae938f9eef0ce32ad9`
+- `docs/evaluation/operating-points.json`: before `07b961017501ef54db083285375ce749f4580d5d3993cc4e4044f8ba8f0b273f`,
+  now `d89fe0d51e543442977bfb1b11072c6019ee276767241826d9f2d907aab4c064`
+
 ## Run log
 
 `RUN-LOG.md` records every experiment (a Markdown table that must be the last thing in the file). `--log RUN-LOG.md

@@ -161,6 +161,8 @@ def main():
     parser.add_argument("--source-dir", help="directory that holds the pinned input files (for --sweep)")
     args = parser.parse_args()
     if args.sweep:
+        if not args.source_dir:
+            parser.error("--sweep needs --source-dir: the directory that holds the pinned input files")
         sweep(args.source_dir)
         return
     lexicon = common.read_lexicon(args.lexicon)
