@@ -153,9 +153,11 @@ process.
 
 ## License
 
-Copyright (c) DEMA Consulting. The code is licensed under the MIT License. See [LICENSE][link-license] for details; the
-license of the NuGet package, which also covers the embedded lexicon and weights derived from third-party data, is
-[PACKAGE-LICENSE.md][link-package-license], and the attribution notices are in [THIRD-PARTY-NOTICES.md][link-notices].
+Copyright (c) DEMA Consulting. The code is licensed under the MIT License. See [LICENSE][link-license] for details. The
+NuGet package also embeds a lexicon and weights derived from third-party data, so its license is the SPDX expression
+`MIT AND CC-BY-4.0 AND CC-BY-3.0-US`; [PACKAGE-LICENSE.md][link-package-license] says which license covers which part,
+and the attribution notices, which the two Creative Commons licenses require, are in
+[THIRD-PARTY-NOTICES.md][link-notices]. Both files are packed at the root of the package.
 
 By contributing to this project, you agree that your contributions will be licensed under the MIT License.
 

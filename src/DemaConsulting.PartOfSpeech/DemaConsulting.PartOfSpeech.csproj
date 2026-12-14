@@ -13,10 +13,10 @@
     <Company>DEMA Consulting</Company>
     <Description>Pure .NET part-of-speech (Universal POS) tagger from DEMA Consulting: tokenizer, sentence splitter and averaged-perceptron tagger with lexicon-restricted decoding, calibrated confidences and per-token constraints; no native or model-runtime dependencies.</Description>
     <!-- The package embeds data under three licenses (the MIT code, the CC BY 4.0 lexicon and the weights that are
-         trained on CC BY 3.0 US data). nuget.org accepts only license expressions that the OSI or FSF approve, and
-         CC-BY-3.0-US is neither, so the license is a file (a package carries an expression or a file, never both).
-         PACKAGE-LICENSE.md opens with the SPDX expression for scanners. The repository LICENSE stays plain MIT. -->
-    <PackageLicenseFile>PACKAGE-LICENSE.md</PackageLicenseFile>
+         trained on CC BY 3.0 US data), so its license is the SPDX expression of all three. The attribution that the
+         two Creative Commons licenses require is in THIRD-PARTY-NOTICES.md and PACKAGE-LICENSE.md, which are packed
+         at the package root so that they travel with every copy. The repository LICENSE stays plain MIT. -->
+    <PackageLicenseExpression>MIT AND CC-BY-4.0 AND CC-BY-3.0-US</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/demaconsulting/PartOfSpeech</PackageProjectUrl>
     <RepositoryUrl>https://github.com/demaconsulting/PartOfSpeech</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -79,7 +79,7 @@
 
   <!-- Build Tool Dependencies -->
   <ItemGroup>
-    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.1.0-beta.4" PrivateAssets="All" />
+    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.1.0-beta.5" PrivateAssets="All" />
     <PackageReference Include="Polyfill" Version="11.4.5" PrivateAssets="All" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.403" PrivateAssets="All" />
     <!-- Build-time only: PrivateAssets="All" keeps the documentation generator out of any

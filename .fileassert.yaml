@@ -238,7 +238,7 @@ tests:
                 - contains: "UPOS"
 
   - name: Package_LicenseFilesPackaged
-    description: "The package carries its license and notices at the root and names the license file"
+    description: "The package declares its license expression, and carries its license explanation and notices at the root"
     tags: [package-docs]
     files:
       - pattern: "src/DemaConsulting.PartOfSpeech/bin/Release/DemaConsulting.PartOfSpeech.*.nupkg"
@@ -262,7 +262,7 @@ tests:
               min: 1
               max: 1
               text:
-                - contains: 'type="file">PACKAGE-LICENSE.md</license>'
+                - contains: 'type="expression">MIT AND CC-BY-4.0 AND CC-BY-3.0-US</license>'
 
   # --- SBOM GENERATION ---
   # SbomMark embeds a CycloneDX 1.6 and an SPDX 2.3 SBOM in the package during `dotnet pack`. This

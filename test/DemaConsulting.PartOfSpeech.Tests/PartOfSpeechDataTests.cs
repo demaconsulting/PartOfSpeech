@@ -4060,31 +4060,37 @@ public class PartOfSpeechDataTests
     }
 
     /// <summary>
-    ///     Proves that the project file names the combined package license file instead of a license expression, packs
-    ///     the file at the package root, and that the file exists.
+    ///     Proves that the project file declares the SPDX license expression of the code and the embedded data instead of
+    ///     a license file, and packs the explanation of the licenses and the third-party notice at the package root,
+    ///     where the files exist.
     /// </summary>
     [Fact]
-    public void PartOfSpeech_PackageLicense_ProjectFile_NamesLicenseFileAtPackageRoot()
+    public void PartOfSpeech_PackageLicense_ProjectFile_DeclaresLicenseExpressionAndPacksNotices()
     {
         // Arrange: load the project file of the library
         var projectFile = DataFiles.Repository("src/DemaConsulting.PartOfSpeech/DemaConsulting.PartOfSpeech.csproj");
         var project = XDocument.Load(projectFile);
 
-        // Act: find the license property and the items that include the license file
-        var licenseFile = project.Descendants("PackageLicenseFile").Select(e => e.Value.Trim()).ToList();
-        var expressions = project.Descendants("PackageLicenseExpression").ToList();
-        var items = project.Descendants("None")
-            .Where(item => ((string?)item.Attribute("Include") ?? string.Empty).EndsWith(PackageLicenseName, StringComparison.Ordinal))
+        // Act: find the license properties and the items that include the license explanation and the notice
+        var licenseFile = project.Descendants("PackageLicenseFile").ToList();
+        var expressions = project.Descendants("PackageLicenseExpression").Select(e => e.Value.Trim()).ToList();
+        var packed = new[] { PackageLicenseName, "THIRD-PARTY-NOTICES.md" }
+            .Select(name => project.Descendants("None")
+                .Where(item => ((string?)item.Attribute("Include") ?? string.Empty).EndsWith(name, StringComparison.Ordinal))
+                .ToList())
             .ToList();
 
-        // Assert: a license file and no expression (a package has one of them); the file is packed at the root
-        Assert.Equal(new[] { PackageLicenseName }, licenseFile);
-        Assert.Empty(expressions);
-        var item = Assert.Single(items);
-        var include = ((string?)item.Attribute("Include"))!.Replace('\\', '/');
-        Assert.True(File.Exists(Path.GetFullPath(Path.Join(Path.GetDirectoryName(projectFile)!, include))));
-        Assert.Equal("true", (string?)item.Attribute("Pack"));
-        Assert.Equal("/", ((string?)item.Attribute("PackagePath"))!.Replace('\\', '/'));
+        // Assert: an expression and no license file (a package has one of them); both files are packed at the root
+        Assert.Equal(new[] { "MIT AND CC-BY-4.0 AND CC-BY-3.0-US" }, expressions);
+        Assert.Empty(licenseFile);
+        foreach (var items in packed)
+        {
+            var item = Assert.Single(items);
+            var include = ((string?)item.Attribute("Include"))!.Replace('\\', '/');
+            Assert.True(File.Exists(Path.GetFullPath(Path.Join(Path.GetDirectoryName(projectFile)!, include))));
+            Assert.Equal("true", (string?)item.Attribute("Pack"));
+            Assert.Equal("/", ((string?)item.Attribute("PackagePath"))!.Replace('\\', '/'));
+        }
     }
 
     /// <summary>
