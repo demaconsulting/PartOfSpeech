@@ -51,8 +51,11 @@ signal; the tag is `_`). Tokens are counted after the contraction split of the c
    `spike-selection` in `excluded-documents.tsv`, informational).
 2. **Silver labels (one-off, not reproducible here):** every token was labeled by DEMA Consulting with a BERT-base-cased
    model (Apache-2.0, int8 ONNX export, model file SHA-256
-   `dcc10a647f1520c00e07fd2ee2b3ad383db94657bc97cba3e1915d27e98a962d`, with a frozen part-of-speech head fused with a
-   Basic tagger; DEMA Consulting source commit `6530de1928baf30f9a14446a54bfb5dd5f67b41c`). The model itself is not
+   `dcc10a647f1520c00e07fd2ee2b3ad383db94657bc97cba3e1915d27e98a962d`, with a frozen part-of-speech head (a small
+   logistic-regression head trained only on the training split of the open corpus, `data/open`: Tatoeba CC0 sentences
+   and United States public-domain text, tagged by language models; no UD English-EWT, MASC, Penn Treebank, OntoNotes or
+   CoNLL data trained it) fused with a rule-based Basic tagger that used the sense tag counts of Princeton WordNet;
+   DEMA Consulting source commit `6530de1928baf30f9a14446a54bfb5dd5f67b41c`). The model itself is not
    shipped. The model assigns one of the 13 classes and a probability. The labeling stage needs that model, so it cannot
    be rerun in this
    repository; the committed `source_tag` column (class letter and probability) makes everything after it reproducible.

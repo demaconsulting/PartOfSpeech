@@ -67,7 +67,8 @@ The spelling-to-UPOS lexicon in `data/lexicon/` is derived from the word forms o
 Open English WordNet is derived from Princeton WordNet under the WordNet License and developed further under CC BY 4.0.
 Its `LICENSE.md` says: "You may share and adapt this resource providing attribution is given to both Princeton WordNet
 and the Open English Wordnet team." The notice that Open English WordNet distributes as `WNDB_License.txt` is
-reproduced here, as the license requires (Princeton University, <https://wordnet.princeton.edu>):
+reproduced here, as the license requires, and it also covers the sense tag counts of Princeton WordNet that the
+rule-based part of the silver labeler used (Princeton University, <https://wordnet.princeton.edu>):
 
 ```text
 This software and database is being provided to you, the LICENSEE, by
@@ -105,10 +106,24 @@ Princeton University and LICENSEE agrees to preserve same.
 ## Embedded Weights
 
 The weights embedded in the package (`Resources/weights.bin`) are the output of the Trainer tool of this repository
-(`tools/DemaConsulting.PartOfSpeech.Trainer`), which learned them from the open corpus (CC0 1.0), the written texts of
-MASC (CC BY 3.0 US, see the MASC section above), the silver corpus (CC0 1.0), the imperative source, the compound
-source and the technical source (annotations and selection CC0 1.0, sentences from US federal government works, see
-below). The tool, its settings
+(`tools/DemaConsulting.PartOfSpeech.Trainer`), which learned them from every source that `training.json` gives a
+weight above zero:
+
+- the open corpus (`data/open/train.tsv`, weight 2): Tatoeba sentences from the CC0 export and United States
+  public-domain text (Project Gutenberg books published 1930 or earlier, VOA Learning English, NOAA and National Weather
+  Service, USGS and National Park Service pages), tagged by language models; annotations CC0 1.0;
+- the written texts of MASC (CC BY 3.0 US, see the MASC section above);
+- the silver corpus (`data/silver/`): Tatoeba CC0 and Project Gutenberg public-domain sentences with labels that DEMA
+  Consulting produced from the CC0 and public-domain open corpus, using a frozen `bert-base-cased` encoder (Google,
+  Apache-2.0, ONNX export) with a logistic-regression part-of-speech head that was trained only on the training split
+  of the open corpus, fused with a rule-based tagger that used the sense tag counts of Princeton WordNet (the Princeton
+  WordNet notice above applies); the models are not shipped, and no MASC, Penn Treebank, OntoNotes, CoNLL or UD
+  English-EWT data trained them; labels CC0 1.0;
+- the imperative source, the compound sources (`compound.tsv` and `compound-2.tsv`) and the technical source
+  (`deverbal.tsv`, `terms.tsv`, `steps.tsv` and `clauses.tsv`): annotations and selection CC0 1.0, sentences from US
+  federal government works (17 U.S.C. 105), see below.
+
+The heading sources have weight 0, so the weights were not learned from them. The tool, its settings
 (`training.json`) and its run log (`RUN-LOG.md`) are in the repository, and the committed corpora and the tool
 reproduce the model bit for bit. Because of the MASC part, the attribution of MASC applies to the weights.
 

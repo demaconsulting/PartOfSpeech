@@ -53,20 +53,22 @@ features; the analyses are not the original data either, and they are licensed l
 
 ### The weights (`weights.bin`): CC BY 3.0 US
 
-The weights are the trained model of the tagger. They were learned from six corpora of this project, which are not
-part of the package:
+The weights are the trained model of the tagger. They were learned from every source of the training configuration with
+a weight above zero, none of which is part of the package (the open corpus, MASC, the silver corpus and the imperative,
+compound and technical sources):
 
 - the open corpus (CC0 1.0), with Universal POS tags that language models wrote;
 - the written texts of MASC, whose Penn Treebank part-of-speech tags were converted to Universal POS tags (CC BY 3.0
   US);
-- a silver corpus of Tatoeba (CC0 1.0) and Project Gutenberg (public domain in the United States) sentences, tagged by a
-  language model (CC0 1.0);
+- a silver corpus of Tatoeba (CC0 1.0) and Project Gutenberg (public domain in the United States) sentences, labeled by
+  DEMA Consulting from the CC0 and public-domain open corpus with a frozen bert-base-cased encoder (Apache-2.0; the
+  model is not shipped) and a rule-based tagger that used the sense tag counts of Princeton WordNet (CC0 1.0 labels);
 - an imperative source of sentences from US federal government documents (public domain under 17 U.S.C. 105), tagged by
   language models (CC0 1.0);
-- a compound source of sentences with a noun compound, from US federal government documents (public domain under
-  17 U.S.C. 105), tagged by language models (CC0 1.0);
-- a technical source of sentences of technical text (deverbal compound heads, capitalized defined terms, step-line
-  imperatives and base-form ambiguity in a clause), from US federal government documents (public domain under
+- compound sources (two files) of sentences with a noun compound, from US federal government documents (public domain
+  under 17 U.S.C. 105), tagged by language models (CC0 1.0);
+- technical sources (four files) of sentences of technical text (deverbal compound heads, capitalized defined terms,
+  step-line imperatives and base-form ambiguity in a clause), from US federal government documents (public domain under
   17 U.S.C. 105), tagged by language models (CC0 1.0).
 
 A further training source of the repository (heading lines from US federal government documents, tagged by language
