@@ -1,7 +1,7 @@
 """Lexicon coverage check: is the gold tag of a token allowed by the lexicon and the token-shape rules?
 
   python tools/data/check_lexicon.py [--lexicon data/lexicon/lexicon.tsv]            # check, write coverage.tsv and COVERAGE.md
-  python tools/data/check_lexicon.py --sweep [--source-dir DIR]                      # K sweep on train and dev (writes sweep.tsv)
+  python tools/data/check_lexicon.py --sweep --source-dir DIR                        # K sweep on train and dev (writes sweep.tsv)
 
 A token is covered when its gold UPOS is in allowed_tags(token, lexicon) (common.py): unknown spellings allow all
 17 tags (so they are always covered), known spellings allow their lexicon tags plus the token-shape additions.
