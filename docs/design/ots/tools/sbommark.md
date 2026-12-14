@@ -26,16 +26,17 @@ tool.
 ### Integration Pattern
 
 SbomMark is integrated through the `DemaConsulting.SbomMark.MSBuild` NuGet package reference in
-`DemaConsulting.PartOfSpeech.csproj`, a private build-time asset that adds no dependency to the package. It runs
-during `dotnet pack` after the package is assembled and embeds the SBOMs in it; the package id, version, and
-supplier come from the nuspec, so the project sets no SBOM property other than the conformance profile. Because
-the project builds with `TreatWarningsAsErrors`, a generation or packaging warning fails the pack, and a failed
-pack deletes its package so that no package without SBOMs can be published. A decoration file of the project
-(`sbom-decoration.yaml`) records the embedded lexicon and weights and the third-party works that they are derived
-from, with their licenses, because that data is compiled into the assembly and is not in the restore graph. The
-third-party package that the project ships, the source-only Polyfill of the netstandard2.0 build, carries a reviewed
-concluded license (an `SbomMarkConclude` item); a stale review (`SBM3046`, `SBM3049`) is a warning that does not
-fail the pack.
+`DemaConsulting.PartOfSpeech.csproj`, a private build-time asset that adds no dependency to the package. It runs during
+`dotnet pack` after the package is assembled and embeds the SBOMs in it; the package id, version, and supplier come from
+the nuspec, so the project sets no SBOM property other than the conformance profile. Because the project builds with
+`TreatWarningsAsErrors`, a generation or packaging warning fails the pack, and a failed pack deletes its package so that
+no package without SBOMs can be published. A decoration file of the project (`sbom-decoration.yaml`) records the
+embedded lexicon and weights and the third-party works that they are derived from, with their licenses, because that
+data is compiled into the assembly and is not in the restore graph, and it states the reviewed concluded license of the
+package itself (`MIT AND CC-BY-4.0 AND CC-BY-3.0-US`; its declared license is the license file, because nuget.org
+rejects that expression). The third-party package that the project ships, the source-only Polyfill of the netstandard2.0
+build, carries a reviewed concluded license (an `SbomMarkConclude` item); a stale review (`SBM3046`, `SBM3049`) is a
+warning that does not fail the pack.
 
 The same version is pinned as the `sbommark` command in the local tool manifest
 (`demaconsulting.sbommark.tool`). The `.github/workflows/build.yaml` workflow runs the self-validation of SbomMark

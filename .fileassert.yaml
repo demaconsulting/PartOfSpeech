@@ -238,7 +238,7 @@ tests:
                 - contains: "UPOS"
 
   - name: Package_LicenseFilesPackaged
-    description: "The package declares its license expression, and carries its license explanation and notices at the root"
+    description: "The package carries its license and notices at the root and names the license file"
     tags: [package-docs]
     files:
       - pattern: "src/DemaConsulting.PartOfSpeech/bin/Release/DemaConsulting.PartOfSpeech.*.nupkg"
@@ -262,7 +262,7 @@ tests:
               min: 1
               max: 1
               text:
-                - contains: 'type="expression">MIT AND CC-BY-4.0 AND CC-BY-3.0-US</license>'
+                - contains: 'type="file">PACKAGE-LICENSE.md</license>'
 
   # --- SBOM GENERATION ---
   # SbomMark embeds a CycloneDX 1.6 and an SPDX 2.3 SBOM in the package during `dotnet pack`. This
@@ -303,6 +303,8 @@ tests:
                 - contains: "Moby Part-of-Speech List"
                 - contains: "PartOfSpeech embedded lexicon (lexicon.bin)"
                 - contains: "PartOfSpeech embedded tagger weights (weights.bin)"
+                - contains: "licenseConcluded"
+                - contains: "MIT AND CC-BY-4.0 AND CC-BY-3.0-US"
 
   # --- SONARSCANNER ANALYSIS ---
   # SonarScanner has no self-validation: after its 'end' step it must have written the report-task file that names

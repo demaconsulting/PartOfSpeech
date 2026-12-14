@@ -4060,29 +4060,29 @@ public class PartOfSpeechDataTests
     }
 
     /// <summary>
-    ///     Proves that the project file declares the SPDX license expression of the code and the embedded data instead of
-    ///     a license file, and packs the explanation of the licenses and the third-party notice at the package root,
-    ///     where the files exist.
+    ///     Proves that the project file names the combined package license file instead of a license expression (nuget.org
+    ///     rejects an expression with a license that is neither OSI approved nor FSF libre), and packs that file and the
+    ///     third-party notice at the package root, where the files exist.
     /// </summary>
     [Fact]
-    public void PartOfSpeech_PackageLicense_ProjectFile_DeclaresLicenseExpressionAndPacksNotices()
+    public void PartOfSpeech_PackageLicense_ProjectFile_NamesLicenseFileAndPacksNotices()
     {
         // Arrange: load the project file of the library
         var projectFile = DataFiles.Repository("src/DemaConsulting.PartOfSpeech/DemaConsulting.PartOfSpeech.csproj");
         var project = XDocument.Load(projectFile);
 
-        // Act: find the license properties and the items that include the license explanation and the notice
-        var licenseFile = project.Descendants("PackageLicenseFile").ToList();
-        var expressions = project.Descendants("PackageLicenseExpression").Select(e => e.Value.Trim()).ToList();
+        // Act: find the license properties and the items that include the license file and the notice
+        var licenseFile = project.Descendants("PackageLicenseFile").Select(e => e.Value.Trim()).ToList();
+        var expressions = project.Descendants("PackageLicenseExpression").ToList();
         var packed = new[] { PackageLicenseName, "THIRD-PARTY-NOTICES.md" }
             .Select(name => project.Descendants("None")
                 .Where(item => ((string?)item.Attribute("Include") ?? string.Empty).EndsWith(name, StringComparison.Ordinal))
                 .ToList())
             .ToList();
 
-        // Assert: an expression and no license file (a package has one of them); both files are packed at the root
-        Assert.Equal(new[] { "MIT AND CC-BY-4.0 AND CC-BY-3.0-US" }, expressions);
-        Assert.Empty(licenseFile);
+        // Assert: a license file and no expression (a package has one of them); both files are packed at the root
+        Assert.Equal(new[] { PackageLicenseName }, licenseFile);
+        Assert.Empty(expressions);
         foreach (var items in packed)
         {
             var item = Assert.Single(items);

@@ -13,10 +13,13 @@
     <Company>DEMA Consulting</Company>
     <Description>Pure .NET part-of-speech (Universal POS) tagger from DEMA Consulting: tokenizer, sentence splitter and averaged-perceptron tagger with lexicon-restricted decoding, calibrated confidences and per-token constraints; no native or model-runtime dependencies.</Description>
     <!-- The package embeds data under three licenses (the MIT code, the CC BY 4.0 lexicon and the weights that are
-         trained on CC BY 3.0 US data), so its license is the SPDX expression of all three. The attribution that the
-         two Creative Commons licenses require is in THIRD-PARTY-NOTICES.md and PACKAGE-LICENSE.md, which are packed
-         at the package root so that they travel with every copy. The repository LICENSE stays plain MIT. -->
-    <PackageLicenseExpression>MIT AND CC-BY-4.0 AND CC-BY-3.0-US</PackageLicenseExpression>
+         trained on CC BY 3.0 US data). nuget.org rejects a license expression that contains a license which is neither
+         OSI approved nor FSF libre, and CC-BY-3.0-US is neither (SPDX license list), so the license is a file (a
+         package carries an expression or a file, never both). PACKAGE-LICENSE.md opens with the SPDX expression
+         `MIT AND CC-BY-4.0 AND CC-BY-3.0-US` and says which license covers which part; THIRD-PARTY-NOTICES.md carries
+         the attribution. Both are packed at the package root. The SBOM concludes the same expression for the package
+         (sbom-decoration.yaml). The repository LICENSE stays plain MIT. -->
+    <PackageLicenseFile>PACKAGE-LICENSE.md</PackageLicenseFile>
     <PackageProjectUrl>https://github.com/demaconsulting/PartOfSpeech</PackageProjectUrl>
     <RepositoryUrl>https://github.com/demaconsulting/PartOfSpeech</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>

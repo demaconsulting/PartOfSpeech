@@ -210,7 +210,7 @@ data/                           — Training corpora, evaluation sets, lexicon, 
 docs/evaluation/                — The evaluation record: thresholds, held-out results, how to read and reproduce them
 tools/data/                     — Build-time Python tools and their tests that produce, lint and check the data
 tools/LexiconCompiler/          — Build-time C# tool that compiles the lexicon and analyses tables into Resources/lexicon.bin
-PACKAGE-LICENSE.md              — Which license covers which part of the NuGet package (nuspec license expression), packed at the package root
+PACKAGE-LICENSE.md              — The license of the NuGet package (states the expression; MIT code and CC BY data), packed at the root
 THIRD-PARTY-NOTICES.md          — Third-party attribution and license notices, packed in the NuGet package
 ```
 

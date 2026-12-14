@@ -328,20 +328,22 @@ sections:
 
       - id: PartOfSpeech-Licensing-PackageLicenseFile
         title: >-
-          The package shall declare the SPDX license expression of the code and the embedded data in its nuspec, and pack
-          a license explanation (starting with the same expression, with the MIT license text for the code, covering the
-          embedded lexicon and weights with their Creative Commons licenses and pointing to the third-party notice) and
-          the third-party notice at the package root.
+          The package shall name a combined license file instead of a license expression; the file shall start with the
+          SPDX expression of the package, contain the MIT license text for the code, cover the embedded lexicon and
+          weights with their Creative Commons licenses and point to the third-party notice, and the file and the
+          third-party notice shall be packed at the package root.
         tags: [system]
         justification: |
           The package embeds data under CC BY 4.0 (the lexicon) and CC BY 3.0 US (the weights and the lexicon tags),
-          next to the MIT code, so all three licenses apply to the package and "MIT" alone would under-declare the
-          embedded data. The nuspec states the expression "MIT AND CC-BY-4.0 AND CC-BY-3.0-US" so that license scanners
-          and consumers see every license without opening a file. The two Creative Commons licenses require
-          attribution, so the explanation of which license covers which part and the notice with the attribution are
-          packed at the root and travel with every copy of the package.
+          next to the MIT code. nuget.org rejects a license expression that contains a license which is neither approved
+          by the Open Source Initiative nor libre according to the Free Software Foundation, and CC BY 3.0 US is neither
+          (SPDX license list), so the expression "MIT AND CC-BY-4.0 AND CC-BY-3.0-US" would fail the push and plain
+          "MIT" would under-declare the embedded data. A package has either a license expression or a license file, so
+          the file names all licenses and keeps the SPDX expression on its first line, and the SBOM concludes the same
+          expression for the package. The two Creative Commons licenses require attribution, so the notice with the
+          attribution is packed at the root and travels with every copy of the package.
         tests:
-          - PartOfSpeech_PackageLicense_ProjectFile_DeclaresLicenseExpressionAndPacksNotices
+          - PartOfSpeech_PackageLicense_ProjectFile_NamesLicenseFileAndPacksNotices
           - PartOfSpeech_PackageLicense_File_CoversCodeAndEmbeddedData
           - Package_LicenseFilesPackaged
 

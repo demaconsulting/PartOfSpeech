@@ -116,6 +116,13 @@ components:
     license: "LicenseRef-Public-Domain-Moby"
     concluded-license: "LicenseRef-Public-Domain-Moby"
     license-text: "The Moby Part-of-Speech List by Grady Ward is in the public domain (Project Gutenberg eBook 3203); no attribution is required."
+overrides:
+  # The package: its declared license is the license file PACKAGE-LICENSE.md (a LicenseRef with its text), because
+  # nuget.org rejects an expression that contains CC-BY-3.0-US (neither OSI approved nor FSF libre). The reviewed
+  # concluded license is the expression that the first line of that file states: the code is MIT, the lexicon is
+  # adapted from CC BY 4.0 and CC BY 3.0 US works, and the weights are learned in part from CC BY 3.0 US data.
+  - match: {name: "DemaConsulting.PartOfSpeech"}
+    concluded-license: "MIT AND CC-BY-4.0 AND CC-BY-3.0-US"
 relationships:
   - {from: subject, type: contains, to: lexicon-bin}
   - {from: subject, type: contains, to: weights-bin}

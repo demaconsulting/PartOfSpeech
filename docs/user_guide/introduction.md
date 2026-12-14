@@ -913,10 +913,13 @@ An immutable set of tags: `Empty`, `All`, `Of(params Upos[])`, `Count`, `IsEmpty
 # Data and Licenses
 
 The code is MIT licensed. The package also embeds a lexicon and trained weights that are derived from third-party data,
-so its license is the SPDX expression `MIT AND CC-BY-4.0 AND CC-BY-3.0-US` in the nuspec. The file
+so its license is the file
 [PACKAGE-LICENSE.md](https://github.com/demaconsulting/PartOfSpeech/blob/main/PACKAGE-LICENSE.md), which is packed at
-the root of the NuGet package, states which license covers which part. The two Creative Commons licenses require
-attribution, so keep it and `THIRD-PARTY-NOTICES.md` with every copy of the package that you redistribute. The
+the root of the NuGet package. It states the expression `MIT AND CC-BY-4.0 AND CC-BY-3.0-US` and which license covers
+which part, and is used instead of a license expression because nuget.org rejects an expression with a license that is
+neither approved by the Open Source Initiative nor libre according to the Free Software Foundation, which CC BY 3.0 US
+is. The two Creative Commons licenses require attribution, so keep it and `THIRD-PARTY-NOTICES.md` with every copy of
+the package that you redistribute. The
 repository also holds open data for the 17 Universal POS tags: training corpora, a part-of-speech lexicon and evaluation
 sets, described in the [data folder](https://github.com/demaconsulting/PartOfSpeech/blob/main/data/README.md), each
 source with its origin, license and recipe, verified against checksums. The parts of the data that the library uses at

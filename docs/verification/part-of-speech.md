@@ -478,24 +478,24 @@ The FileAssert assertions on the built package and the compile test of the docum
 
 ### Package License
 
-**Tests**: `PartOfSpeech_PackageLicense_ProjectFile_DeclaresLicenseExpressionAndPacksNotices`,
+**Tests**: `PartOfSpeech_PackageLicense_ProjectFile_NamesLicenseFileAndPacksNotices`,
 `PartOfSpeech_PackageLicense_File_CoversCodeAndEmbeddedData`, `PartOfSpeech_ThirdPartyNotices_Weights_AreCovered`,
 `PartOfSpeech_ThirdPartyNotices_Analyses_AreCovered` and the
 FileAssert test `Package_LicenseFilesPackaged`
 
-The first asserts that the project file declares the license expression `MIT AND CC-BY-4.0 AND CC-BY-3.0-US`, has no
-license file (a package has one or the other), and packs the existing `PACKAGE-LICENSE.md` and `THIRD-PARTY-NOTICES.md`
-at the package root. The second asserts that `PACKAGE-LICENSE.md` starts with the same SPDX expression, contains the MIT
-text of the repository `LICENSE` file, names the two embedded files with their Creative Commons licenses and links, and
-points to the notice. The third asserts that
+The first asserts that the project file names `PACKAGE-LICENSE.md` as the license file, has no license expression (a
+package has one or the other), and packs the existing `PACKAGE-LICENSE.md` and `THIRD-PARTY-NOTICES.md` at the package
+root. The second asserts that `PACKAGE-LICENSE.md` starts with the SPDX expression `MIT AND CC-BY-4.0 AND CC-BY-3.0-US`,
+contains the MIT text of the repository `LICENSE` file, names the two embedded files with their Creative Commons
+licenses and links, and points to the notice. The third asserts that
 the notice covers the weights (the MASC section and the section on the embedded weights). The fourth asserts that the
 introduction and the Open English WordNet section of the notice and the package license cover the analyses table of the
 embedded lexicon: its content (base word, tag and features of the forms of the spellings), that it is derived from the
 same sources as the lexicon and adds no other source, and the change made (each form reduced to a lower-case base word,
 a tag and a subset of its features, all other columns left out). The FileAssert test opens the built package after
 `dotnet pack` and asserts that `PACKAGE-LICENSE.md` and `THIRD-PARTY-NOTICES.md` are at the root with their key
-statements and that the nuspec declares the license expression (`<license type="expression">`), which proves the packed
-result and not just the project file.
+statements and that the nuspec names the license file (`<license type="file">`), which proves the packed result and not
+just the project file. The reasons for a license file instead of an expression are in the requirement.
 
 ### Data and Licensing
 

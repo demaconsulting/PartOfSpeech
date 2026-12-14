@@ -9,8 +9,8 @@ WordNet and the Moby Part-of-Speech List, with tags attested in MASC and the ope
 restricts the tags of known words, together with the analyses table `data/lexicon/analyses.tsv` (the base word, tag and
 features of the forms of the spellings, derived from the same sources), and the trained weights of the tagger
 (`Resources/weights.bin`), which the Trainer tool learned from the corpora in `data/open/`, `data/masc/` and
-`data/silver/`. The license of the package is the SPDX expression `MIT AND CC-BY-4.0 AND CC-BY-3.0-US` in its nuspec,
-and the file `PACKAGE-LICENSE.md`, also packed at the root of the package, states which license covers which part.
+`data/silver/`. The license of the package is the file `PACKAGE-LICENSE.md`, also packed at the root of the package: it
+states the expression `MIT AND CC-BY-4.0 AND CC-BY-3.0-US` and which license covers which part.
 
 No Creative Commons Attribution-ShareAlike (CC BY-SA), NonCommercial or NoDerivatives material is part of this
 repository or package. The one CC BY-SA corpus that the project evaluates against is described in the last section and

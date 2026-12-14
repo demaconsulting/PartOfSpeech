@@ -4,10 +4,15 @@ SPDX-License-Identifier: MIT AND CC-BY-4.0 AND CC-BY-3.0-US
 
 The NuGet package `DemaConsulting.PartOfSpeech` contains the code of the library and two files of data that are embedded
 in the assembly. The code is licensed under the MIT License. The data comes from third parties and is licensed under the
-terms below. The nuspec of the package states the SPDX license expression `MIT AND CC-BY-4.0 AND CC-BY-3.0-US`, which
-is also the first line of this file; this file, packed at the root of the package, says which license covers which part.
-All three licenses apply to the package as a whole, so the conditions of each, in particular the attribution that the
-two Creative Commons licenses require, apply to every copy of the package that you redistribute.
+terms below.
+
+**The license of the package is `MIT AND CC-BY-4.0 AND CC-BY-3.0-US`.** All three licenses apply to the package as a
+whole, so the conditions of each, in particular the attribution that the two Creative Commons licenses require, apply to
+every copy of the package that you redistribute. The first line of this file is the same SPDX expression, a hint for
+license scanners. The nuspec names this file as the license instead of stating the expression, because nuget.org rejects
+a license expression that contains a license which is neither approved by the Open Source Initiative nor libre
+according to the Free Software Foundation, and `CC-BY-3.0-US` is neither. This file says which license covers which
+part, and `THIRD-PARTY-NOTICES.md`, also packed at the root of the package, carries the attribution.
 
 ## Code: MIT License
 
