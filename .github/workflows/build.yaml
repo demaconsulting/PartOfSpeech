@@ -172,6 +172,12 @@ jobs:
           --validate
           --results artifacts/versionmark-self-validation-${{ matrix.os }}.trx
 
+      - name: Run SbomMark self-validation
+        run: >
+          dotnet sbommark
+          --validate
+          --results artifacts/sbommark-self-validation-${{ matrix.os }}.trx
+
       # === BUILD AND TEST ===
       # This section builds and tests the project.
       # Downstream projects: Add any additional build or test steps here.

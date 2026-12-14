@@ -38,7 +38,8 @@ concluded license (an `SbomMarkConclude` item); a stale review (`SBM3046`, `SBM3
 fail the pack.
 
 The same version is pinned as the `sbommark` command in the local tool manifest
-(`demaconsulting.sbommark.tool`). The `.github/workflows/build.yaml` workflow runs `dotnet sbommark verify`
+(`demaconsulting.sbommark.tool`). The `.github/workflows/build.yaml` workflow runs the self-validation of SbomMark
+(`dotnet sbommark --validate`) in the build job, runs `dotnet sbommark verify`
 and `dotnet sbommark check --profile ntia-2021` on each `.nupkg` right after `dotnet pack`, and records the
 version with VersionMark. FileAssert then validates the resulting `.nupkg` archive to confirm that both
 `_manifest/` SBOM files are present.

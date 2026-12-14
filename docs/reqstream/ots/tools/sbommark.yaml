@@ -18,7 +18,10 @@ sections:
               describe the files of the package) and `dotnet sbommark check --profile ntia-2021`
               (the SBOMs carry the NTIA 2021 minimum elements) on the package, and FileAssert
               validates that the package contains both SBOMs, proving SbomMark executed correctly
-              and produced meaningful output.
+              and produced meaningful output. The self-validation of SbomMark covers SBOM generation
+              in both formats and package verification.
             tags: [ots]
             tests:
+              - SbomMarkTool_GenerateBothFormats
+              - SbomMarkTool_VerifyPackage
               - SbomMark_NuGetPackageContainsSbom
