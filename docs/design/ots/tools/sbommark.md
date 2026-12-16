@@ -35,7 +35,9 @@ embedded lexicon and weights and the third-party works that they are derived fro
 data is compiled into the assembly and is not in the restore graph, and it states the reviewed concluded license of the
 package itself (`MIT AND CC-BY-4.0 AND CC-BY-3.0-US`; its declared license is the license file, because nuget.org
 rejects that expression). The third-party package that the project ships, the source-only Polyfill of the netstandard2.0
-build, carries a reviewed concluded license (an `SbomMarkConclude` item); a stale review (`SBM3046`, `SBM3049`) is a
+build, carries a reviewed concluded license (an `SbomMarkConclude` item), and the same decoration file credits Simon
+Cropp as its supplier and manufacturer, because its nuspec names only the package as its author; a stale review
+(`SBM3046`, `SBM3049`) is a
 warning that does not fail the pack.
 
 The same version is pinned as the `sbommark` command in the local tool manifest

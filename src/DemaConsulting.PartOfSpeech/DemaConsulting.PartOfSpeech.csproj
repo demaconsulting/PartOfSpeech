@@ -73,8 +73,8 @@
 
     <!-- sbom-decoration.yaml describes the third-party data that the embedded lexicon and weights are derived from
          (Open English WordNet, Princeton WordNet, MASC and the Moby list): it is not in the
-         restore graph, because the data is compiled into the assembly. -->
-    <SbomMarkDecorationFile>sbom-decoration.yaml</SbomMarkDecorationFile>
+         restore graph, because the data is compiled into the assembly. It also credits the author of the
+         source-only Polyfill package, whose nuspec names only the package as its author. -->    <SbomMarkDecorationFile>sbom-decoration.yaml</SbomMarkDecorationFile>
 
     <!-- A stale license review (SBM3046, SBM3049) is a visible warning, not a failed build or dependency bump. -->
     <WarningsNotAsErrors>$(WarningsNotAsErrors);SBM3046;SBM3049</WarningsNotAsErrors>
@@ -82,7 +82,7 @@
 
   <!-- Build Tool Dependencies -->
   <ItemGroup>
-    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.1.0" PrivateAssets="All" />
+    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.1.3" PrivateAssets="All" />
     <PackageReference Include="Polyfill" Version="11.4.5" PrivateAssets="All" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.403" PrivateAssets="All" />
     <!-- Build-time only: PrivateAssets="All" keeps the documentation generator out of any

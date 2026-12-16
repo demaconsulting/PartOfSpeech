@@ -44,6 +44,7 @@ enableGlobDot: true
 # Project-specific technical terms and tool names
 words:
   - cyclonedx
+  - Cropp
   - distinguishability
   - sbommark
   - Sensmetry
@@ -99,6 +100,7 @@ words:
   - nestings
   - NETFRAMEWORK
   - netstandard
+  - nullglob
   - nmod
   - NNPS
   - noaa
