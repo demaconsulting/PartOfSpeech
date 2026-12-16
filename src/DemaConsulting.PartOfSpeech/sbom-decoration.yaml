@@ -128,6 +128,14 @@ overrides:
   # adapted from CC BY 4.0 and CC BY 3.0 US works, and the weights are learned in part from CC BY 3.0 US data.
   - match: {name: "DemaConsulting.PartOfSpeech"}
     concluded-license: "MIT AND CC-BY-4.0 AND CC-BY-3.0-US"
+  # Polyfill is a source-only package compiled into the netstandard2.0 assembly; its nuspec names only the package as
+  # its author, so this override credits the person behind it.
+  - match: {name: Polyfill}
+    supplier: {person: Simon Cropp, url: "https://github.com/SimonCropp/Polyfill"}
+    manufacturer: {person: Simon Cropp, url: "https://github.com/SimonCropp/Polyfill"}
+    source: "https://github.com/SimonCropp/Polyfill"
+    description: >-
+      Source-only package compiled into this assembly; it supplies newer .NET APIs on older target frameworks.
 relationships:
   - {from: subject, type: contains, to: lexicon-bin, comment: "Compiled into the assembly as the embedded resource lexicon.bin"}
   - {from: subject, type: contains, to: weights-bin, comment: "Compiled into the assembly as the embedded resource weights.bin"}
