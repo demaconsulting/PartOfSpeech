@@ -36,10 +36,10 @@ OTS items); their verification evidence is in `docs/verification/ots.md` and `do
 
 - **ApiMark** — API reference generation tool
 - **BuildMark** — build-notes documentation tool
-- **CanvasNet** — diagram, chart, and equation rendering tool
+- **CanvasNet** — authoring-time picture rendering and comparison tool
 - **FileAssert** — document assertion tool
 - **LintMark** — Markdown lint and auto-fix tool
-- **Pandoc** — Markdown-to-HTML conversion tool
+- **PrintMark** — Markdown-to-PDF document compiler
 - **ReqStream** — requirements traceability tool
 - **ReviewMark** — file review enforcement tool
 - **SarifMark** — SARIF report conversion tool
@@ -49,7 +49,6 @@ OTS items); their verification evidence is in `docs/verification/ots.md` and `do
 - **SysML2Tools** — architecture model lint and diagram rendering tool
 - **TextLint** — spell-checking tool
 - **VersionMark** — tool-version documentation tool
-- **WeasyPrint** — HTML-to-PDF conversion tool
 - **xUnit** — unit-testing framework
 - **YamlLint** — YAML lint and auto-fix tool
 

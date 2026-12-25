@@ -68,17 +68,18 @@ sections:
           - PartOfSpeech-OTS-ReviewMark-DirectoryOverride
 
       - id: Quality-DocumentationGeneration
-        title: The repository shall rely on Pandoc, CanvasNet, and WeasyPrint to generate HTML and PDF documentation.
+        title: >-
+          The repository shall rely on PrintMark and the CanvasNet tool to generate its PDF documentation and
+          its pictures.
         tags: [quality]
         justification: |
-          Documentation generation depends on Pandoc's format conversion, CanvasNet's
-          drawing of pictures, charts, and equations, and WeasyPrint's PDF rendering. This grouping requirement links those OTS
-          requirements to the quality root so they participate in orphan detection
-          without being falsely reported as disconnected from library functionality.
+          Documentation generation depends on PrintMark's compilation of Markdown to PDF, which draws the
+          diagrams, charts, and equations of the documents itself, and on the CanvasNet tool's rendering of the
+          README banner. This grouping requirement links those OTS requirements to the quality root so they
+          participate in orphan detection without being falsely reported as disconnected from library
+          functionality.
         children:
-          - PartOfSpeech-OTS-Pandoc
-          - PartOfSpeech-OTS-WeasyPrint
-          - PartOfSpeech-OTS-CanvasNet-PandocFilter
+          - PartOfSpeech-OTS-PrintMark
           - PartOfSpeech-OTS-CanvasNet-Render
 
       - id: Quality-SupplyChainTransparency

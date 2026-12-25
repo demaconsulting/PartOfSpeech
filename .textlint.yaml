@@ -112,6 +112,7 @@ words:
   - ONNX
   - Passonneau
   - pbio
+  - pdfa
   - permille
   - Permille
   - posl
@@ -124,6 +125,7 @@ words:
   - PROPN
   - Propn
   - propn
+  - printmark
   - PUNCT
   - Punct
   - pycache
@@ -156,8 +158,10 @@ words:
   - varints
   - Varints
   - vconcat
+  - newpage
   - venv
   - Vithkuqi
+  - Visio
   - Warang
   - Weinberger
   - WHADVP

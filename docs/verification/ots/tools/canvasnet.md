@@ -4,73 +4,40 @@ This document provides the verification evidence for the `CanvasNet` OTS softwar
 
 ### Required Functionality
 
-DemaConsulting.CanvasNet.Tool draws the pictures, Vega-Lite charts, and TeX equations of the Markdown
-documents through its Pandoc filter (`docs/filters/canvasnet.lua`), and renders and compares the README hero
-image for `docs/images/render-hero.ps1`.
+The CanvasNet tool renders the README hero image from its SVG source and compares images, which
+`docs/images/render-hero.ps1` uses to draw the hero image and to check that the committed image is current.
 
 ### Verification Approach
 
-CanvasNet is verified by its self-validation. The CI build-docs job runs
-`dotnet canvasnet --validate --results artifacts/canvasnet-self-validation.trx` before the first document is
-compiled, which exercises the built-in test suite and writes a TRX file consumed by `reqstream --enforce`.
-Every Pandoc step of the job then runs the CanvasNet filter, and FileAssert checks each generated document.
-
-### Test Environment
-
-The CI build-docs job (Windows) with the tool restored from the tool manifest.
+The CI build-docs job (Windows) runs `dotnet canvasnet --validate --results artifacts/canvasnet-self-validation.trx`
+before the first document is compiled, exercising the tool's built-in self-validation suite and recording the
+results for ReqStream. The job then runs `pwsh docs/images/render-hero.ps1 -Check`, which uses the render and
+compare features on the real hero image: it draws `docs/images/hero.svg` again and compares it with the committed
+`hero.png`, failing the build when they differ. A passing job is evidence that both features work against the
+repository's own drawing.
 
 ### Test Scenarios
 
-#### CanvasNetTool_PandocFilter
-
-**Scenario**: CanvasNet runs as a Pandoc filter on a document with picture blocks.
-
-**Expected**: Draws the blocks into the document.
-
-**Requirement coverage**: `PartOfSpeech-OTS-CanvasNet-PandocFilter`.
-
 #### CanvasNetTool_RenderSvg
 
-**Scenario**: CanvasNet renders an SVG drawing.
+**Scenario**: Self-validation renders a drawing to SVG.
 
-**Expected**: Writes the rendered image.
+**Expected**: A well-formed SVG is written.
 
-**Requirement coverage**: `PartOfSpeech-OTS-CanvasNet-PandocFilter`.
-
-#### CanvasNetTool_RenderVegaLite
-
-**Scenario**: CanvasNet renders a Vega-Lite chart.
-
-**Expected**: Writes the rendered chart.
-
-**Requirement coverage**: `PartOfSpeech-OTS-CanvasNet-PandocFilter`.
-
-#### CanvasNetTool_RenderMathMl
-
-**Scenario**: CanvasNet renders a MathML equation.
-
-**Expected**: Writes the rendered equation.
-
-**Requirement coverage**: `PartOfSpeech-OTS-CanvasNet-PandocFilter`.
+**Requirement coverage**: `PartOfSpeech-OTS-CanvasNet-Render`.
 
 #### CanvasNetTool_RenderPng
 
-**Scenario**: CanvasNet renders a drawing to PNG.
+**Scenario**: Self-validation renders a drawing to PNG.
 
-**Expected**: Writes a PNG image.
+**Expected**: A PNG of the requested size is written.
 
 **Requirement coverage**: `PartOfSpeech-OTS-CanvasNet-Render`.
 
 #### CanvasNetTool_Compare
 
-**Scenario**: CanvasNet compares two images against thresholds.
+**Scenario**: Self-validation compares two images against thresholds.
 
-**Expected**: Reports the difference and whether it is within the thresholds.
+**Expected**: The comparison result honors the thresholds.
 
 **Requirement coverage**: `PartOfSpeech-OTS-CanvasNet-Render`.
-
-### Requirements Coverage
-
-- **`PartOfSpeech-OTS-CanvasNet-PandocFilter`**: CanvasNetTool_PandocFilter, CanvasNetTool_RenderSvg,
-  CanvasNetTool_RenderVegaLite, CanvasNetTool_RenderMathMl
-- **`PartOfSpeech-OTS-CanvasNet-Render`**: CanvasNetTool_RenderPng, CanvasNetTool_Compare

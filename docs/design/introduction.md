@@ -55,10 +55,10 @@ never ship with it (the library has no runtime OTS items); they are the parts of
 
 - **ApiMark** — API reference generation tool
 - **BuildMark** — build-notes documentation tool
-- **CanvasNet** — diagram, chart, and equation rendering tool
+- **CanvasNet** — authoring-time picture rendering and comparison tool
 - **FileAssert** — document assertion tool
 - **LintMark** — Markdown lint and auto-fix tool
-- **Pandoc** — Markdown-to-HTML conversion tool
+- **PrintMark** — Markdown-to-PDF document compiler
 - **ReqStream** — requirements traceability tool
 - **ReviewMark** — file review enforcement tool
 - **SarifMark** — SARIF report conversion tool
@@ -68,7 +68,6 @@ never ship with it (the library has no runtime OTS items); they are the parts of
 - **SysML2Tools** — architecture model lint and diagram rendering tool
 - **TextLint** — spell-checking tool
 - **VersionMark** — tool-version documentation tool
-- **WeasyPrint** — HTML-to-PDF conversion tool
 - **xUnit** — unit-testing framework
 - **YamlLint** — YAML lint and auto-fix tool
 

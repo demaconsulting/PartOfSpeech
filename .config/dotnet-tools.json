@@ -8,17 +8,12 @@
         "dotnet-sonarscanner"
       ]
     },
-    "demaconsulting.pandoctool": {
-      "version": "3.15.0",
+    "demaconsulting.printmark.tool": {
+      "version": "0.1.4",
       "commands": [
-        "pandoc"
-      ]
-    },
-    "demaconsulting.weasyprinttool": {
-      "version": "70.0.0",
-      "commands": [
-        "weasyprint"
-      ]
+        "printmark"
+      ],
+      "rollForward": false
     },
     "demaconsulting.sbommark.tool": {
       "version": "0.2.0",
@@ -27,13 +22,13 @@
       ]
     },
     "demaconsulting.sarifmark": {
-      "version": "2.0.1",
+      "version": "2.0.2",
       "commands": [
         "sarifmark"
       ]
     },
     "demaconsulting.sonarmark": {
-      "version": "2.0.1",
+      "version": "2.0.2",
       "commands": [
         "sonarmark"
       ]
@@ -82,7 +77,7 @@
       "rollForward": false
     },
     "demaconsulting.canvasnet.tool": {
-      "version": "0.3.0",
+      "version": "0.4.1",
       "commands": [
         "canvasnet"
       ],
@@ -103,7 +98,7 @@
       "rollForward": false
     },
     "demaconsulting.docdown.tool": {
-      "version": "0.4.0",
+      "version": "0.4.1",
       "commands": [
         "docdown"
       ],

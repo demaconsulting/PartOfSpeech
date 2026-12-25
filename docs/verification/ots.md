@@ -19,10 +19,10 @@ scenarios.
 | --- | --- |
 | ApiMark | Pipeline evidence: FileAssert assertions on the generated API reference |
 | BuildMark | Self-validation CLI suite plus pipeline evidence via build-notes document |
-| CanvasNet | Self-validation CLI suite plus pipeline evidence via the documents its Pandoc filter draws |
+| CanvasNet | Self-validation CLI suite plus pipeline evidence via the README banner check |
 | FileAssert | Self-validation CLI suite plus transitive evidence from document assertions |
 | LintMark | Self-validation CLI suite plus pipeline evidence via the lint gate |
-| Pandoc | Pipeline evidence: FileAssert assertions on each generated HTML document |
+| PrintMark | Pipeline evidence: FileAssert assertions on each generated PDF document, compiled with `--strict` |
 | ReqStream | Self-validation CLI suite plus pipeline evidence via --enforce traceability |
 | ReviewMark | Self-validation CLI suite plus pipeline evidence via review plan/report |
 | SarifMark | Self-validation CLI suite plus pipeline evidence via SARIF markdown report |
@@ -32,6 +32,5 @@ scenarios.
 | SysML2Tools | Self-validation CLI suite plus pipeline evidence via lint and rendered SVGs |
 | TextLint | Self-validation CLI suite plus pipeline evidence via the lint gate |
 | VersionMark | Self-validation CLI suite plus pipeline evidence via version data |
-| WeasyPrint | Pipeline evidence: FileAssert assertions on each generated PDF document |
 | xUnit | Self-validation via discovery, execution, and TRX reporting of tests |
 | YamlLint | Self-validation CLI suite plus pipeline evidence via the lint gate |
