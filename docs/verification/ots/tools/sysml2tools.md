@@ -23,7 +23,7 @@ job runs `dotnet sysml2tools render` to produce one SVG file per declared view u
 `docs/design/generated/`. FileAssert then directly asserts that each declared view's SVG file
 exists and is well-formed XML with an `<svg>` root element (`SysML2Tools_SoftwareStructureViewSvg`,
 `SysML2Tools_PartOfSpeechViewSvg`, `SysML2Tools_TokenizationViewSvg`, `SysML2Tools_ModelStorageViewSvg`,
-`SysML2Tools_TaggingViewSvg` and `SysML2Tools_ToolchainViewSvg`), before Pandoc compiles `docs/design/*.md`, which
+`SysML2Tools_TaggingViewSvg` and `SysML2Tools_ToolchainViewSvg`), before PrintMark compiles `docs/design/*.md`, which
 embed those SVG files by filename. A CI build failure at any of these steps is evidence that SysML2Tools
 did not produce the required model validation or diagrams against the real model.
 

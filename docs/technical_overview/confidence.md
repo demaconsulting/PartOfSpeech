@@ -42,7 +42,7 @@ Look at how far apart the curves are: the same gap that makes the model nearly c
 mild preference at the stored temperature, and the two marked points are the worked example and the 90% gap from the
 text.
 
-![How the temperature turns a score gap into a confidence.](figures/softmax-temperature.svg){alt="Confidence of the
+![How the temperature turns a score gap into a confidence.](figures/softmax-temperature.vl.json){alt="Confidence of the
 best of two candidates against the score gap: with the temperature stored in the weights file (solid line) the
 confidence rises slowly over the whole range of gaps, while with a temperature of 1 (dashed line) it is close to
 certainty after a few score units; dots mark the worked example and the gap that gives 90% at the stored temperature."}
@@ -80,7 +80,7 @@ group whose share of correct decisions equals its mean confidence; the size of a
 group holds. These are development decisions, so the figure shows the calibration on data like those the settings were
 chosen on, not an independent check.
 
-![Reliability of the pooled development noun-verb decisions.](figures/reliability.svg){alt="The share of correct
+![Reliability of the pooled development noun-verb decisions.](figures/reliability.vl.json){alt="The share of correct
 decisions against the mean confidence of eight confidence groups of the pooled development noun-verb decisions lies
 close to the diagonal of perfect calibration, and the point sizes show that most decisions fall in the most confident
 group."}
@@ -138,7 +138,7 @@ The figure below shows the selection on the pooled development decisions. Read t
 the lower panel for the coverage: each selected threshold is the first point from the left that is at or below its
 harmful limit and at or above its coverage floor.
 
-![Selection of the operating thresholds on the pooled development decisions.](figures/operating-thresholds.svg){alt="As
+![Selection of the operating thresholds on the pooled development decisions.](figures/operating-thresholds.vl.json){alt="As
 the threshold rises over the grid, the harmful errors per 1,000 answered fall steadily and the coverage falls slowly at
 first and then faster; the balanced point (diamond) and the strict point (square) are each the first threshold at or
 below its harmful limit, a dashed line, and both lie above their coverage floors, also dashed."}
