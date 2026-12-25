@@ -158,6 +158,7 @@ words:
   - varints
   - Varints
   - vconcat
+  - newpage
   - venv
   - Vithkuqi
   - Visio
