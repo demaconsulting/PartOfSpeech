@@ -93,13 +93,13 @@
   <!-- Reviewed license conclusions (license register 2026-12-13) -->
   <!-- A package that ships in the SBOM needs a concluded license (BSI TR-03183-2); SbomMark never invents one, so
        each third-party package that this project ships has an SbomMarkConclude item with the result of its review.
-       Version is the reviewed major range, and Declared is the license that the package declared at review: the item
-       is applied only while the package still declares it. Polyfill is the only third-party package that
+       Declared is the license that the package declared at review: the item is applied only while the package still
+       declares it, so a package that changes its license is reviewed again whatever its version. Polyfill is the only third-party package that
        PartOfSpeech ships (it is source only, compiled into the netstandard2.0 assembly; no package dependency reaches
        consumers). The third-party data in the embedded resources is not a package: sbom-decoration.yaml states it.
        Remove the item if the package is removed. -->
   <ItemGroup Label="Reviewed license conclusions (license register 2026-12-13)">
-    <SbomMarkConclude Include="Polyfill" Version="[11.0.0, 12.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="Polyfill" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream license.txt at 11.4.5 (MIT text); source-only reviewed 2026-12-13" />
   </ItemGroup>
 
